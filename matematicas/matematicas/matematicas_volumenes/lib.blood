@@ -1,0 +1,44 @@
+namespace matematicas_volumenes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+priv fn pi() -> f64 {
+    3.141592653589793
+}
+
+pub fn cube(side: f64) -> f64 {
+    side * side * side
+}
+
+pub fn box_volume(length: f64, width: f64, height: f64) -> f64 {
+    length * width * height
+}
+
+pub fn cylinder(radius: f64, height: f64) -> f64 {
+    pi() * radius * radius * height
+}
+
+pub fn sphere(radius: f64) -> f64 {
+    4.0 * pi() * radius * radius * radius / 3.0
+}
+
+pub fn cone(radius: f64, height: f64) -> f64 {
+    pi() * radius * radius * height / 3.0
+}
+
+pub fn pyramid(base_area: f64, height: f64) -> f64 {
+    base_area * height / 3.0
+}
+
+pub fn triangular_prism(base: f64, triangle_height: f64, length: f64) -> f64 {
+    base * triangle_height / 2.0 * length
+}
+
+pub fn torus(major_radius: f64, minor_radius: f64) -> f64 {
+    2.0 * pi() * pi() * major_radius * minor_radius * minor_radius
+}

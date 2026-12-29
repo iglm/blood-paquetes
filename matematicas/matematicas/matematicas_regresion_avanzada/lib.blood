@@ -1,0 +1,178 @@
+namespace matematicas_regresion_avanzada
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+@derive(Copy)
+pub struct AdvancedFit {
+    pub slope: f64
+    pub intercept: f64
+    pub r_squared: f64
+    pub adj_r_squared: f64
+    pub residual_std_error: f64
+    pub slope_std_error: f64
+    pub intercept_std_error: f64
+    pub n: u64
+}
+
+@derive(Copy)
+pub struct WeightedFit {
+    pub slope: f64
+    pub intercept: f64
+    pub n: u64
+}
+
+priv fn check_pair(xs: [f64], ys: [f64]) fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() < 3 {
+        fail .TooFew
+    }
+}
+
+priv fn mean(xs: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+    }
+    total / xs.len().to_f64()
+}
+
+/// Ordinary least squares with inference quantities the simple
+/// wave-1 fit does not carry: adjusted R squared and standard
+/// errors of both coefficients.
+pub fn fit_advanced(xs: [f64], ys: [f64]) -> AdvancedFit fails { Error } {
+    check_pair(xs, ys)?
+    let n: f64 = xs.len().to_f64()
+    let mean_x: f64 = mean(xs)
+    let mean_y: f64 = mean(ys)
+    let sxy: f64 = 0.0
+    let sxx: f64 = 0.0
+    let syy: f64 = 0.0
+    for i in 0..xs.len() {
+        let dx: f64 = xs[i] - mean_x
+        let dy: f64 = ys[i] - mean_y
+        sxy += dx * dy
+        sxx += dx * dx
+        syy += dy * dy
+    }
+    if sxx == 0.0 {
+        fail .Invalid
+    }
+    let slope: f64 = sxy / sxx
+    let intercept: f64 = mean_y - slope * mean_x
+    let sse: f64 = 0.0
+    for i in 0..xs.len() {
+        let residual: f64 = ys[i] - (intercept + slope * xs[i])
+        sse += residual * residual
+    }
+    let r_squared: f64 = if syy == 0.0 { 1.0 } else { 1.0 - sse / syy }
+    let adj_r_squared: f64 = 1.0 - (1.0 - r_squared) * (n - 1.0) / (n - 2.0)
+    let residual_std_error: f64 = std.f64.sqrt(sse / (n - 2.0))
+    let slope_std_error: f64 = residual_std_error / std.f64.sqrt(sxx)
+    let intercept_std_error: f64 = residual_std_error * std.f64.sqrt(1.0 / n + mean_x * mean_x / sxx)
+    AdvancedFit { slope: slope, intercept: intercept, r_squared: r_squared, adj_r_squared: adj_r_squared, residual_std_error: residual_std_error, slope_std_error: slope_std_error, intercept_std_error: intercept_std_error, n: xs.len() }
+}
+
+/// Weighted least squares; weights must be positive.
+pub fn weighted_fit(xs: [f64], ys: [f64], weights: [f64]) -> WeightedFit fails { Error } {
+    check_pair(xs, ys)?
+    if weights.len() != xs.len() {
+        fail .LengthMismatch
+    }
+    let weight_sum: f64 = 0.0
+    let weighted_x: f64 = 0.0
+    let weighted_y: f64 = 0.0
+    for i in 0..xs.len() {
+        if weights[i] <= 0.0 {
+            fail .Invalid
+        }
+        weight_sum += weights[i]
+        weighted_x += weights[i] * xs[i]
+        weighted_y += weights[i] * ys[i]
+    }
+    let mean_x: f64 = weighted_x / weight_sum
+    let mean_y: f64 = weighted_y / weight_sum
+    let sxy: f64 = 0.0
+    let sxx: f64 = 0.0
+    for i in 0..xs.len() {
+        let dx: f64 = xs[i] - mean_x
+        sxy += weights[i] * dx * (ys[i] - mean_y)
+        sxx += weights[i] * dx * dx
+    }
+    if sxx == 0.0 {
+        fail .Invalid
+    }
+    let slope: f64 = sxy / sxx
+    WeightedFit { slope: slope, intercept: mean_y - slope * mean_x, n: xs.len() }
+}
+
+/// Slope of the line forced through the origin.
+pub fn through_origin(xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() == 0 {
+        fail .TooFew
+    }
+    let sxy: f64 = 0.0
+    let sxx: f64 = 0.0
+    for i in 0..xs.len() {
+        sxy += xs[i] * ys[i]
+        sxx += xs[i] * xs[i]
+    }
+    if sxx == 0.0 {
+        fail .Invalid
+    }
+    sxy / sxx
+}
+
+/// t statistic for testing a Pearson correlation r on n pairs.
+pub fn correlation_t_stat(r: f64, n: u64) -> f64 fails { Error } {
+    if n < 3 || r <= 0.0 - 1.0 || r >= 1.0 {
+        fail .Invalid
+    }
+    r * std.f64.sqrt((n - 2).to_f64() / (1.0 - r * r))
+}
+
+/// Durbin-Watson statistic of an ordered residual series.
+pub fn durbin_watson(residuals: [f64]) -> f64 fails { Error } {
+    if residuals.len() < 2 {
+        fail .TooFew
+    }
+    let numerator: f64 = 0.0
+    let denominator: f64 = 0.0
+    for i in 0..residuals.len() {
+        denominator += residuals[i] * residuals[i]
+        if i > 0 {
+            let delta: f64 = residuals[i] - residuals[i - 1]
+            numerator += delta * delta
+        }
+    }
+    if denominator == 0.0 {
+        fail .Invalid
+    }
+    numerator / denominator
+}
+
+pub fn max_abs_residual(xs: [f64], ys: [f64], slope: f64, intercept: f64) -> f64 fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() == 0 {
+        fail .TooFew
+    }
+    let worst: f64 = 0.0
+    for i in 0..xs.len() {
+        let residual: f64 = std.f64.abs(ys[i] - (intercept + slope * xs[i]))
+        if residual > worst {
+            worst = residual
+        }
+    }
+    worst
+}

@@ -1,0 +1,16 @@
+namespace matematicas_areas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "areas" {
+    assert rectangle(3.0, 4.0) == 12.0
+    assert triangle(6.0, 4.0) == 12.0
+    assert heron(3.0, 4.0, 5.0)? == 6.0
+    assert close(circle(1.0), 3.141592653589793)
+    assert trapezoid(3.0, 5.0, 4.0) == 16.0
+    assert close(regular_polygon(6, 1.0)?, 2.598076211353316)
+    assert close(sector(2.0, 1.5707963267948966), 3.141592653589793)
+    assert close(annulus(2.0, 1.0), 9.42477796076938)
+}

@@ -1,0 +1,11 @@
+namespace matematicas_pitagoras
+
+test "pythagoras and distances" {
+    assert hypotenuse(3.0, 4.0) == 5.0
+    assert leg(5.0, 3.0)? == 4.0
+    assert is_right(3.0, 4.0, 5.0, 0.000001)
+    assert is_triple(5, 12, 13)
+    assert is_triple(5, 12, 14) == false
+    assert distance_2d(1.0, 2.0, 4.0, 6.0) == 5.0
+    assert distance_3d(0.0, 0.0, 0.0, 2.0, 3.0, 6.0) == 7.0
+}

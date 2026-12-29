@@ -1,0 +1,59 @@
+namespace matematicas_trigonometria
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+priv fn pi() -> f64 {
+    3.141592653589793
+}
+
+pub fn to_radians(degrees: f64) -> f64 {
+    degrees * pi() / 180.0
+}
+
+pub fn to_degrees(radians: f64) -> f64 {
+    radians * 180.0 / pi()
+}
+
+pub fn sin_deg(degrees: f64) -> f64 {
+    std.f64.sin(to_radians(degrees))
+}
+
+pub fn cos_deg(degrees: f64) -> f64 {
+    std.f64.cos(to_radians(degrees))
+}
+
+pub fn tan_deg(degrees: f64) -> f64 {
+    std.f64.tan(to_radians(degrees))
+}
+
+/// Side opposite the included angle between sides a and b.
+pub fn law_of_cosines_side(a: f64, b: f64, included_angle_degrees: f64) -> f64 {
+    std.f64.sqrt(a * a + b * b - 2.0 * a * b * cos_deg(included_angle_degrees))
+}
+
+/// Angle opposite side c, in degrees.
+pub fn law_of_cosines_angle_deg(a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    if a <= 0.0 || b <= 0.0 {
+        fail .Invalid
+    }
+    let cosine: f64 = (a * a + b * b - c * c) / (2.0 * a * b)
+    to_degrees(std.f64.acos(std.f64.clamp(cosine, 0.0 - 1.0, 1.0)))
+}
+
+/// Side opposite angle_b given side a opposite angle_a.
+pub fn law_of_sines_side(a: f64, angle_a_degrees: f64, angle_b_degrees: f64) -> f64 fails { Error } {
+    let sine_a: f64 = sin_deg(angle_a_degrees)
+    if sine_a == 0.0 {
+        fail .Invalid
+    }
+    a * sin_deg(angle_b_degrees) / sine_a
+}
+
+pub fn triangle_area_sas(a: f64, b: f64, included_angle_degrees: f64) -> f64 {
+    a * b * sin_deg(included_angle_degrees) / 2.0
+}

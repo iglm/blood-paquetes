@@ -1,0 +1,54 @@
+namespace matematicas_pendiente
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+@derive(Copy)
+pub struct Point {
+    pub x: f64
+    pub y: f64
+}
+
+priv fn pi() -> f64 {
+    3.141592653589793
+}
+
+pub fn slope(x1: f64, y1: f64, x2: f64, y2: f64) -> f64 fails { Error } {
+    if x2 == x1 {
+        fail .Invalid
+    }
+    (y2 - y1) / (x2 - x1)
+}
+
+pub fn intercept(x1: f64, y1: f64, x2: f64, y2: f64) -> f64 fails { Error } {
+    y1 - slope(x1, y1, x2, y2)? * x1
+}
+
+pub fn angle_degrees(m: f64) -> f64 {
+    std.f64.atan(m) * 180.0 / pi()
+}
+
+pub fn are_parallel(m1: f64, m2: f64, tolerance: f64) -> bool {
+    std.f64.abs(m1 - m2) <= tolerance
+}
+
+pub fn are_perpendicular(m1: f64, m2: f64, tolerance: f64) -> bool {
+    std.f64.abs(m1 * m2 + 1.0) <= tolerance
+}
+
+/// Distance from (px, py) to the line a*x + b*y + c = 0.
+pub fn distance_point_line(px: f64, py: f64, a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    let norm: f64 = std.f64.sqrt(a * a + b * b)
+    if norm == 0.0 {
+        fail .Invalid
+    }
+    std.f64.abs(a * px + b * py + c) / norm
+}
+
+pub fn midpoint(x1: f64, y1: f64, x2: f64, y2: f64) -> Point {
+    Point { x: (x1 + x2) / 2.0, y: (y1 + y2) / 2.0 }
+}

@@ -1,0 +1,98 @@
+namespace matematicas_distribuciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+priv fn pi() -> f64 {
+    3.141592653589793
+}
+
+priv fn factorial_f64(n: u64) -> f64 {
+    let result: f64 = 1.0
+    for i in 2..n + 1 {
+        result = result * i.to_f64()
+    }
+    result
+}
+
+priv fn combinations_f64(n: u64, k: u64) -> f64 {
+    let chosen: u64 = if k > n - k { n - k } else { k }
+    let result: f64 = 1.0
+    for i in 1..chosen + 1 {
+        result = result * (n - chosen + i).to_f64() / i.to_f64()
+    }
+    result
+}
+
+pub fn binomial_pmf(n: u64, k: u64, p: f64) -> f64 fails { Error } {
+    if k > n || p < 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    combinations_f64(n, k) * std.f64.pow(p, k.to_f64()) * std.f64.pow(1.0 - p, (n - k).to_f64())
+}
+
+pub fn binomial_cdf(n: u64, k: u64, p: f64) -> f64 fails { Error } {
+    if p < 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    let limit: u64 = if k > n { n } else { k }
+    let total: f64 = 0.0
+    for i in 0..limit + 1 {
+        total += binomial_pmf(n, i, p)?
+    }
+    total
+}
+
+pub fn poisson_pmf(lambda: f64, k: u64) -> f64 fails { Error } {
+    if lambda < 0.0 {
+        fail .Invalid
+    }
+    std.f64.exp(0.0 - lambda) * std.f64.pow(lambda, k.to_f64()) / factorial_f64(k)
+}
+
+pub fn normal_pdf(x: f64, mean: f64, sigma: f64) -> f64 fails { Error } {
+    if sigma <= 0.0 {
+        fail .Invalid
+    }
+    let z: f64 = (x - mean) / sigma
+    std.f64.exp(0.0 - z * z / 2.0) / (sigma * std.f64.sqrt(2.0 * pi()))
+}
+
+/// Abramowitz-Stegun 26.2.17 style approximation through the error
+/// function series constants; declared an approximation, error
+/// below 1e-6 in the tested range.
+pub fn normal_cdf(x: f64, mean: f64, sigma: f64) -> f64 fails { Error } {
+    if sigma <= 0.0 {
+        fail .Invalid
+    }
+    let z: f64 = (x - mean) / sigma
+    let sign: f64 = if z < 0.0 { 0.0 - 1.0 } else { 1.0 }
+    let t: f64 = 1.0 / (1.0 + 0.2316419 * std.f64.abs(z))
+    let poly: f64 = t * (0.319381530 + t * (0.0 - 0.356563782 + t * (1.781477937 + t * (0.0 - 1.821255978 + t * 1.330274429))))
+    let tail: f64 = std.f64.exp(0.0 - z * z / 2.0) / std.f64.sqrt(2.0 * pi()) * poly
+    if sign > 0.0 {
+        1.0 - tail
+    } else {
+        tail
+    }
+}
+
+pub fn uniform_mean(a: f64, b: f64) -> f64 {
+    (a + b) / 2.0
+}
+
+pub fn uniform_variance(a: f64, b: f64) -> f64 {
+    (b - a) * (b - a) / 12.0
+}
+
+/// Probability that the first success lands exactly on trial k, k >= 1.
+pub fn geometric_pmf(p: f64, k: u64) -> f64 fails { Error } {
+    if p <= 0.0 || p > 1.0 || k == 0 {
+        fail .Invalid
+    }
+    std.f64.pow(1.0 - p, (k - 1).to_f64()) * p
+}

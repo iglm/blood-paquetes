@@ -1,0 +1,17 @@
+namespace matematicas_pendiente
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "slope intercept angle and distance" {
+    assert slope(1.0, 2.0, 3.0, 8.0)? == 3.0
+    assert intercept(1.0, 2.0, 3.0, 8.0)? == 0.0 - 1.0
+    assert close(angle_degrees(1.0), 45.0)
+    assert are_parallel(2.0, 2.0, 0.000001)
+    assert are_perpendicular(2.0, 0.0 - 0.5, 0.000001)
+    assert close(distance_point_line(0.0, 0.0, 3.0, 4.0, 0.0 - 10.0)?, 2.0)
+    let mid: Point = midpoint(1.0, 2.0, 3.0, 8.0)
+    assert mid.x == 2.0
+    assert mid.y == 5.0
+}

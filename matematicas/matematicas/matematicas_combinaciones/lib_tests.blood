@@ -1,0 +1,14 @@
+namespace matematicas_combinaciones
+
+test "combination counts" {
+    assert factorial(5)? == 120
+    assert factorial(0)? == 1
+    assert combinations(10, 3)? == 120
+    assert combinations(52, 5)? == 2598960
+    assert combinations(5, 0)? == 1
+    assert with_repetition(5, 3)? == 35
+    let row: Vec<u64> = pascal_row(4)?
+    assert row[0] == 1
+    assert row[2] == 6
+    assert row[4] == 1
+}

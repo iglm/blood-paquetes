@@ -1,0 +1,47 @@
+namespace matematicas_combinaciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn factorial(n: u64) -> u64 fails { Error } {
+    if n > 20 {
+        fail .Invalid
+    }
+    let result: u64 = 1
+    for i in 2..n + 1 {
+        result = result * i
+    }
+    result
+}
+
+/// Binomial coefficient C(n, k), exact integer arithmetic.
+pub fn combinations(n: u64, k: u64) -> u64 fails { Error } {
+    if k > n {
+        fail .Invalid
+    }
+    let chosen: u64 = if k > n - k { n - k } else { k }
+    let result: u64 = 1
+    for i in 1..chosen + 1 {
+        result = result * (n - chosen + i) / i
+    }
+    result
+}
+
+pub fn with_repetition(n: u64, k: u64) -> u64 fails { Error } {
+    if n == 0 {
+        fail .Invalid
+    }
+    combinations(n + k - 1, k)?
+}
+
+pub fn pascal_row(n: u64) -> Vec<u64> fails { Error } {
+    let row: Vec<u64> = []
+    for k in 0..n + 1 {
+        row.push(combinations(n, k)?)
+    }
+    row
+}

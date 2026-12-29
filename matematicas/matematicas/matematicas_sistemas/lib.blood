@@ -1,0 +1,48 @@
+namespace matematicas_sistemas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+@derive(Copy)
+pub struct Solution {
+    pub x: f64
+    pub y: f64
+}
+
+pub fn determinant(a: f64, b: f64, c: f64, d: f64) -> f64 {
+    a * d - b * c
+}
+
+/// Solves a*x + b*y = e and c*x + d*y = f.
+pub fn solve(a: f64, b: f64, e: f64, c: f64, d: f64, f: f64) -> Solution fails { Error } {
+    let det: f64 = determinant(a, b, c, d)
+    if det == 0.0 {
+        fail .Invalid
+    }
+    Solution { x: determinant(e, b, f, d) / det, y: determinant(a, e, c, f) / det }
+}
+
+pub fn has_unique(a: f64, b: f64, c: f64, d: f64) -> bool {
+    determinant(a, b, c, d) != 0.0
+}
+
+/// 0 = unique solution, 1 = no solution, 2 = infinitely many.
+pub fn classify(a: f64, b: f64, e: f64, c: f64, d: f64, f: f64) -> u64 {
+    if has_unique(a, b, c, d) {
+        return 0
+    }
+    if a == 0.0 && b == 0.0 && c == 0.0 && d == 0.0 {
+        if e == 0.0 && f == 0.0 {
+            return 2
+        }
+        return 1
+    }
+    if determinant(e, b, f, d) != 0.0 || determinant(a, e, c, f) != 0.0 {
+        return 1
+    }
+    2
+}

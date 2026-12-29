@@ -1,0 +1,88 @@
+namespace matematicas_decimales
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+@derive(Copy)
+pub struct DecimalFraction {
+    pub numerator: i64
+    pub denominator: i64
+}
+
+priv fn gcd(a: i64, b: i64) -> i64 {
+    let x: i64 = a
+    let y: i64 = b
+    while y != 0 {
+        let rest: i64 = x % y
+        x = y
+        y = rest
+    }
+    x
+}
+
+priv fn pow10(exp: u64) -> i64 {
+    let result: i64 = 1
+    for i in 0..exp {
+        result = result * 10
+    }
+    result
+}
+
+/// Exact fraction of 0.<nonrep><rep rep rep...>, for example
+/// nonrep 1 with length 1 and rep 6 with length 1 is 0.1666... = 1/6.
+pub fn fraction_from_repeating(nonrep: u64, nonrep_len: u64, rep: u64, rep_len: u64) -> DecimalFraction fails { Error } {
+    if rep_len == 0 {
+        fail .Invalid
+    }
+    let cycle: i64 = pow10(rep_len) - 1
+    let numerator: i64 = nonrep.to_i64() * cycle + rep.to_i64()
+    let denominator: i64 = pow10(nonrep_len) * cycle
+    if numerator == 0 {
+        return DecimalFraction { numerator: 0, denominator: 1 }
+    }
+    let divisor: i64 = gcd(numerator, denominator)
+    DecimalFraction { numerator: numerator / divisor, denominator: denominator / divisor }
+}
+
+pub fn value_from_repeating(nonrep: u64, nonrep_len: u64, rep: u64, rep_len: u64) -> f64 fails { Error } {
+    let fraction: DecimalFraction = fraction_from_repeating(nonrep, nonrep_len, rep, rep_len)?
+    fraction.numerator.to_f64() / fraction.denominator.to_f64()
+}
+
+/// A reduced fraction terminates exactly when its denominator has
+/// no prime factors other than 2 and 5.
+pub fn is_terminating(denominator: u64) -> bool fails { Error } {
+    if denominator == 0 {
+        fail .Invalid
+    }
+    let rest: u64 = denominator
+    while rest % 2 == 0 {
+        rest = rest / 2
+    }
+    while rest % 5 == 0 {
+        rest = rest / 5
+    }
+    rest == 1
+}
+
+pub fn round_to(value: f64, places: u64) -> f64 {
+    let factor: f64 = pow10(places).to_f64()
+    if value >= 0.0 {
+        std.f64.floor(value * factor + 0.5) / factor
+    } else {
+        0.0 - std.f64.floor((0.0 - value) * factor + 0.5) / factor
+    }
+}
+
+pub fn trunc_to(value: f64, places: u64) -> f64 {
+    let factor: f64 = pow10(places).to_f64()
+    if value >= 0.0 {
+        std.f64.floor(value * factor) / factor
+    } else {
+        0.0 - std.f64.floor((0.0 - value) * factor) / factor
+    }
+}

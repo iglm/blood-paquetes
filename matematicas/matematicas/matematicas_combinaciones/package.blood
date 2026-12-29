@@ -1,0 +1,5 @@
+Package {
+    name: "matematicas_combinaciones"
+    version: "0.1.0"
+    caps: []
+}

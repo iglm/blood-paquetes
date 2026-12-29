@@ -1,0 +1,5 @@
+Package {
+    name: "matematicas_ecuaciones_lineales"
+    version: "0.1.0"
+    caps: []
+}

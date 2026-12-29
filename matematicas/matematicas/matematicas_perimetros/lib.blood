@@ -1,0 +1,41 @@
+namespace matematicas_perimetros
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+priv fn pi() -> f64 {
+    3.141592653589793
+}
+
+pub fn rectangle(base: f64, height: f64) -> f64 {
+    2.0 * (base + height)
+}
+
+pub fn triangle(a: f64, b: f64, c: f64) -> f64 {
+    a + b + c
+}
+
+pub fn circumference(radius: f64) -> f64 {
+    2.0 * pi() * radius
+}
+
+pub fn arc(radius: f64, angle_radians: f64) -> f64 {
+    radius * angle_radians
+}
+
+pub fn regular_polygon(sides: u64, side: f64) -> f64 fails { Error } {
+    if sides < 3 {
+        fail .Invalid
+    }
+    sides.to_f64() * side
+}
+
+/// Ramanujan approximation; an ellipse perimeter has no elementary
+/// closed form, so this is declared an approximation, not exact.
+pub fn ellipse_ramanujan(a: f64, b: f64) -> f64 {
+    pi() * (3.0 * (a + b) - std.f64.sqrt((3.0 * a + b) * (a + 3.0 * b)))
+}

@@ -1,0 +1,39 @@
+namespace matematicas_regla_tres
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// a is to b as c is to the result, direct proportion.
+pub fn direct(a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    b * c / a
+}
+
+/// a workers take b time; c workers take the result, inverse proportion.
+pub fn inverse(a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    if c == 0.0 {
+        fail .Invalid
+    }
+    a * b / c
+}
+
+/// Two direct factors at once: result = c * (b1/a1) * (b2/a2).
+pub fn compound_direct(a1: f64, b1: f64, a2: f64, b2: f64, c: f64) -> f64 fails { Error } {
+    if a1 == 0.0 || a2 == 0.0 {
+        fail .Invalid
+    }
+    c * (b1 / a1) * (b2 / a2)
+}
+
+pub fn share(total: f64, part: f64, total_parts: f64) -> f64 fails { Error } {
+    if total_parts == 0.0 {
+        fail .Invalid
+    }
+    total * part / total_parts
+}

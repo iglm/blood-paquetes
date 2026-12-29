@@ -1,0 +1,22 @@
+namespace matematicas_fracciones
+
+test "reduction, sign and arithmetic" {
+    let half: Fraction = make(2, 4)?
+    assert half.numerator == 1
+    assert half.denominator == 2
+    let negative: Fraction = make(1, 0 - 2)?
+    assert negative.numerator == 0 - 1
+    assert negative.denominator == 2
+    let sum: Fraction = add(make(1, 2)?, make(1, 3)?)?
+    assert sum.numerator == 5
+    assert sum.denominator == 6
+    let product: Fraction = multiply(make(2, 3)?, make(3, 4)?)?
+    assert product.numerator == 1
+    assert product.denominator == 2
+    let quotient: Fraction = divide(make(1, 2)?, make(1, 4)?)?
+    assert quotient.numerator == 2
+    assert quotient.denominator == 1
+    assert to_f64(make(1, 4)?) == 0.25
+    assert compare(make(1, 3)?, make(1, 2)?) == 0 - 1
+    assert equals(make(6, 8)?, make(3, 4)?)
+}

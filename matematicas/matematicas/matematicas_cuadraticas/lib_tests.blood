@@ -1,0 +1,15 @@
+namespace matematicas_cuadraticas
+
+test "quadratic roots and vertex" {
+    let found: Roots = roots(1.0, 0.0 - 5.0, 6.0)?
+    assert found.count == 2
+    assert found.first == 2.0
+    assert found.second == 3.0
+    assert roots(1.0, 0.0 - 2.0, 1.0)?.count == 1
+    assert roots(1.0, 0.0, 1.0)?.count == 0
+    assert discriminant(1.0, 0.0 - 5.0, 6.0) == 1.0
+    assert vertex_x(1.0, 0.0 - 4.0)? == 2.0
+    assert vertex_y(1.0, 0.0 - 4.0, 7.0)? == 3.0
+    assert sum_of_roots(1.0, 0.0 - 5.0)? == 5.0
+    assert product_of_roots(1.0, 6.0)? == 6.0
+}

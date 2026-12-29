@@ -1,0 +1,51 @@
+namespace matematicas_ecuaciones_lineales
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// Solves a*x + b = c.
+pub fn solve(a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    (c - b) / a
+}
+
+/// Solves a*x + b = c*x + d.
+pub fn solve_both(a: f64, b: f64, c: f64, d: f64) -> f64 fails { Error } {
+    if a == c {
+        fail .Invalid
+    }
+    (d - b) / (a - c)
+}
+
+pub fn evaluate(a: f64, b: f64, x: f64) -> f64 {
+    a * x + b
+}
+
+pub fn x_intercept(a: f64, b: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    (0.0 - b) / a
+}
+
+/// Slope of a*x + b*y = c.
+pub fn slope_standard(a: f64, b: f64) -> f64 fails { Error } {
+    if b == 0.0 {
+        fail .Invalid
+    }
+    (0.0 - a) / b
+}
+
+/// Y-intercept of a*x + b*y = c.
+pub fn intercept_standard(b: f64, c: f64) -> f64 fails { Error } {
+    if b == 0.0 {
+        fail .Invalid
+    }
+    c / b
+}

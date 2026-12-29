@@ -1,0 +1,52 @@
+namespace matematicas_areas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+priv fn pi() -> f64 {
+    3.141592653589793
+}
+
+pub fn rectangle(base: f64, height: f64) -> f64 {
+    base * height
+}
+
+pub fn triangle(base: f64, height: f64) -> f64 {
+    base * height / 2.0
+}
+
+pub fn heron(a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    if a <= 0.0 || b <= 0.0 || c <= 0.0 || a + b <= c || a + c <= b || b + c <= a {
+        fail .Invalid
+    }
+    let s: f64 = (a + b + c) / 2.0
+    std.f64.sqrt(s * (s - a) * (s - b) * (s - c))
+}
+
+pub fn circle(radius: f64) -> f64 {
+    pi() * radius * radius
+}
+
+pub fn trapezoid(base1: f64, base2: f64, height: f64) -> f64 {
+    (base1 + base2) * height / 2.0
+}
+
+pub fn regular_polygon(sides: u64, side: f64) -> f64 fails { Error } {
+    if sides < 3 {
+        fail .Invalid
+    }
+    let n: f64 = sides.to_f64()
+    n * side * side / (4.0 * std.f64.tan(pi() / n))
+}
+
+pub fn sector(radius: f64, angle_radians: f64) -> f64 {
+    radius * radius * angle_radians / 2.0
+}
+
+pub fn annulus(outer_radius: f64, inner_radius: f64) -> f64 {
+    pi() * (outer_radius * outer_radius - inner_radius * inner_radius)
+}

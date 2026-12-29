@@ -1,0 +1,5 @@
+Package {
+    name: "matematicas_regla_tres"
+    version: "0.1.0"
+    caps: []
+}

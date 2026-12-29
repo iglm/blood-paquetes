@@ -1,0 +1,46 @@
+namespace matematicas_porcentajes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn apply_change(value: f64, rate: f64) -> f64 {
+    value * (1.0 + rate)
+}
+
+pub fn apply_changes(value: f64, rates: [f64]) -> f64 {
+    let result: f64 = value
+    for i in 0..rates.len() {
+        result = result * (1.0 + rates[i])
+    }
+    result
+}
+
+/// Single rate equivalent to applying every rate in sequence.
+pub fn total_rate(rates: [f64]) -> f64 {
+    apply_changes(1.0, rates) - 1.0
+}
+
+pub fn recover_original(final_value: f64, rate: f64) -> f64 fails { Error } {
+    if rate == 0.0 - 1.0 {
+        fail .Invalid
+    }
+    final_value / (1.0 + rate)
+}
+
+pub fn percent_of(part: f64, whole: f64) -> f64 fails { Error } {
+    if whole == 0.0 {
+        fail .Invalid
+    }
+    part / whole
+}
+
+pub fn change_rate(old_value: f64, new_value: f64) -> f64 fails { Error } {
+    if old_value == 0.0 {
+        fail .Invalid
+    }
+    (new_value - old_value) / old_value
+}

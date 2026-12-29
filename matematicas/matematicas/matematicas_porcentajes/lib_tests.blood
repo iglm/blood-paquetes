@@ -1,0 +1,14 @@
+namespace matematicas_porcentajes
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "successive changes compound" {
+    assert close(apply_changes(100.0, [0.10, 0.10]), 121.0)
+    assert close(total_rate([0.10, 0.10]), 0.21)
+    assert close(apply_changes(100.0, [0.20, 0.0 - 0.20]), 96.0)
+    assert close(recover_original(121.0, 0.21)?, 100.0)
+    assert close(percent_of(25.0, 200.0)?, 0.125)
+    assert close(change_rate(80.0, 100.0)?, 0.25)
+}

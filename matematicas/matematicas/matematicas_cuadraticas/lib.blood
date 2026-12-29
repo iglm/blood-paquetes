@@ -1,0 +1,66 @@
+namespace matematicas_cuadraticas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+@derive(Copy)
+pub struct Roots {
+    pub first: f64
+    pub second: f64
+    pub count: u64
+}
+
+pub fn discriminant(a: f64, b: f64, c: f64) -> f64 {
+    b * b - 4.0 * a * c
+}
+
+/// Real roots of a*x^2 + b*x + c. With a negative discriminant the
+/// count is 0 and both fields carry the real part -b/(2a).
+pub fn roots(a: f64, b: f64, c: f64) -> Roots fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    let disc: f64 = discriminant(a, b, c)
+    let center: f64 = (0.0 - b) / (2.0 * a)
+    if disc < 0.0 {
+        return Roots { first: center, second: center, count: 0 }
+    }
+    if disc == 0.0 {
+        return Roots { first: center, second: center, count: 1 }
+    }
+    let spread: f64 = std.f64.sqrt(disc) / (2.0 * a)
+    Roots { first: center - spread, second: center + spread, count: 2 }
+}
+
+pub fn vertex_x(a: f64, b: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    (0.0 - b) / (2.0 * a)
+}
+
+pub fn evaluate(a: f64, b: f64, c: f64, x: f64) -> f64 {
+    a * x * x + b * x + c
+}
+
+pub fn vertex_y(a: f64, b: f64, c: f64) -> f64 fails { Error } {
+    evaluate(a, b, c, vertex_x(a, b)?)
+}
+
+pub fn sum_of_roots(a: f64, b: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    (0.0 - b) / a
+}
+
+pub fn product_of_roots(a: f64, c: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    c / a
+}

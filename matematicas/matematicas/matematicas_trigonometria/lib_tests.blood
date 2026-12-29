@@ -1,0 +1,17 @@
+namespace matematicas_trigonometria
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "trigonometry" {
+    assert close(to_radians(180.0), 3.141592653589793)
+    assert close(to_degrees(3.141592653589793), 180.0)
+    assert close(sin_deg(30.0), 0.5)
+    assert close(cos_deg(60.0), 0.5)
+    assert close(tan_deg(45.0), 1.0)
+    assert close(law_of_cosines_side(3.0, 4.0, 90.0), 5.0)
+    assert close(law_of_cosines_angle_deg(3.0, 4.0, 5.0)?, 90.0)
+    assert close(law_of_sines_side(10.0, 30.0, 90.0)?, 20.0)
+    assert close(triangle_area_sas(3.0, 4.0, 90.0), 6.0)
+}

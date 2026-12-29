@@ -1,0 +1,19 @@
+namespace matematicas_decimales
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "repeating decimals and rounding" {
+    let sixth: DecimalFraction = fraction_from_repeating(1, 1, 6, 1)?
+    assert sixth.numerator == 1
+    assert sixth.denominator == 6
+    let third: DecimalFraction = fraction_from_repeating(0, 0, 3, 1)?
+    assert third.numerator == 1
+    assert third.denominator == 3
+    assert close(value_from_repeating(1, 1, 6, 1)?, 1.0 / 6.0)
+    assert is_terminating(40)?
+    assert is_terminating(6)? == false
+    assert round_to(2.567, 2) == 2.57
+    assert trunc_to(2.569, 2) == 2.56
+}

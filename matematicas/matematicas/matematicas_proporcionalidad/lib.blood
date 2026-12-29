@@ -1,0 +1,58 @@
+namespace matematicas_proporcionalidad
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+priv fn check_pair(xs: [f64], ys: [f64]) fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() == 0 {
+        fail .TooFew
+    }
+}
+
+pub fn ratio(a: f64, b: f64) -> f64 fails { Error } {
+    if b == 0.0 {
+        fail .Invalid
+    }
+    a / b
+}
+
+pub fn constant(xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    check_pair(xs, ys)?
+    if xs[0] == 0.0 {
+        fail .Invalid
+    }
+    ys[0] / xs[0]
+}
+
+pub fn is_direct(xs: [f64], ys: [f64], tolerance: f64) -> bool fails { Error } {
+    check_pair(xs, ys)?
+    let k: f64 = constant(xs, ys)?
+    for i in 0..xs.len() {
+        if std.f64.abs(ys[i] - k * xs[i]) > tolerance {
+            return false
+        }
+    }
+    true
+}
+
+pub fn is_inverse(xs: [f64], ys: [f64], tolerance: f64) -> bool fails { Error } {
+    check_pair(xs, ys)?
+    let product: f64 = xs[0] * ys[0]
+    for i in 0..xs.len() {
+        if std.f64.abs(xs[i] * ys[i] - product) > tolerance {
+            return false
+        }
+    }
+    true
+}
+
+pub fn scale(value: f64, factor: f64) -> f64 {
+    value * factor
+}

@@ -1,0 +1,16 @@
+namespace matematicas_sistemas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "cramer and classification" {
+    let solution: Solution = solve(2.0, 3.0, 8.0, 1.0, 0.0 - 1.0, 1.0)?
+    assert close(solution.x, 2.2)
+    assert close(solution.y, 1.2)
+    assert determinant(2.0, 3.0, 1.0, 0.0 - 1.0) == 0.0 - 5.0
+    assert has_unique(2.0, 3.0, 1.0, 0.0 - 1.0)
+    assert classify(1.0, 1.0, 2.0, 2.0, 2.0, 5.0) == 1
+    assert classify(1.0, 1.0, 2.0, 2.0, 2.0, 4.0) == 2
+    assert classify(2.0, 3.0, 8.0, 1.0, 0.0 - 1.0, 1.0) == 0
+}

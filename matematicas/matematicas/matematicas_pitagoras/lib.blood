@@ -1,0 +1,38 @@
+namespace matematicas_pitagoras
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn hypotenuse(a: f64, b: f64) -> f64 {
+    std.f64.sqrt(a * a + b * b)
+}
+
+pub fn leg(hypotenuse_value: f64, other_leg: f64) -> f64 fails { Error } {
+    if hypotenuse_value <= other_leg {
+        fail .Invalid
+    }
+    std.f64.sqrt(hypotenuse_value * hypotenuse_value - other_leg * other_leg)
+}
+
+pub fn is_right(a: f64, b: f64, c: f64, tolerance: f64) -> bool {
+    std.f64.abs(a * a + b * b - c * c) <= tolerance
+}
+
+pub fn is_triple(a: u64, b: u64, c: u64) -> bool {
+    a * a + b * b == c * c
+}
+
+pub fn distance_2d(x1: f64, y1: f64, x2: f64, y2: f64) -> f64 {
+    hypotenuse(x2 - x1, y2 - y1)
+}
+
+pub fn distance_3d(x1: f64, y1: f64, z1: f64, x2: f64, y2: f64, z2: f64) -> f64 {
+    let dx: f64 = x2 - x1
+    let dy: f64 = y2 - y1
+    let dz: f64 = z2 - z1
+    std.f64.sqrt(dx * dx + dy * dy + dz * dz)
+}

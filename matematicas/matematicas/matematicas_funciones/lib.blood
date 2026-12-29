@@ -1,0 +1,51 @@
+namespace matematicas_funciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn linear(a: f64, b: f64, x: f64) -> f64 {
+    a * x + b
+}
+
+pub fn quadratic(a: f64, b: f64, c: f64, x: f64) -> f64 {
+    a * x * x + b * x + c
+}
+
+/// Coefficients in descending degree order, evaluated by Horner.
+pub fn polynomial(coeffs: [f64], x: f64) -> f64 fails { Error } {
+    if coeffs.len() == 0 {
+        fail .TooFew
+    }
+    let result: f64 = coeffs[0]
+    for i in 1..coeffs.len() {
+        result = result * x + coeffs[i]
+    }
+    result
+}
+
+/// (f after g)(x) for linear f and g.
+pub fn compose_linear(a1: f64, b1: f64, a2: f64, b2: f64, x: f64) -> f64 {
+    linear(a1, b1, linear(a2, b2, x))
+}
+
+pub fn inverse_linear(a: f64, b: f64, y: f64) -> f64 fails { Error } {
+    if a == 0.0 {
+        fail .Invalid
+    }
+    (y - b) / a
+}
+
+pub fn exponential(base: f64, x: f64) -> f64 {
+    std.f64.pow(base, x)
+}
+
+pub fn logarithm(base: f64, x: f64) -> f64 fails { Error } {
+    if base <= 0.0 || base == 1.0 || x <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.ln(x) / std.f64.ln(base)
+}

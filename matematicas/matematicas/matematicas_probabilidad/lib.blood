@@ -1,0 +1,62 @@
+namespace matematicas_probabilidad
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn simple(favorable: u64, total: u64) -> f64 fails { Error } {
+    if total == 0 || favorable > total {
+        fail .Invalid
+    }
+    favorable.to_f64() / total.to_f64()
+}
+
+pub fn complement(p: f64) -> f64 {
+    1.0 - p
+}
+
+pub fn union(p_a: f64, p_b: f64, p_both: f64) -> f64 {
+    p_a + p_b - p_both
+}
+
+pub fn independent_both(p_a: f64, p_b: f64) -> f64 {
+    p_a * p_b
+}
+
+pub fn conditional(p_both: f64, p_given: f64) -> f64 fails { Error } {
+    if p_given == 0.0 {
+        fail .Invalid
+    }
+    p_both / p_given
+}
+
+pub fn bayes(prior: f64, likelihood: f64, evidence: f64) -> f64 fails { Error } {
+    if evidence == 0.0 {
+        fail .Invalid
+    }
+    prior * likelihood / evidence
+}
+
+pub fn expected_value(values: [f64], probabilities: [f64]) -> f64 fails { Error } {
+    if values.len() != probabilities.len() {
+        fail .LengthMismatch
+    }
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total += values[i] * probabilities[i]
+    }
+    total
+}
+
+pub fn odds(p: f64) -> f64 fails { Error } {
+    if p < 0.0 || p >= 1.0 {
+        fail .Invalid
+    }
+    p / (1.0 - p)
+}
