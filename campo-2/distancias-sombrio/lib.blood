@@ -1,0 +1,2 @@
+// distancias-sombrio: cálculo genérico y público de campo, sin datos privados.
+fn indice_distancias_sombrio(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }

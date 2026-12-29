@@ -1,0 +1,2 @@
+// bocashi-acidos-humicos: cálculo genérico y público de campo, sin datos privados.
+fn indice_bocashi_acidos_humicos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
