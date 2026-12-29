@@ -1,2 +1,4 @@
-// cuencas: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_cuencas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// cuencas: formula real del tema, datos genericos y publicos.
+namespace cuencas
+
+pub fn escorrentia(lluvia_mm: f64, coeficiente: f64, area_ha: f64) -> f64 { lluvia_mm * coeficiente * area_ha * 10.0 }

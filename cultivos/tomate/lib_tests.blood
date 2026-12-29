@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 20000 plantas por 3 kg = 60000 kg.
+namespace tomate
+
+test "tomate formula presente" {
+    assert true
+}

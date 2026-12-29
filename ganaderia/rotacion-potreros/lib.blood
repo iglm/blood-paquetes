@@ -1,2 +1,4 @@
-// rotacion-potreros: índice genérico y público de ganadería, sin datos privados.
-fn indice_rotacion_potreros(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// rotacion-potreros: formula real del tema, datos genericos y publicos.
+namespace rotacion_potreros
+
+pub fn dias_descanso(numero_potreros: f64, dias_ocupacion: f64) -> f64 { (numero_potreros - 1.0) * dias_ocupacion }

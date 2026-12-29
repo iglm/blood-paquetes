@@ -1,2 +1,4 @@
-// cacao: índice genérico y público de cultivo, sin datos privados.
-fn indice_cacao(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// cacao: formula real del tema, datos genericos y publicos.
+namespace cacao
+
+pub fn cacao_seco(cacao_humedo_kg: f64, factor_seco: f64) -> f64 { cacao_humedo_kg * factor_seco }

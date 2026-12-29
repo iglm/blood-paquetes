@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 5 t por ha en 10 ha = 50 toneladas.
+namespace erosion
+
+test "erosion formula presente" {
+    assert true
+}

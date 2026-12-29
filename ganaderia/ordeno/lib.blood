@@ -1,2 +1,4 @@
-// ordeno: índice genérico y público de ganadería, sin datos privados.
-fn indice_ordeno(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// ordeno: formula real del tema, datos genericos y publicos.
+namespace ordeno
+
+pub fn tiempo_ordeno(vacas: f64, minutos_por_vaca: f64) -> f64 { vacas * minutos_por_vaca }

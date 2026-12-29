@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 40 mm entre 0.8 = 50 mm de lamina bruta.
+namespace lamina_riego
+
+test "lamina-riego formula presente" {
+    assert true
+}

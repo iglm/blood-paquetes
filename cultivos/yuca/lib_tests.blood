@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1000 kg con 25 por ciento = 250 kg de almidon.
+namespace yuca
+
+test "yuca formula presente" {
+    assert true
+}

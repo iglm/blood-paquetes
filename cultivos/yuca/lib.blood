@@ -1,2 +1,4 @@
-// yuca: índice genérico y público de cultivo, sin datos privados.
-fn indice_yuca(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// yuca: formula real del tema, datos genericos y publicos.
+namespace yuca
+
+pub fn almidon_yuca(raiz_kg: f64, almidon_pct: f64) -> f64 { raiz_kg * almidon_pct / 100.0 }

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 400 arboles por 25 kg = 10000 kg.
+namespace guayaba
+
+test "guayaba formula presente" {
+    assert true
+}

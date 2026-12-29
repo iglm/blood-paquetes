@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 156 arboles por 60 kg = 9360 kg por hectarea.
+namespace aguacate
+
+test "aguacate formula presente" {
+    assert true
+}

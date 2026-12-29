@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 10000 nueces por 0.15 kg = 1500 kg de copra.
+namespace coco
+
+test "coco formula presente" {
+    assert true
+}

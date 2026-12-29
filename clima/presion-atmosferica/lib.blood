@@ -1,2 +1,4 @@
-// presion-atmosferica: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_presion_atmosferica(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// presion-atmosferica: formula real del tema, datos genericos y publicos.
+namespace presion_atmosferica
+
+pub fn presion_altitud(presion_nivel_mar_hpa: f64, altitud_m: f64) -> f64 { presion_nivel_mar_hpa - altitud_m * 0.12 }

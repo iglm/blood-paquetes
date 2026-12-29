@@ -1,2 +1,4 @@
-// broca: cálculo genérico y público de campo, sin datos privados.
-fn indice_broca(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// broca: formula real del tema, datos genericos y publicos.
+namespace broca
+
+pub fn infestacion_broca(granos_perforados: f64, granos_totales: f64) -> f64 { granos_perforados / granos_totales * 100.0 }

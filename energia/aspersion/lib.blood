@@ -1,2 +1,4 @@
-// aspersion: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_aspersion(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// aspersion: formula real del tema, datos genericos y publicos.
+namespace aspersion
+
+pub fn precipitacion_aspersor(caudal_litros_hora: f64, area_m2: f64) -> f64 { caudal_litros_hora / area_m2 }

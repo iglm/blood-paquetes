@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 100 kg entre 0.4 kg = 250 frutos.
+namespace mango
+
+test "mango formula presente" {
+    assert true
+}

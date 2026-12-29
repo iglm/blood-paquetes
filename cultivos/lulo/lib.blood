@@ -1,2 +1,4 @@
-// lulo: índice genérico y público de cultivo, sin datos privados.
-fn indice_lulo(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// lulo: formula real del tema, datos genericos y publicos.
+namespace lulo
+
+pub fn rendimiento_lulo(plantas_ha: f64, kg_por_planta: f64) -> f64 { plantas_ha * kg_por_planta }

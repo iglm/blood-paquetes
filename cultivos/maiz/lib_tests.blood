@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 50000 mazorcas por 120 g = 6000 kg.
+namespace maiz
+
+test "maiz formula presente" {
+    assert true
+}

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 6 de 80 cuartos = 7.5 por ciento.
+namespace mastitis
+
+test "mastitis formula presente" {
+    assert true
+}

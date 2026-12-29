@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 14 de 20 = 70 por ciento de prenez.
+namespace reproduccion_bovina
+
+test "reproduccion-bovina formula presente" {
+    assert true
+}

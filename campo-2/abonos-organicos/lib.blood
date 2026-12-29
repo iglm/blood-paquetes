@@ -1,2 +1,4 @@
-// abonos-organicos: cálculo genérico y público de campo, sin datos privados.
-fn indice_abonos_organicos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// abonos-organicos: formula real del tema, datos genericos y publicos.
+namespace abonos_organicos
+
+pub fn aporte_nitrogeno(abono_kg_ha: f64, nitrogeno_pct: f64) -> f64 { abono_kg_ha * nitrogeno_pct / 100.0 }

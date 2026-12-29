@@ -1,2 +1,4 @@
-// roya-cafe: cálculo genérico y público de campo, sin datos privados.
-fn indice_roya_cafe(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// roya-cafe: formula real del tema, datos genericos y publicos.
+namespace roya_cafe
+
+pub fn incidencia_roya(hojas_enfermas: f64, hojas_totales: f64) -> f64 { hojas_enfermas / hojas_totales * 100.0 }

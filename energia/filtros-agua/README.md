@@ -1,8 +1,8 @@
 # filtros-agua
 
-Propósito: índice genérico de filtros-agua para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de filtros-agua para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 100 litros en 2 horas = 50 litros por hora.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

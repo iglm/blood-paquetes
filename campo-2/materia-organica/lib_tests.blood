@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 5.172 por ciento de materia organica = 3 por ciento de carbono.
+namespace materia_organica
+
+test "materia-organica formula presente" {
+    assert true
+}

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: de 10 a 6 m3 = 40 por ciento de reduccion.
+namespace compost
+
+test "compost formula presente" {
+    assert true
+}

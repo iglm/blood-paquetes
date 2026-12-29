@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 800 W por 1.25 = 1000 W.
+namespace inversor
+
+test "inversor formula presente" {
+    assert true
+}

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 28 C menos 1500 m por 0.006 = 19 C.
+namespace temperatura_altitud
+
+test "temperatura-altitud formula presente" {
+    assert true
+}

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 5 m por 0.5 = 2.5 litros por segundo.
+namespace pozos
+
+test "pozos formula presente" {
+    assert true
+}

@@ -1,2 +1,4 @@
-// huella-carbono-finca: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_huella_carbono_finca(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// huella-carbono-finca: formula real del tema, datos genericos y publicos.
+namespace huella_carbono_finca
+
+pub fn emisiones_co2(combustible_litros: f64, factor_kg_litro: f64) -> f64 { combustible_litros * factor_kg_litro }

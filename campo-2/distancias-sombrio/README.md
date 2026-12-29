@@ -1,8 +1,8 @@
 # distancias-sombrio
 
-Propósito: índice genérico de distancias-sombrio para campo colombiano, en Blood puro con package.blood y lib.blood, sin println.
+Propósito: cálculo real de distancias-sombrio para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: un valor de 30 frente a referencia de 100 da índice 30 por ciento.
+Ejemplo de finca: 3000 m2 de copa en 10000 = 30 por ciento de sombra.
 
-Estado: no compilado en la máquina de Muse 10; sintaxis según la receta que compiló en Blood 0.0.26 en la ola 1.
-Licencia: código propio, sin portar terceros.
+Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
+Licencia: código propio desde fórmulas públicas.

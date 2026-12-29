@@ -1,2 +1,4 @@
-// ensilaje: índice genérico y público de ganadería, sin datos privados.
-fn indice_ensilaje(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// ensilaje: formula real del tema, datos genericos y publicos.
+namespace ensilaje
+
+pub fn materia_seca_ensilaje(ensilaje_kg: f64, materia_seca_pct: f64) -> f64 { ensilaje_kg * materia_seca_pct / 100.0 }

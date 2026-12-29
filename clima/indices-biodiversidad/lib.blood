@@ -1,2 +1,4 @@
-// indices-biodiversidad: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_indices_biodiversidad(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// indices-biodiversidad: formula real del tema, datos genericos y publicos.
+namespace indices_biodiversidad
+
+pub fn riqueza_especies(especies_observadas: f64, area_ha: f64) -> f64 { especies_observadas / area_ha }

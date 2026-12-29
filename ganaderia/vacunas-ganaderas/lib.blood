@@ -1,2 +1,4 @@
-// vacunas-ganaderas: índice genérico y público de ganadería, sin datos privados.
-fn indice_vacunas_ganaderas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// vacunas-ganaderas: formula real del tema, datos genericos y publicos.
+namespace vacunas_ganaderas
+
+pub fn cobertura_vacunal(animales_vacunados: f64, animales_totales: f64) -> f64 { animales_vacunados / animales_totales * 100.0 }

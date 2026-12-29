@@ -1,2 +1,4 @@
-// frijol: índice genérico y público de cultivo, sin datos privados.
-fn indice_frijol(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// frijol: formula real del tema, datos genericos y publicos.
+namespace frijol
+
+pub fn rendimiento_frijol(plantas_ha: f64, vainas_por_planta: f64, granos_por_vaina: f64, peso_grano_g: f64) -> f64 { plantas_ha * vainas_por_planta * granos_por_vaina * peso_grano_g / 1000.0 }

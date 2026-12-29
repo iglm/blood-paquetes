@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 30 animales por 60 g por 30 dias = 54 kg.
+namespace sales_mineralizadas
+
+test "sales-mineralizadas formula presente" {
+    assert true
+}

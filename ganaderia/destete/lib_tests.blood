@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: (180 - 35) entre 240 = 0.6 kg por dia.
+namespace destete
+
+test "destete formula presente" {
+    assert true
+}

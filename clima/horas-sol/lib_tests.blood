@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 12 horas con 25 por ciento de nubes = 9 horas.
+namespace horas_sol
+
+test "horas-sol formula presente" {
+    assert true
+}

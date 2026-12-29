@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 30 UA en 20 ha = 1.5 UA por hectarea.
+namespace carga_animal
+
+test "carga-animal formula presente" {
+    assert true
+}

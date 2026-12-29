@@ -1,2 +1,4 @@
-// poda-formacion: cálculo genérico y público de campo, sin datos privados.
-fn indice_poda_formacion(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// poda-formacion: formula real del tema, datos genericos y publicos.
+namespace poda_formacion
+
+pub fn ejes_por_planta(ejes_totales: f64, plantas: f64) -> f64 { ejes_totales / plantas }

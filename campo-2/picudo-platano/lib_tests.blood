@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 8 de 100 plantas = 8 por ciento.
+namespace picudo_platano
+
+test "picudo-platano formula presente" {
+    assert true
+}

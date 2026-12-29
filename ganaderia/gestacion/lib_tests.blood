@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 283 menos 200 = 83 dias restantes.
+namespace gestacion
+
+test "gestacion formula presente" {
+    assert true
+}

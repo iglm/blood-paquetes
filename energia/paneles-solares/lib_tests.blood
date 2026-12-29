@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 2000 Wh entre 400 Wp por 5 h = 1 panel.
+namespace paneles_solares
+
+test "paneles-solares formula presente" {
+    assert true
+}

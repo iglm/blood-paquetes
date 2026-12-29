@@ -1,2 +1,4 @@
-// papa: índice genérico y público de cultivo, sin datos privados.
-fn indice_papa(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// papa: formula real del tema, datos genericos y publicos.
+namespace papa
+
+pub fn semilla_papa(area_ha: f64, kg_por_ha: f64) -> f64 { area_ha * kg_por_ha }

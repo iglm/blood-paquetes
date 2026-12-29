@@ -1,2 +1,4 @@
-// bioinsumos: cálculo genérico y público de campo, sin datos privados.
-fn indice_bioinsumos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// bioinsumos: formula real del tema, datos genericos y publicos.
+namespace bioinsumos
+
+pub fn dosis_bioinsumo(area_ha: f64, litros_por_ha: f64) -> f64 { area_ha * litros_por_ha }

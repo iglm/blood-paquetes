@@ -1,8 +1,8 @@
 # roya-cafe
 
-Propósito: índice genérico de roya-cafe para campo colombiano, en Blood puro con package.blood y lib.blood, sin println.
+Propósito: cálculo real de roya-cafe para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: un valor de 30 frente a referencia de 100 da índice 30 por ciento.
+Ejemplo de finca: 30 hojas enfermas de 200 = 15 por ciento de incidencia.
 
-Estado: no compilado en la máquina de Muse 10; sintaxis según la receta que compiló en Blood 0.0.26 en la ola 1.
-Licencia: código propio, sin portar terceros.
+Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
+Licencia: código propio desde fórmulas públicas.

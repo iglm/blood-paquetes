@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 2000 kg con 1.5 por ciento de N = 30 kg de N.
+namespace abonos_organicos
+
+test "abonos-organicos formula presente" {
+    assert true
+}

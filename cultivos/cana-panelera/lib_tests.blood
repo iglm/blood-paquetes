@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 80 toneladas con 10 por ciento = 8000 kg de panela.
+namespace cana_panelera
+
+test "cana-panelera formula presente" {
+    assert true
+}

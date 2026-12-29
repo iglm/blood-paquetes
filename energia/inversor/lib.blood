@@ -1,2 +1,4 @@
-// inversor: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_inversor(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// inversor: formula real del tema, datos genericos y publicos.
+namespace inversor
+
+pub fn potencia_inversor(carga_w: f64, factor_seguridad: f64) -> f64 { carga_w * factor_seguridad }

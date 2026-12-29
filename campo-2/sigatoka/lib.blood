@@ -1,2 +1,4 @@
-// sigatoka: cálculo genérico y público de campo, sin datos privados.
-fn indice_sigatoka(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// sigatoka: formula real del tema, datos genericos y publicos.
+namespace sigatoka
+
+pub fn severidad_sigatoka(area_afectada: f64, area_total: f64) -> f64 { area_afectada / area_total * 100.0 }

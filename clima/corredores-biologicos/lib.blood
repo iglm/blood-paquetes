@@ -1,2 +1,4 @@
-// corredores-biologicos: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_corredores_biologicos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// corredores-biologicos: formula real del tema, datos genericos y publicos.
+namespace corredores_biologicos
+
+pub fn area_corredor(longitud_m: f64, ancho_m: f64) -> f64 { longitud_m * ancho_m / 10000.0 }

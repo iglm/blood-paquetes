@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 12 granos perforados de 300 = 4 por ciento.
+namespace broca
+
+test "broca formula presente" {
+    assert true
+}

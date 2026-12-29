@@ -1,2 +1,4 @@
-// humedad-relativa: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_humedad_relativa(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// humedad-relativa: formula real del tema, datos genericos y publicos.
+namespace humedad_relativa
+
+pub fn humedad_relativa(vapor_actual: f64, vapor_saturacion: f64) -> f64 { vapor_actual / vapor_saturacion * 100.0 }

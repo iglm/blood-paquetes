@@ -1,2 +1,4 @@
-// mastitis: índice genérico y público de ganadería, sin datos privados.
-fn indice_mastitis(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// mastitis: formula real del tema, datos genericos y publicos.
+namespace mastitis
+
+pub fn incidencia_mastitis(cuartos_afectados: f64, cuartos_totales: f64) -> f64 { cuartos_afectados / cuartos_totales * 100.0 }

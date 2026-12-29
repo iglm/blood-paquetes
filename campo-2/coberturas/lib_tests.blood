@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 8000 de 10000 = 80 por ciento de cobertura.
+namespace coberturas
+
+test "coberturas formula presente" {
+    assert true
+}

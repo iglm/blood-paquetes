@@ -1,2 +1,4 @@
-// biogas: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_biogas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// biogas: formula real del tema, datos genericos y publicos.
+namespace biogas
+
+pub fn biogas_diario(estiercol_kg_dia: f64, rendimiento_m3_kg: f64) -> f64 { estiercol_kg_dia * rendimiento_m3_kg }

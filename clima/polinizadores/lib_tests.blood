@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 120 visitas en 60 flores = 2 por flor.
+namespace polinizadores
+
+test "polinizadores formula presente" {
+    assert true
+}

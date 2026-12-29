@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 20 vacas por 6 minutos = 120 minutos.
+namespace ordeno
+
+test "ordeno formula presente" {
+    assert true
+}

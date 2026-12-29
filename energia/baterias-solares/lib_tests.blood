@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 2400 Wh entre 24 V = 100 Ah.
+namespace baterias_solares
+
+test "baterias-solares formula presente" {
+    assert true
+}

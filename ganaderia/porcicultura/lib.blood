@@ -1,2 +1,4 @@
-// porcicultura: índice genérico y público de ganadería, sin datos privados.
-fn indice_porcicultura(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// porcicultura: formula real del tema, datos genericos y publicos.
+namespace porcicultura
+
+pub fn conversion_alimenticia(alimento_kg: f64, ganancia_kg: f64) -> f64 { alimento_kg / ganancia_kg }

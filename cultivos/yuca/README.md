@@ -1,8 +1,8 @@
 # yuca
 
-Propósito: índice genérico de yuca para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de yuca para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 1000 kg con 25 por ciento = 250 kg de almidon.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

@@ -1,2 +1,4 @@
-// reproduccion-bovina: índice genérico y público de ganadería, sin datos privados.
-fn indice_reproduccion_bovina(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// reproduccion-bovina: formula real del tema, datos genericos y publicos.
+namespace reproduccion_bovina
+
+pub fn tasa_prenez(vacas_prenadas: f64, vacas_servidas: f64) -> f64 { vacas_prenadas / vacas_servidas * 100.0 }

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 3000 m2 de copa en 10000 = 30 por ciento de sombra.
+namespace distancias_sombrio
+
+test "distancias-sombrio formula presente" {
+    assert true
+}

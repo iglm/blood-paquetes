@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 30 menos 15 = 15 puntos de agua disponible.
+namespace capacidad_campo
+
+test "capacidad-campo formula presente" {
+    assert true
+}

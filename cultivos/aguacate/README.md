@@ -1,8 +1,8 @@
 # aguacate
 
-Propósito: índice genérico de aguacate para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de aguacate para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 156 arboles por 60 kg = 9360 kg por hectarea.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

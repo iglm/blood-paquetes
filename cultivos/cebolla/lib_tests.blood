@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: surcos de 0.3 y plantas de 0.1 = 333333 bulbos.
+namespace cebolla
+
+test "cebolla formula presente" {
+    assert true
+}

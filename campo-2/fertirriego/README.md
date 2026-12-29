@@ -1,8 +1,8 @@
 # fertirriego
 
-Propósito: índice genérico de fertirriego para campo colombiano, en Blood puro con package.blood y lib.blood, sin println.
+Propósito: cálculo real de fertirriego para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: un valor de 30 frente a referencia de 100 da índice 30 por ciento.
+Ejemplo de finca: 10 kg en 50 m3 = 0.2 kg por m3.
 
-Estado: no compilado en la máquina de Muse 10; sintaxis según la receta que compiló en Blood 0.0.26 en la ola 1.
-Licencia: código propio, sin portar terceros.
+Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
+Licencia: código propio desde fórmulas públicas.

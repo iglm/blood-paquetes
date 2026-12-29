@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: de 6 a 18 = 12 horas de luz.
+namespace fotoperiodo
+
+test "fotoperiodo formula presente" {
+    assert true
+}

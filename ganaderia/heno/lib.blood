@@ -1,2 +1,4 @@
-// heno: índice genérico y público de ganadería, sin datos privados.
-fn indice_heno(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// heno: formula real del tema, datos genericos y publicos.
+namespace heno
+
+pub fn perdida_henificacion(peso_verde_kg: f64, peso_seco_kg: f64) -> f64 { (peso_verde_kg - peso_seco_kg) / peso_verde_kg * 100.0 }

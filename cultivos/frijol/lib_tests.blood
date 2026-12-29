@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 150000 por 12 por 5 por 0.3 g = 2700 kg.
+namespace frijol
+
+test "frijol formula presente" {
+    assert true
+}

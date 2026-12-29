@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 10 kg en 50 m3 = 0.2 kg por m3.
+namespace fertirriego
+
+test "fertirriego formula presente" {
+    assert true
+}

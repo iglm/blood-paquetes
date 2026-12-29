@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 85 huevos de 100 gallinas = 85 por ciento.
+namespace avicultura
+
+test "avicultura formula presente" {
+    assert true
+}

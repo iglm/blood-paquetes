@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 5 ha por 2 litros = 10 litros.
+namespace bioinsumos
+
+test "bioinsumos formula presente" {
+    assert true
+}

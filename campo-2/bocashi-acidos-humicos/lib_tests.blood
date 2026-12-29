@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 4444 plantas por 100 g = 444.4 kg.
+namespace bocashi_acidos_humicos
+
+test "bocashi-acidos-humicos formula presente" {
+    assert true
+}

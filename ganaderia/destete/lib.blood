@@ -1,2 +1,4 @@
-// destete: índice genérico y público de ganadería, sin datos privados.
-fn indice_destete(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// destete: formula real del tema, datos genericos y publicos.
+namespace destete
+
+pub fn ganancia_predestete(peso_destete_kg: f64, peso_nacimiento_kg: f64, dias: f64) -> f64 { (peso_destete_kg - peso_nacimiento_kg) / dias }

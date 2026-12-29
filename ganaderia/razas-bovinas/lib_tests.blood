@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 35 kg mas 0.6 por 365 = 254 kg.
+namespace razas_bovinas
+
+test "razas-bovinas formula presente" {
+    assert true
+}

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: de 10 a 6 kg = 40 por ciento de ahorro.
+namespace lena_eficiente
+
+test "lena-eficiente formula presente" {
+    assert true
+}

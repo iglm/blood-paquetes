@@ -1,2 +1,4 @@
-// mango: índice genérico y público de cultivo, sin datos privados.
-fn indice_mango(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// mango: formula real del tema, datos genericos y publicos.
+namespace mango
+
+pub fn frutos_arbol(kg_por_arbol: f64, peso_fruto_kg: f64) -> f64 { kg_por_arbol / peso_fruto_kg }

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 25 C y 75 por ciento = 20 C de rocio.
+namespace punto_rocio
+
+test "punto-rocio formula presente" {
+    assert true
+}

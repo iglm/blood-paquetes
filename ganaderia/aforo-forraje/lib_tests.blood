@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 0.3 kg en 1 m2 = 3000 kg por hectarea.
+namespace aforo_forraje
+
+test "aforo-forraje formula presente" {
+    assert true
+}

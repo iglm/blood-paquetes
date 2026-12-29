@@ -1,8 +1,8 @@
 # materia-organica
 
-Propósito: índice genérico de materia-organica para campo colombiano, en Blood puro con package.blood y lib.blood, sin println.
+Propósito: cálculo real de materia-organica para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: un valor de 30 frente a referencia de 100 da índice 30 por ciento.
+Ejemplo de finca: 5.172 por ciento de materia organica = 3 por ciento de carbono.
 
-Estado: no compilado en la máquina de Muse 10; sintaxis según la receta que compiló en Blood 0.0.26 en la ola 1.
-Licencia: código propio, sin portar terceros.
+Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
+Licencia: código propio desde fórmulas públicas.

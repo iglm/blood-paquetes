@@ -1,2 +1,4 @@
-// ph-encalado-fino: cálculo genérico y público de campo, sin datos privados.
-fn indice_ph_encalado_fino(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// ph-encalado-fino: formula real del tema, datos genericos y publicos.
+namespace ph_encalado_fino
+
+pub fn necesidad_cal(acidez_intercambiable: f64, factor: f64) -> f64 { acidez_intercambiable * factor }

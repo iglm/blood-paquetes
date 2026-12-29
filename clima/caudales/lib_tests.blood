@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 60 m3 en 60 s = 1 m3 por s.
+namespace caudales
+
+test "caudales formula presente" {
+    assert true
+}

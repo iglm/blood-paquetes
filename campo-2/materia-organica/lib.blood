@@ -1,2 +1,4 @@
-// materia-organica: cálculo genérico y público de campo, sin datos privados.
-fn indice_materia_organica(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// materia-organica: formula real del tema, datos genericos y publicos.
+namespace materia_organica
+
+pub fn carbono_organico(materia_organica_pct: f64) -> f64 { materia_organica_pct / 1.724 }

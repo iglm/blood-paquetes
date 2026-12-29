@@ -1,2 +1,4 @@
-// aforo-forraje: índice genérico y público de ganadería, sin datos privados.
-fn indice_aforo_forraje(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// aforo-forraje: formula real del tema, datos genericos y publicos.
+namespace aforo_forraje
+
+pub fn aforo_kg_ha(peso_muestra_kg: f64, area_muestra_m2: f64) -> f64 { peso_muestra_kg / area_muestra_m2 * 10000.0 }

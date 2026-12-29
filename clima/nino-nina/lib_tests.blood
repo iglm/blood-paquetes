@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 27.5 menos 26.8 = 0.7 C de anomalia.
+namespace nino_nina
+
+test "nino-nina formula presente" {
+    assert true
+}

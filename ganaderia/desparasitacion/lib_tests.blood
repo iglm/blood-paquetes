@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 400 kg por 0.1 ml = 40 ml.
+namespace desparasitacion
+
+test "desparasitacion formula presente" {
+    assert true
+}

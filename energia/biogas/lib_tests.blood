@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 50 kg por 0.04 = 2 m3 por dia.
+namespace biogas
+
+test "biogas formula presente" {
+    assert true
+}

@@ -1,2 +1,4 @@
-// estaciones: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_estaciones(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// estaciones: formula real del tema, datos genericos y publicos.
+namespace estaciones
+
+pub fn lluvia_estacional(lluvia_mes_mm: f64, meses: f64) -> f64 { lluvia_mes_mm * meses }

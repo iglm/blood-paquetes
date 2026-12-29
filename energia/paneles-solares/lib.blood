@@ -1,2 +1,4 @@
-// paneles-solares: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_paneles_solares(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// paneles-solares: formula real del tema, datos genericos y publicos.
+namespace paneles_solares
+
+pub fn paneles_necesarios(consumo_diario_wh: f64, panel_wp: f64, horas_sol: f64) -> f64 { consumo_diario_wh / (panel_wp * horas_sol) }

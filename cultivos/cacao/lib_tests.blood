@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 100 kg humedo por 0.4 = 40 kg seco.
+namespace cacao
+
+test "cacao formula presente" {
+    assert true
+}

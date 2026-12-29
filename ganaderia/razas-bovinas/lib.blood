@@ -1,2 +1,4 @@
-// razas-bovinas: índice genérico y público de ganadería, sin datos privados.
-fn indice_razas_bovinas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// razas-bovinas: formula real del tema, datos genericos y publicos.
+namespace razas_bovinas
+
+pub fn peso_adulto_estimado(peso_nacimiento_kg: f64, ganancia_diaria_kg: f64, dias: f64) -> f64 { peso_nacimiento_kg + ganancia_diaria_kg * dias }

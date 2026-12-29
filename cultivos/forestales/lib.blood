@@ -1,2 +1,4 @@
-// forestales: índice genérico y público de cultivo, sin datos privados.
-fn indice_forestales(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// forestales: formula real del tema, datos genericos y publicos.
+namespace forestales
+
+pub fn volumen_madera(diametro_m: f64, altura_m: f64, factor_forma: f64) -> f64 { 3.1416 * diametro_m * diametro_m / 4.0 * altura_m * factor_forma }

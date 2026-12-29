@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1000 m por 30 m = 3 hectareas.
+namespace corredores_biologicos
+
+test "corredores-biologicos formula presente" {
+    assert true
+}

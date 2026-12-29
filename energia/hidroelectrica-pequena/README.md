@@ -1,8 +1,8 @@
 # hidroelectrica-pequena
 
-Propósito: índice genérico de hidroelectrica-pequena para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de hidroelectrica-pequena para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 0.1 m3 por s, 20 m, 0.7 = 13.7 kW.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

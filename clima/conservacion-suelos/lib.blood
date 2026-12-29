@@ -1,2 +1,4 @@
-// conservacion-suelos: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_conservacion_suelos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// conservacion-suelos: formula real del tema, datos genericos y publicos.
+namespace conservacion_suelos
+
+pub fn suelo_conservado(perdida_sin_practica: f64, perdida_con_practica: f64) -> f64 { perdida_sin_practica - perdida_con_practica }

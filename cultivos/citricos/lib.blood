@@ -1,2 +1,4 @@
-// citricos: índice genérico y público de cultivo, sin datos privados.
-fn indice_citricos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// citricos: formula real del tema, datos genericos y publicos.
+namespace citricos
+
+pub fn cajas_citricos(kg_totales: f64, kg_por_caja: f64) -> f64 { kg_totales / kg_por_caja }

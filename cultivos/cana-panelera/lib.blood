@@ -1,2 +1,4 @@
-// cana-panelera: índice genérico y público de cultivo, sin datos privados.
-fn indice_cana_panelera(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// cana-panelera: formula real del tema, datos genericos y publicos.
+namespace cana_panelera
+
+pub fn panela_estimada(cana_toneladas: f64, rendimiento_pct: f64) -> f64 { cana_toneladas * 1000.0 * rendimiento_pct / 100.0 }

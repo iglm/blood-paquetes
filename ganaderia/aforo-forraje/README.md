@@ -1,8 +1,8 @@
 # aforo-forraje
 
-Propósito: índice genérico de aforo-forraje para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de aforo-forraje para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 0.3 kg en 1 m2 = 3000 kg por hectarea.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

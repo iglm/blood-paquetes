@@ -1,2 +1,4 @@
-// regulador: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_regulador(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// regulador: formula real del tema, datos genericos y publicos.
+namespace regulador
+
+pub fn corriente_regulador(potencia_paneles_w: f64, voltaje_bateria: f64) -> f64 { potencia_paneles_w / voltaje_bateria }

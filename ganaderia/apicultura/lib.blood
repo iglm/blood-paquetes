@@ -1,2 +1,4 @@
-// apicultura: índice genérico y público de ganadería, sin datos privados.
-fn indice_apicultura(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// apicultura: formula real del tema, datos genericos y publicos.
+namespace apicultura
+
+pub fn miel_por_colmena(miel_total_kg: f64, colmenas: f64) -> f64 { miel_total_kg / colmenas }

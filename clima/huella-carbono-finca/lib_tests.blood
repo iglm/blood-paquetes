@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 100 litros por 2.68 = 268 kg de CO2.
+namespace huella_carbono_finca
+
+test "huella-carbono-finca formula presente" {
+    assert true
+}

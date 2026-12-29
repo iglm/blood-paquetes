@@ -1,2 +1,4 @@
-// coberturas: cálculo genérico y público de campo, sin datos privados.
-fn indice_coberturas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// coberturas: formula real del tema, datos genericos y publicos.
+namespace coberturas
+
+pub fn cobertura_pct(area_cubierta_m2: f64, area_total_m2: f64) -> f64 { area_cubierta_m2 / area_total_m2 * 100.0 }

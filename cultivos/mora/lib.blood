@@ -1,2 +1,4 @@
-// mora: índice genérico y público de cultivo, sin datos privados.
-fn indice_mora(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// mora: formula real del tema, datos genericos y publicos.
+namespace mora
+
+pub fn rendimiento_mora(plantas_ha: f64, kg_por_planta: f64) -> f64 { plantas_ha * kg_por_planta }

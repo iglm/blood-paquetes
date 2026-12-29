@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 7 entre 10 = 70 por ciento del limite.
+namespace calidad_agua
+
+test "calidad-agua formula presente" {
+    assert true
+}

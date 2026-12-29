@@ -1,2 +1,4 @@
-// lena-eficiente: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_lena_eficiente(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// lena-eficiente: formula real del tema, datos genericos y publicos.
+namespace lena_eficiente
+
+pub fn ahorro_lena(consumo_tradicional_kg: f64, consumo_mejorado_kg: f64) -> f64 { (consumo_tradicional_kg - consumo_mejorado_kg) / consumo_tradicional_kg * 100.0 }

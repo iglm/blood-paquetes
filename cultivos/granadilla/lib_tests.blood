@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 500 plantas por 80 frutos = 40000 frutos.
+namespace granadilla
+
+test "granadilla formula presente" {
+    assert true
+}

@@ -1,2 +1,4 @@
-// baterias-solares: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_baterias_solares(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// baterias-solares: formula real del tema, datos genericos y publicos.
+namespace baterias_solares
+
+pub fn capacidad_bateria_ah(energia_wh: f64, voltaje: f64) -> f64 { energia_wh / voltaje }

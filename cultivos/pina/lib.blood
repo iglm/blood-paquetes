@@ -1,2 +1,4 @@
-// pina: índice genérico y público de cultivo, sin datos privados.
-fn indice_pina(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// pina: formula real del tema, datos genericos y publicos.
+namespace pina
+
+pub fn plantas_pina_ha(distancia_surco_m: f64, distancia_planta_m: f64) -> f64 { 10000.0 / (distancia_surco_m * distancia_planta_m) }

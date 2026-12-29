@@ -1,8 +1,8 @@
 # produccion-leche
 
-Propósito: índice genérico de produccion-leche para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de produccion-leche para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 20 vacas por 8 litros = 160 litros.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

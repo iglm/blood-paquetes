@@ -1,2 +1,4 @@
-// compost: cálculo genérico y público de campo, sin datos privados.
-fn indice_compost(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// compost: formula real del tema, datos genericos y publicos.
+namespace compost
+
+pub fn reduccion_volumen(volumen_inicial_m3: f64, volumen_final_m3: f64) -> f64 { (volumen_inicial_m3 - volumen_final_m3) / volumen_inicial_m3 * 100.0 }

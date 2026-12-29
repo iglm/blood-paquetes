@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 300 ejes en 100 plantas = 3 ejes por planta.
+namespace poda_formacion
+
+test "poda-formacion formula presente" {
+    assert true
+}

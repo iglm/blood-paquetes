@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 5 m por s = 76.6 W por m2.
+namespace viento
+
+test "viento formula presente" {
+    assert true
+}

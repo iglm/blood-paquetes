@@ -1,2 +1,4 @@
-// tanques: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_tanques(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// tanques: formula real del tema, datos genericos y publicos.
+namespace tanques
+
+pub fn autonomia_tanque(volumen_litros: f64, consumo_diario_litros: f64) -> f64 { volumen_litros / consumo_diario_litros }

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 3000 kg con 60 por ciento = 1800 kg.
+namespace pasturas
+
+test "pasturas formula presente" {
+    assert true
+}

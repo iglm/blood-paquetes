@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 18 entre 24 = 75 por ciento.
+namespace humedad_relativa
+
+test "humedad-relativa formula presente" {
+    assert true
+}

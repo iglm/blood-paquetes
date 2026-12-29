@@ -1,2 +1,4 @@
-// carga-animal: índice genérico y público de ganadería, sin datos privados.
-fn indice_carga_animal(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// carga-animal: formula real del tema, datos genericos y publicos.
+namespace carga_animal
+
+pub fn carga_ua_ha(unidades_animales: f64, area_ha: f64) -> f64 { unidades_animales / area_ha }

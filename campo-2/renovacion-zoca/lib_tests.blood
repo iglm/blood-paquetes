@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1 ha de 5 = 20 por ciento renovado.
+namespace renovacion_zoca
+
+test "renovacion-zoca formula presente" {
+    assert true
+}

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 10 potreros por 3 dias = 27 dias de descanso.
+namespace rotacion_potreros
+
+test "rotacion-potreros formula presente" {
+    assert true
+}

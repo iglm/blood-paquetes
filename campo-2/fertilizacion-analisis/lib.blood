@@ -1,2 +1,4 @@
-// fertilizacion-analisis: cálculo genérico y público de campo, sin datos privados.
-fn indice_fertilizacion_analisis(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// fertilizacion-analisis: formula real del tema, datos genericos y publicos.
+namespace fertilizacion_analisis
+
+pub fn dosis_nutriente(requerimiento_kg_ha: f64, aporte_suelo_kg_ha: f64, eficiencia: f64) -> f64 { (requerimiento_kg_ha - aporte_suelo_kg_ha) / eficiencia }

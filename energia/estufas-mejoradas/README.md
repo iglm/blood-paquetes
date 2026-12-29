@@ -1,8 +1,8 @@
 # estufas-mejoradas
 
-Propósito: índice genérico de estufas-mejoradas para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de estufas-mejoradas para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: 35 entre 100 = 35 por ciento de eficiencia.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

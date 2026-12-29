@@ -1,2 +1,4 @@
-// hidroelectrica-pequena: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_hidroelectrica_pequena(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// hidroelectrica-pequena: formula real del tema, datos genericos y publicos.
+namespace hidroelectrica_pequena
+
+pub fn potencia_hidro(caudal_m3_s: f64, altura_m: f64, eficiencia: f64) -> f64 { 9.81 * caudal_m3_s * altura_m * eficiencia }

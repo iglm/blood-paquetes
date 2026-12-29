@@ -1,2 +1,4 @@
-// estufas-mejoradas: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_estufas_mejoradas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// estufas-mejoradas: formula real del tema, datos genericos y publicos.
+namespace estufas_mejoradas
+
+pub fn eficiencia_estufa(energia_util: f64, energia_lena: f64) -> f64 { energia_util / energia_lena * 100.0 }

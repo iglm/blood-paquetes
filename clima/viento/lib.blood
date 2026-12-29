@@ -1,2 +1,4 @@
-// viento: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_viento(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// viento: formula real del tema, datos genericos y publicos.
+namespace viento
+
+pub fn energia_viento(velocidad_ms: f64) -> f64 { 0.5 * 1.225 * velocidad_ms * velocidad_ms * velocidad_ms }

@@ -1,2 +1,4 @@
-// fases-lunares: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_fases_lunares(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// fases-lunares: formula real del tema, datos genericos y publicos.
+namespace fases_lunares
+
+pub fn edad_luna(dias_desde_luna_nueva: f64) -> f64 { dias_desde_luna_nueva - 29.53 * (dias_desde_luna_nueva / 29.53) }

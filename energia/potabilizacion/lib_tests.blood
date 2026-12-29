@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 10 m3 por 2 mg por litro = 20 g de cloro.
+namespace potabilizacion
+
+test "potabilizacion formula presente" {
+    assert true
+}

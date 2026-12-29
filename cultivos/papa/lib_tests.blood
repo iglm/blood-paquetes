@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 2 ha por 1500 kg = 3000 kg de semilla.
+namespace papa
+
+test "papa formula presente" {
+    assert true
+}

@@ -1,2 +1,4 @@
-// potabilizacion: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_potabilizacion(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// potabilizacion: formula real del tema, datos genericos y publicos.
+namespace potabilizacion
+
+pub fn dosis_cloro(volumen_m3: f64, dosis_mg_litro: f64) -> f64 { volumen_m3 * dosis_mg_litro }

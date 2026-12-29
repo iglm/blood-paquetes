@@ -1,8 +1,8 @@
 # lena-eficiente
 
-Propósito: índice genérico de lena-eficiente para finca colombiana, Blood puro sin println.
+Propósito: cálculo real de lena-eficiente para campo colombiano, Blood puro sin println.
 
-Ejemplo de finca: valor 30 frente a referencia 100 da índice 30 por ciento.
+Ejemplo de finca: de 10 a 6 kg = 40 por ciento de ahorro.
 
 Estado: no compilado en la máquina de Muse 10; sintaxis según receta probada en Blood 0.0.26.
-Licencia: código propio.
+Licencia: código propio desde fórmulas públicas.

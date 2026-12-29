@@ -1,2 +1,4 @@
-// acueducto-veredal: índice genérico y público de energía y agua rural, sin datos privados.
-fn indice_acueducto_veredal(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// acueducto-veredal: formula real del tema, datos genericos y publicos.
+namespace acueducto_veredal
+
+pub fn dotacion_veredal(habitantes: f64, litros_habitante_dia: f64) -> f64 { habitantes * litros_habitante_dia }

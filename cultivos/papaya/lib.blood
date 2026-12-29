@@ -1,2 +1,4 @@
-// papaya: índice genérico y público de cultivo, sin datos privados.
-fn indice_papaya(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// papaya: formula real del tema, datos genericos y publicos.
+namespace papaya
+
+pub fn rendimiento_papaya(plantas_ha: f64, frutos_planta: f64, peso_fruto_kg: f64) -> f64 { plantas_ha * frutos_planta * peso_fruto_kg }

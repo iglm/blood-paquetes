@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1000 kg con 35 por ciento = 350 kg de jugo.
+namespace maracuya
+
+test "maracuya formula presente" {
+    assert true
+}

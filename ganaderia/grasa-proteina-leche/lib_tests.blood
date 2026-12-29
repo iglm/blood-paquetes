@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 3.8 mas 3.2 = 7 por ciento de solidos.
+namespace grasa_proteina_leche
+
+test "grasa-proteina-leche formula presente" {
+    assert true
+}

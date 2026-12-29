@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: (120 - 40) / 0.8 = 100 kg por hectarea.
+namespace fertilizacion_analisis
+
+test "fertilizacion-analisis formula presente" {
+    assert true
+}

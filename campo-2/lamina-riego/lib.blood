@@ -1,2 +1,4 @@
-// lamina-riego: cálculo genérico y público de campo, sin datos privados.
-fn indice_lamina_riego(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// lamina-riego: formula real del tema, datos genericos y publicos.
+namespace lamina_riego
+
+pub fn lamina_neta(deficit_mm: f64, eficiencia: f64) -> f64 { deficit_mm / eficiencia }

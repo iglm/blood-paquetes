@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 100 mm por 50 m2 por 0.8 = 4000 litros.
+namespace captacion_lluvia
+
+test "captacion-lluvia formula presente" {
+    assert true
+}

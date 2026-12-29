@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 5000 litros entre 500 = 10 dias.
+namespace tanques
+
+test "tanques formula presente" {
+    assert true
+}

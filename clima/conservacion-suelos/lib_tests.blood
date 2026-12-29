@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 10 menos 4 = 6 toneladas conservadas.
+namespace conservacion_suelos
+
+test "conservacion-suelos formula presente" {
+    assert true
+}

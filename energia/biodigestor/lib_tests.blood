@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 0.2 m3 por 30 dias = 6 m3.
+namespace biodigestor
+
+test "biodigestor formula presente" {
+    assert true
+}

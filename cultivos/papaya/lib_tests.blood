@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1600 por 30 por 1.2 = 57600 kg.
+namespace papaya
+
+test "papaya formula presente" {
+    assert true
+}

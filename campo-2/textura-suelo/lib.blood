@@ -1,2 +1,4 @@
-// textura-suelo: cálculo genérico y público de campo, sin datos privados.
-fn indice_textura_suelo(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// textura-suelo: formula real del tema, datos genericos y publicos.
+namespace textura_suelo
+
+pub fn porcentaje_arcilla(masa_arcilla_g: f64, masa_total_g: f64) -> f64 { masa_arcilla_g / masa_total_g * 100.0 }

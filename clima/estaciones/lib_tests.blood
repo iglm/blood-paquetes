@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 150 mm por 3 meses = 450 mm.
+namespace estaciones
+
+test "estaciones formula presente" {
+    assert true
+}

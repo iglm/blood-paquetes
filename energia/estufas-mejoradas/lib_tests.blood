@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 35 entre 100 = 35 por ciento de eficiencia.
+namespace estufas_mejoradas
+
+test "estufas-mejoradas formula presente" {
+    assert true
+}

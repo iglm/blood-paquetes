@@ -1,2 +1,4 @@
-// radiacion-solar: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_radiacion_solar(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// radiacion-solar: formula real del tema, datos genericos y publicos.
+namespace radiacion_solar
+
+pub fn radiacion_diaria(irradiancia_w_m2: f64, horas: f64) -> f64 { irradiancia_w_m2 * horas / 1000.0 }

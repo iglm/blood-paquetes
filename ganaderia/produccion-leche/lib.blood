@@ -1,2 +1,4 @@
-// produccion-leche: índice genérico y público de ganadería, sin datos privados.
-fn indice_produccion_leche(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// produccion-leche: formula real del tema, datos genericos y publicos.
+namespace produccion_leche
+
+pub fn leche_diaria(vacas_ordeno: f64, litros_por_vaca: f64) -> f64 { vacas_ordeno * litros_por_vaca }

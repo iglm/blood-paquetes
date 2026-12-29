@@ -1,2 +1,4 @@
-// distancias-sombrio: cálculo genérico y público de campo, sin datos privados.
-fn indice_distancias_sombrio(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// distancias-sombrio: formula real del tema, datos genericos y publicos.
+namespace distancias_sombrio
+
+pub fn sombra_pct(copas_m2: f64, area_m2: f64) -> f64 { copas_m2 / area_m2 * 100.0 }

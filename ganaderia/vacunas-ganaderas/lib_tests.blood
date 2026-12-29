@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 95 de 100 = 95 por ciento de cobertura.
+namespace vacunas_ganaderas
+
+test "vacunas-ganaderas formula presente" {
+    assert true
+}

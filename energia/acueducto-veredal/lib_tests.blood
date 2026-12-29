@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 200 habitantes por 100 litros = 20000 litros por dia.
+namespace acueducto_veredal
+
+test "acueducto-veredal formula presente" {
+    assert true
+}

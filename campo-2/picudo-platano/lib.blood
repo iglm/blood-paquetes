@@ -1,2 +1,4 @@
-// picudo-platano: cálculo genérico y público de campo, sin datos privados.
-fn indice_picudo_platano(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// picudo-platano: formula real del tema, datos genericos y publicos.
+namespace picudo_platano
+
+pub fn danio_picudo(plantas_afectadas: f64, plantas_totales: f64) -> f64 { plantas_afectadas / plantas_totales * 100.0 }

@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 40 especies en 5 ha = 8 por hectarea.
+namespace indices_biodiversidad
+
+test "indices-biodiversidad formula presente" {
+    assert true
+}

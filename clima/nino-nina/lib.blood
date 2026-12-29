@@ -1,2 +1,4 @@
-// nino-nina: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_nino_nina(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// nino-nina: formula real del tema, datos genericos y publicos.
+namespace nino_nina
+
+pub fn anomalia_temperatura(temp_actual_c: f64, temp_historica_c: f64) -> f64 { temp_actual_c - temp_historica_c }

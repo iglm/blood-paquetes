@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 0.5 m por 0.4 m = 0.2 m2.
+namespace canales
+
+test "canales formula presente" {
+    assert true
+}

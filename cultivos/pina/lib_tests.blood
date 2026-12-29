@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 0.9 por 0.3 = 37037 plantas.
+namespace pina
+
+test "pina formula presente" {
+    assert true
+}

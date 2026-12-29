@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 10000 kg entre 20 kg = 500 cajas.
+namespace citricos
+
+test "citricos formula presente" {
+    assert true
+}

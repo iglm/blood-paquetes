@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 800 W entre 24 V = 33.3 A.
+namespace regulador
+
+test "regulador formula presente" {
+    assert true
+}

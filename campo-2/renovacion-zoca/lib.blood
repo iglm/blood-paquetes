@@ -1,2 +1,4 @@
-// renovacion-zoca: cálculo genérico y público de campo, sin datos privados.
-fn indice_renovacion_zoca(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// renovacion-zoca: formula real del tema, datos genericos y publicos.
+namespace renovacion_zoca
+
+pub fn porcentaje_renovado(area_renovada_ha: f64, area_total_ha: f64) -> f64 { area_renovada_ha / area_total_ha * 100.0 }

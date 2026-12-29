@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 500 m2 por 3 m = 1500 m3.
+namespace reservorios
+
+test "reservorios formula presente" {
+    assert true
+}

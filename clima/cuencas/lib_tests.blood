@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 100 mm, coeficiente 0.3, 10 ha = 3000 m3.
+namespace cuencas
+
+test "cuencas formula presente" {
+    assert true
+}

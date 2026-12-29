@@ -1,2 +1,4 @@
-// calidad-agua: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_calidad_agua(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// calidad-agua: formula real del tema, datos genericos y publicos.
+namespace calidad_agua
+
+pub fn indice_calidad(parametro_medido: f64, limite: f64) -> f64 { parametro_medido / limite * 100.0 }

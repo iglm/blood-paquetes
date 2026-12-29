@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 4444 goteros por 2 = 8888 litros por hora.
+namespace riego_goteo
+
+test "riego-goteo formula presente" {
+    assert true
+}

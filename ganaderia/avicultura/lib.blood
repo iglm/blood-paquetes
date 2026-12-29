@@ -1,2 +1,4 @@
-// avicultura: índice genérico y público de ganadería, sin datos privados.
-fn indice_avicultura(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// avicultura: formula real del tema, datos genericos y publicos.
+namespace avicultura
+
+pub fn postura_pct(huevos_dia: f64, gallinas: f64) -> f64 { huevos_dia / gallinas * 100.0 }

@@ -1,2 +1,4 @@
-// guayaba: índice genérico y público de cultivo, sin datos privados.
-fn indice_guayaba(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// guayaba: formula real del tema, datos genericos y publicos.
+namespace guayaba
+
+pub fn rendimiento_guayaba(arboles_ha: f64, kg_por_arbol: f64) -> f64 { arboles_ha * kg_por_arbol }

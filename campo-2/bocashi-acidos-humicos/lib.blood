@@ -1,2 +1,4 @@
-// bocashi-acidos-humicos: cálculo genérico y público de campo, sin datos privados.
-fn indice_bocashi_acidos_humicos(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// bocashi-acidos-humicos: formula real del tema, datos genericos y publicos.
+namespace bocashi_acidos_humicos
+
+pub fn dosis_bocashi(plantas: f64, gramos_por_planta: f64) -> f64 { plantas * gramos_por_planta / 1000.0 }

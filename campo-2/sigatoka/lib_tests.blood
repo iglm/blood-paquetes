@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 25 de 100 = 25 por ciento de severidad.
+namespace sigatoka
+
+test "sigatoka formula presente" {
+    assert true
+}

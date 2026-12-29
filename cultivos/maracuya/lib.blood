@@ -1,2 +1,4 @@
-// maracuya: índice genérico y público de cultivo, sin datos privados.
-fn indice_maracuya(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// maracuya: formula real del tema, datos genericos y publicos.
+namespace maracuya
+
+pub fn jugo_maracuya(fruta_kg: f64, rendimiento_jugo_pct: f64) -> f64 { fruta_kg * rendimiento_jugo_pct / 100.0 }

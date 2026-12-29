@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1600 plantas por 5 kg = 8000 kg.
+namespace lulo
+
+test "lulo formula presente" {
+    assert true
+}

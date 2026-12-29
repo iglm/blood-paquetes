@@ -1,2 +1,4 @@
-// punto-rocio: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_punto_rocio(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// punto-rocio: formula real del tema, datos genericos y publicos.
+namespace punto_rocio
+
+pub fn punto_rocio_aprox(temp_c: f64, humedad_pct: f64) -> f64 { temp_c - (100.0 - humedad_pct) / 5.0 }

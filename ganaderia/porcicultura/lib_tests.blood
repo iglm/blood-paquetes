@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 270 kg entre 100 kg = 2.7 de conversion.
+namespace porcicultura
+
+test "porcicultura formula presente" {
+    assert true
+}

@@ -1,2 +1,4 @@
-// desparasitacion: índice genérico y público de ganadería, sin datos privados.
-fn indice_desparasitacion(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// desparasitacion: formula real del tema, datos genericos y publicos.
+namespace desparasitacion
+
+pub fn dosis_desparasitante(peso_kg: f64, ml_por_kg: f64) -> f64 { peso_kg * ml_por_kg }

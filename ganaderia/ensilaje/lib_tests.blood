@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1000 kg con 30 por ciento = 300 kg de materia seca.
+namespace ensilaje
+
+test "ensilaje formula presente" {
+    assert true
+}

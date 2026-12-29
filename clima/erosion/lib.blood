@@ -1,2 +1,4 @@
-// erosion: índice genérico y público de clima y ambiente, sin datos privados.
-fn indice_erosion(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// erosion: formula real del tema, datos genericos y publicos.
+namespace erosion
+
+pub fn perdida_suelo(toneladas_ha: f64, area_ha: f64) -> f64 { toneladas_ha * area_ha }

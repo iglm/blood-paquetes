@@ -1,2 +1,4 @@
-// fertirriego: cálculo genérico y público de campo, sin datos privados.
-fn indice_fertirriego(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// fertirriego: formula real del tema, datos genericos y publicos.
+namespace fertirriego
+
+pub fn concentracion_fertirriego(fertilizante_kg: f64, volumen_m3: f64) -> f64 { fertilizante_kg / volumen_m3 }

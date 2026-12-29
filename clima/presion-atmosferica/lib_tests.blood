@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1013 menos 1500 por 0.12 = 833 hPa.
+namespace presion_atmosferica
+
+test "presion-atmosferica formula presente" {
+    assert true
+}

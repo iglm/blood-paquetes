@@ -1,2 +1,4 @@
-// pasturas: índice genérico y público de ganadería, sin datos privados.
-fn indice_pasturas(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// pasturas: formula real del tema, datos genericos y publicos.
+namespace pasturas
+
+pub fn forraje_disponible(biomasa_kg_ha: f64, utilizacion_pct: f64) -> f64 { biomasa_kg_ha * utilizacion_pct / 100.0 }

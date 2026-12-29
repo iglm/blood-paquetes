@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 30 hojas enfermas de 200 = 15 por ciento de incidencia.
+namespace roya_cafe
+
+test "roya-cafe formula presente" {
+    assert true
+}

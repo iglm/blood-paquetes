@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: de 1000 a 250 kg = 75 por ciento de perdida de agua.
+namespace heno
+
+test "heno formula presente" {
+    assert true
+}

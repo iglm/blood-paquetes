@@ -1,2 +1,4 @@
-// coco: índice genérico y público de cultivo, sin datos privados.
-fn indice_coco(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// coco: formula real del tema, datos genericos y publicos.
+namespace coco
+
+pub fn copra_coco(nueces: f64, kg_copra_por_nuez: f64) -> f64 { nueces * kg_copra_por_nuez }

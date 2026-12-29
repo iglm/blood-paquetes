@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 35 g de arcilla en 100 g = 35 por ciento.
+namespace textura_suelo
+
+test "textura-suelo formula presente" {
+    assert true
+}

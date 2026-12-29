@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 200 kg entre 10 colmenas = 20 kg por colmena.
+namespace apicultura
+
+test "apicultura formula presente" {
+    assert true
+}

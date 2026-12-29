@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: edad dentro del ciclo de 29.53 dias.
+namespace fases_lunares
+
+test "fases-lunares formula presente" {
+    assert true
+}

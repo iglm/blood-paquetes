@@ -1,2 +1,4 @@
-// gestacion: índice genérico y público de ganadería, sin datos privados.
-fn indice_gestacion(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
+// gestacion: formula real del tema, datos genericos y publicos.
+namespace gestacion
+
+pub fn dias_restantes_gestacion(dias_gestacion: f64) -> f64 { 283.0 - dias_gestacion }

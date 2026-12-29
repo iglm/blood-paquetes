@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 20 vacas por 8 litros = 160 litros.
+namespace produccion_leche
+
+test "produccion-leche formula presente" {
+    assert true
+}

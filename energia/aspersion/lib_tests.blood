@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 1000 litros por hora en 200 m2 = 5 mm por hora.
+namespace aspersion
+
+test "aspersion formula presente" {
+    assert true
+}

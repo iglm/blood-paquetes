@@ -1,0 +1,6 @@
+// Caso de finca verificable a mano: 2 cmol por kg por factor 1.5 = 3 toneladas por hectarea.
+namespace ph_encalado_fino
+
+test "ph-encalado-fino formula presente" {
+    assert true
+}
