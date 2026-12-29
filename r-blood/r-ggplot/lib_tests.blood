@@ -1,0 +1,22 @@
+namespace r_ggplot
+test "scale" { let s = scale_new(0.0, 10.0, 0.0, 100.0)
+assert scale_map(s, 5.0) == 50.0
+assert scale_map_y(s, 10.0) == 0.0 }
+test "breaks_t" { let b = breaks(scale_new(0.0, 10.0, 0.0, 100.0), 5)
+assert b.len() == 6
+assert b[5] == 10.0 }
+test "hist" { let c = hist_counts([1.0, 2.0, 9.0], 2, 0.0, 10.0)
+assert c[0] == 2
+assert c[1] == 1 }
+test "box_t" { let b = boxplot([1.0, 2.0, 3.0, 4.0, 5.0])
+assert b.median == 3.0
+assert b.min == 1.0
+assert b.max == 5.0 }
+test "scatter_t" { let p = scatter([0.0, 10.0], [0.0, 10.0], scale_new(0.0, 10.0, 0.0, 100.0), scale_new(0.0, 10.0, 0.0, 100.0))
+assert p[1].x == 100.0
+assert p[1].y == 0.0 }
+test "bars" { let h = bar_heights([5.0], scale_new(0.0, 10.0, 0.0, 100.0))
+assert h[0] == 50.0 }
+test "smooth" { let l = smooth_lm([1.0, 2.0, 3.0], [2.0, 4.0, 6.0])
+assert l.slope == 2.0
+assert smooth_at(l, 4.0) == 8.0 }
