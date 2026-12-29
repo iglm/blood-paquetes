@@ -1,0 +1,31 @@
+namespace r_agronomia
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.0001
+}
+
+test "ensayo cafe calculado a mano" {
+    let values: [f64] = [10.0, 12.0, 11.0, 14.0, 15.0, 13.0, 8.0, 9.0, 10.0]
+    let groups: [u64] = [0, 0, 0, 1, 1, 1, 2, 2, 2]
+    let means = treatment_means(values, groups, 3)?
+    assert means[0] == 11.0
+    assert means[1] == 14.0
+    assert means[2] == 9.0
+    let a = anova_oneway(values, groups, 3)?
+    assert close(a.ss_treatment, 38.0)
+    assert close(a.ss_error, 6.0)
+    assert close(a.ss_total, 44.0)
+    assert a.df_treatment == 2
+    assert a.df_error == 6
+    assert close(a.ms_treatment, 19.0)
+    assert close(a.ms_error, 1.0)
+    assert close(a.f_value, 19.0)
+    assert close(coefficient_variation(a.ms_error, a.grand_mean), 8.8235)
+    assert close(standard_error_mean(1.0, 3.0), 0.5774)
+    assert close(lsd(2.447, 1.0, 3.0), 1.9982)
+    assert close(tukey_hsd(4.34, 1.0, 3.0), 2.5058)
+    let r = ranking(means)
+    assert r[0] == 1
+    assert r[1] == 0
+    assert r[2] == 2
+}
