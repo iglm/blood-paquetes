@@ -1,0 +1,92 @@
+// Paquete original 20: numero-a-palabras-unidades
+// Unidades del 0 al 9 en español (cero, uno, dos, tres, cuatro,
+// cinco, seis, siete, ocho, nueve) representadas con códigos
+// numéricos, porque las funciones puras devuelven u64/bool:
+// el código de la unidad, la longitud de su palabra y el código
+// ASCII de su primera letra. Fuera de 0..=9: código 10, longitud 0.
+
+namespace i18n.numero_a_palabras_unidades;
+
+/// Verdadero si el número es una unidad del 0 al 9.
+pub fn es_unidad(numero: u64) -> bool {
+    numero <= 9
+}
+
+/// Código de la unidad: el propio número si es 0..=9, 10 si no.
+pub fn codigo_unidad(numero: u64) -> u64 {
+    if numero <= 9 {
+        numero
+    } else {
+        10
+    }
+}
+
+/// Longitud en letras de la palabra española de la unidad;
+/// 0 si el número no es una unidad.
+pub fn longitud_palabra(numero: u64) -> u64 {
+    if numero == 0 {
+        4
+    } else if numero == 1 {
+        3
+    } else if numero == 2 {
+        3
+    } else if numero == 3 {
+        4
+    } else if numero == 4 {
+        6
+    } else if numero == 5 {
+        5
+    } else if numero == 6 {
+        4
+    } else if numero == 7 {
+        5
+    } else if numero == 8 {
+        4
+    } else if numero == 9 {
+        5
+    } else {
+        0
+    }
+}
+
+/// Código ASCII de la primera letra de la palabra (cero→c, uno→u,
+/// dos→d, tres→t, cuatro→c, cinco→c, seis→s, siete→s, ocho→o,
+/// nueve→n); 0 si el número no es una unidad.
+pub fn primera_letra(numero: u64) -> u64 {
+    if numero == 0 {
+        99
+    } else if numero == 1 {
+        117
+    } else if numero == 2 {
+        100
+    } else if numero == 3 {
+        116
+    } else if numero == 4 {
+        99
+    } else if numero == 5 {
+        99
+    } else if numero == 6 {
+        115
+    } else if numero == 7 {
+        115
+    } else if numero == 8 {
+        111
+    } else if numero == 9 {
+        110
+    } else {
+        0
+    }
+}
+
+test "numero_a_palabras_unidades" {
+    assert es_unidad(0) == true;
+    assert es_unidad(9) == true;
+    assert es_unidad(10) == false;
+    assert codigo_unidad(7) == 7;
+    assert codigo_unidad(42) == 10;
+    assert longitud_palabra(0) == 4;
+    assert longitud_palabra(4) == 6;
+    assert longitud_palabra(9) == 5;
+    assert longitud_palabra(10) == 0;
+    assert primera_letra(8) == 111;
+}

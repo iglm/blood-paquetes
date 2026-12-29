@@ -1,0 +1,37 @@
+// Paquete 10: longitud tras truncar a un maximo.
+// Codigo original: la longitud truncada es el minimo de ambas.
+
+namespace texto10_truncar_longitud;
+
+pub fn longitud_truncada(longitud: u64, maximo: u64) -> u64 {
+    if longitud < maximo {
+        return longitud;
+    }
+    return maximo;
+}
+
+pub fn necesita_truncar(longitud: u64, maximo: u64) -> bool {
+    return longitud > maximo;
+}
+
+pub fn cabe_en_limite(longitud: u64, maximo: u64) -> bool {
+    return longitud <= maximo;
+}
+
+pub fn caracteres_recortados(longitud: u64, maximo: u64) -> u64 {
+    if longitud > maximo {
+        return longitud - maximo;
+    }
+    return 0;
+}
+
+test "casos" {
+    assert longitud_truncada(10, 4) == 4;
+    assert longitud_truncada(3, 4) == 3;
+    assert longitud_truncada(4, 4) == 4;
+    assert longitud_truncada(10, 0) == 0;
+    assert necesita_truncar(10, 4);
+    assert cabe_en_limite(4, 4);
+    assert caracteres_recortados(10, 4) == 6;
+    assert caracteres_recortados(3, 4) == 0;
+}

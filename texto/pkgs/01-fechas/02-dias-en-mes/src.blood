@@ -1,0 +1,53 @@
+// Paquete 02: dias en un mes (calendario gregoriano proleptico).
+// Codigo original. Mes fuera de 1..12 devuelve 0.
+namespace pkg02_dias_en_mes;
+
+priv fn es_bisiesto(anio: u64) -> bool {
+    if anio % 400 == 0 {
+        return true;
+    }
+    if anio % 100 == 0 {
+        return false;
+    }
+    return anio % 4 == 0;
+}
+
+pub fn dias_en_mes(anio: u64, mes: u64) -> u64 {
+    if mes == 2 {
+        if es_bisiesto(anio) {
+            return 29;
+        }
+        return 28;
+    }
+    if mes == 4 || mes == 6 || mes == 9 || mes == 11 {
+        return 30;
+    }
+    if mes >= 1 && mes <= 12 {
+        return 31;
+    }
+    return 0;
+}
+
+test "febrero bisiesto" {
+    assert dias_en_mes(2024, 2) == 29;
+}
+
+test "febrero comun y siglo no bisiesto" {
+    assert dias_en_mes(2023, 2) == 28;
+    assert dias_en_mes(1900, 2) == 28;
+}
+
+test "mes de 30 dias" {
+    assert dias_en_mes(2024, 4) == 30;
+    assert dias_en_mes(2024, 11) == 30;
+}
+
+test "mes de 31 dias" {
+    assert dias_en_mes(2024, 1) == 31;
+    assert dias_en_mes(2024, 12) == 31;
+}
+
+test "mes invalido devuelve cero" {
+    assert dias_en_mes(2024, 0) == 0;
+    assert dias_en_mes(2024, 13) == 0;
+}

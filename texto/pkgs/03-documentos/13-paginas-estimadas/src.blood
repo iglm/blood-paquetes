@@ -1,0 +1,34 @@
+namespace casa.doc13_paginas
+
+/// Estima cuantas paginas ocupa un texto segun su numero de palabras
+/// y las palabras que caben en cada pagina.
+/// Redondea hacia arriba: una pagina empezada cuenta como pagina.
+/// Una capacidad de cero no permite estimar y devuelve cero.
+pub fn paginas(palabras: u64, palabras_por_pagina: u64) -> u64 {
+    if palabras_por_pagina == 0 { return 0 }
+    if palabras % palabras_por_pagina == 0 { return palabras / palabras_por_pagina }
+    palabras / palabras_por_pagina + 1
+}
+
+/// Estima con una pagina habitual de doscientas cincuenta palabras.
+pub fn paginas_habitual(palabras: u64) -> u64 {
+    paginas(palabras, 250)
+}
+
+/// Dice si el texto cabe en el limite de paginas dado.
+/// Sin capacidad por pagina no cabe: devuelve falso.
+pub fn cabe_en(palabras: u64, palabras_por_pagina: u64, limite_paginas: u64) -> bool {
+    if palabras_por_pagina == 0 { return false }
+    paginas(palabras, palabras_por_pagina) <= limite_paginas
+}
+
+test "paginas estimadas redondea hacia arriba" {
+    assert paginas(0, 250) == 0
+    assert paginas(250, 250) == 1
+    assert paginas(251, 250) == 2
+    assert paginas(500, 0) == 0
+    assert paginas_habitual(1000) == 4
+    assert cabe_en(1000, 250, 4) == true
+    assert cabe_en(1001, 250, 4) == false
+    assert cabe_en(10, 0, 99) == false
+}

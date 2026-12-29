@@ -1,0 +1,53 @@
+// Paquete 04: dias entre dos fechas (algoritmo civil).
+// Codigo original. Dominio: anio >= 1, fecha gregoriana valida.
+// dias_desde_civil cuenta dias desde 1970-01-01 (ese dia vale 0).
+namespace pkg04_dias_entre_fechas;
+
+priv fn dias_desde_civil(anio: i64, mes: i64, dia: i64) -> i64 {
+    // El anio de calculo empieza en marzo: enero y febrero cuentan
+    // como meses 10 y 11 del anio anterior, asi el dia bisiesto
+    // queda al final del anio de calculo.
+    let y: i64 = if mes <= 2 { anio - 1 } else { anio };
+    let era: i64 = y / 400;
+    let yoe: i64 = y - era * 400;
+    let mp: i64 = if mes > 2 { mes - 3 } else { mes + 9 };
+    let doy: i64 = (153 * mp + 2) / 5 + dia - 1;
+    let doe: i64 = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + doe - 719468;
+}
+
+pub fn dias_desde_epoch(anio: i64, mes: i64, dia: i64) -> i64 {
+    return dias_desde_civil(anio, mes, dia);
+}
+
+// Positivo si la segunda fecha es posterior a la primera.
+pub fn dias_entre(anio1: i64, mes1: i64, dia1: i64,
+                  anio2: i64, mes2: i64, dia2: i64) -> i64 {
+    return dias_desde_civil(anio2, mes2, dia2)
+         - dias_desde_civil(anio1, mes1, dia1);
+}
+
+test "epoch vale cero" {
+    assert dias_desde_epoch(1970, 1, 1) == 0;
+}
+
+test "un dia de diferencia" {
+    assert dias_entre(2024, 1, 1, 2024, 1, 2) == 1;
+}
+
+test "anio bisiesto completo" {
+    assert dias_entre(2024, 1, 1, 2025, 1, 1) == 366;
+}
+
+test "anio comun completo" {
+    assert dias_entre(2023, 1, 1, 2024, 1, 1) == 365;
+}
+
+test "febrero de siglo bisiesto y no bisiesto" {
+    assert dias_entre(2000, 2, 28, 2000, 3, 1) == 2;
+    assert dias_entre(1900, 2, 28, 1900, 3, 1) == 1;
+}
+
+test "orden inverso da negativo" {
+    assert dias_entre(2024, 3, 1, 2024, 2, 28) == -2;
+}

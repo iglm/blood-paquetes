@@ -1,0 +1,54 @@
+namespace casa.doc15_isbn13
+
+/// Suma ponderada de los doce primeros digitos de un ISBN-13:
+/// desde la izquierda se multiplican alternando los pesos uno y tres.
+/// Al recorrer el numero desde la derecha, el ultimo digito de la
+/// base es la posicion doce y lleva peso tres.
+pub fn suma_ponderada(base12: u64) -> u64 {
+    let resto: u64 = base12
+    let suma: u64 = 0
+    for i in 0..12 {
+        let digito: u64 = resto % 10
+        if i % 2 == 0 { suma += digito * 3 } else { suma += digito }
+        resto = resto / 10
+    }
+    suma
+}
+
+/// Digito de control de un ISBN-13 a partir de sus doce primeros
+/// digitos: lo que falta a la suma ponderada para llegar a un
+/// multiplo de diez, y cero si ya es multiplo de diez.
+pub fn digito_control(base12: u64) -> u64 {
+    let resto: u64 = suma_ponderada(base12) % 10
+    if resto == 0 { return 0 }
+    10 - resto
+}
+
+/// Dice si la base de doce digitos empieza por el prefijo de libro
+/// novecientos setenta y ocho o novecientos setenta y nueve.
+pub fn es_base_valida(base12: u64) -> bool {
+    let prefijo: u64 = base12 / 1000000000
+    prefijo == 978 || prefijo == 979
+}
+
+/// Dice si un ISBN-13 completo, como numero sin guiones, tiene
+/// prefijo de libro y el digito de control correcto. Un control
+/// correcto no prueba que el ISBN este asignado a un libro real.
+pub fn es_valido(isbn13: u64) -> bool {
+    if es_base_valida(isbn13 / 10) == false { return false }
+    digito_control(isbn13 / 10) == isbn13 % 10
+}
+
+test "digito de control isbn13" {
+    assert suma_ponderada(978030640615) == 93
+    assert digito_control(978030640615) == 7
+    assert digito_control(978846919399) == 0
+    assert digito_control(978981430448) == 1
+    assert digito_control(978929505512) == 4
+    assert es_base_valida(978030640615) == true
+    assert es_base_valida(979030640615) == true
+    assert es_base_valida(977030640615) == false
+    assert es_valido(9780306406157) == true
+    assert es_valido(9780306406158) == false
+    assert es_valido(9789295055124) == true
+}

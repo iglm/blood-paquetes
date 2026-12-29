@@ -1,0 +1,32 @@
+namespace casa.doc11_conteo_palabras
+
+/// Estima cuantas palabras hay en un texto a partir de su numero de
+/// caracteres y de una media de caracteres por palabra.
+/// Redondea hacia arriba: una palabra empezada cuenta como palabra.
+/// Una media de cero no permite estimar y devuelve cero.
+pub fn estimar(chars: u64, chars_por_palabra: u64) -> u64 {
+    if chars_por_palabra == 0 { return 0 }
+    if chars % chars_por_palabra == 0 { return chars / chars_por_palabra }
+    chars / chars_por_palabra + 1
+}
+
+/// Dice si la media dada permite hacer la estimacion.
+pub fn es_estimable(chars_por_palabra: u64) -> bool {
+    chars_por_palabra > 0
+}
+
+/// Estima con una media habitual de seis caracteres por palabra,
+/// contando el espacio que separa una palabra de la siguiente.
+pub fn estimar_habitual(chars: u64) -> u64 {
+    estimar(chars, 6)
+}
+
+test "conteo estimado redondea hacia arriba" {
+    assert estimar(0, 6) == 0
+    assert estimar(60, 6) == 10
+    assert estimar(61, 6) == 11
+    assert estimar(100, 0) == 0
+    assert estimar_habitual(600) == 100
+    assert es_estimable(6) == true
+    assert es_estimable(0) == false
+}

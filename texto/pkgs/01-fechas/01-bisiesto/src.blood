@@ -1,0 +1,42 @@
+// Paquete 01: anio bisiesto (calendario gregoriano proleptico).
+// Codigo original. Dominio: anio >= 1.
+namespace pkg01_bisiesto;
+
+pub fn es_bisiesto(anio: u64) -> bool {
+    if anio % 400 == 0 {
+        return true;
+    }
+    if anio % 100 == 0 {
+        return false;
+    }
+    return anio % 4 == 0;
+}
+
+pub fn dias_en_anio(anio: u64) -> u64 {
+    if es_bisiesto(anio) {
+        return 366;
+    }
+    return 365;
+}
+
+test "bisiesto divisible por 4" {
+    assert es_bisiesto(2024) == true;
+}
+
+test "siglo no divisible por 400 no es bisiesto" {
+    assert es_bisiesto(1900) == false;
+    assert es_bisiesto(2100) == false;
+}
+
+test "siglo divisible por 400 es bisiesto" {
+    assert es_bisiesto(2000) == true;
+}
+
+test "anio comun" {
+    assert es_bisiesto(2023) == false;
+}
+
+test "dias en anio" {
+    assert dias_en_anio(2024) == 366;
+    assert dias_en_anio(2023) == 365;
+}

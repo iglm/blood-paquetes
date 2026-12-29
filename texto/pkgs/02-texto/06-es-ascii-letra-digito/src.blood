@@ -1,0 +1,35 @@
+// Paquete 06: clasificacion ASCII por codigo numerico.
+// Codigo original: solo rangos ASCII conocidos (A-Z, a-z, 0-9).
+
+namespace texto06_es_ascii_letra_digito;
+
+pub fn es_letra_mayuscula_ascii(codigo: u64) -> bool {
+    return codigo >= 65 && codigo <= 90;
+}
+
+pub fn es_letra_minuscula_ascii(codigo: u64) -> bool {
+    return codigo >= 97 && codigo <= 122;
+}
+
+pub fn es_letra_ascii(codigo: u64) -> bool {
+    return es_letra_mayuscula_ascii(codigo) || es_letra_minuscula_ascii(codigo);
+}
+
+pub fn es_digito_ascii(codigo: u64) -> bool {
+    return codigo >= 48 && codigo <= 57;
+}
+
+pub fn es_alfanumerico_ascii(codigo: u64) -> bool {
+    return es_letra_ascii(codigo) || es_digito_ascii(codigo);
+}
+
+test "casos" {
+    assert es_letra_ascii(65);
+    assert es_letra_ascii(122);
+    assert !es_letra_ascii(48);
+    assert es_digito_ascii(48);
+    assert es_digito_ascii(57);
+    assert !es_digito_ascii(58);
+    assert es_alfanumerico_ascii(90);
+    assert !es_alfanumerico_ascii(32);
+}

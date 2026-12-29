@@ -1,0 +1,45 @@
+// Paquete original 17: formato-cop-grupos
+// Cuenta los grupos de miles (bloques de tres dígitos) que tendría
+// un monto en pesos colombianos (COP) al escribirlo con separador
+// de miles, sin construir la cadena.
+
+namespace i18n.formato_cop_grupos;
+
+/// Número de grupos de tres dígitos del monto. El 0 forma un grupo.
+pub fn grupos_de_miles(monto: u64) -> u64 {
+    if monto < 1000 {
+        1
+    } else if monto < 1000000 {
+        2
+    } else if monto < 1000000000 {
+        3
+    } else if monto < 1000000000000 {
+        4
+    } else if monto < 1000000000000000 {
+        5
+    } else if monto < 1000000000000000000 {
+        6
+    } else {
+        7
+    }
+}
+
+/// Número de separadores de miles: siempre grupos menos uno.
+pub fn separadores(monto: u64) -> u64 {
+    grupos_de_miles(monto) - 1
+}
+
+/// Verdadero si el monto necesita al menos un separador de miles.
+pub fn necesita_separador(monto: u64) -> bool {
+    monto >= 1000
+}
+
+test "formato_cop_grupos" {
+    assert grupos_de_miles(0) == 1;
+    assert grupos_de_miles(999) == 1;
+    assert grupos_de_miles(1000) == 2;
+    assert grupos_de_miles(1234567) == 3;
+    assert separadores(1234567) == 2;
+    assert necesita_separador(500) == false;
+    assert necesita_separador(50000) == true;
+}

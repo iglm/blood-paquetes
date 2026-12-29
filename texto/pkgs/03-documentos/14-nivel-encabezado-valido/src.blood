@@ -1,0 +1,42 @@
+namespace casa.doc14_nivel_encabezado
+
+/// Dice si un nivel de encabezado es valido: de uno a seis,
+/// como los encabezados de HTML y de Markdown.
+pub fn es_valido(nivel: u64) -> bool {
+    nivel >= 1 && nivel <= 6
+}
+
+/// Dice si el nivel es el titulo principal del documento.
+pub fn es_titulo_principal(nivel: u64) -> bool {
+    nivel == 1
+}
+
+/// Ajusta cualquier nivel al rango valido: por debajo de uno
+/// devuelve uno y por encima de seis devuelve seis.
+pub fn normalizar(nivel: u64) -> u64 {
+    if nivel < 1 { return 1 }
+    if nivel > 6 { return 6 }
+    nivel
+}
+
+/// Cuantos niveles mas profundos quedan por debajo de este.
+/// Un nivel no valido devuelve cero.
+pub fn profundidad_restante(nivel: u64) -> u64 {
+    if es_valido(nivel) == false { return 0 }
+    6 - nivel
+}
+
+test "nivel de encabezado valido entre uno y seis" {
+    assert es_valido(1) == true
+    assert es_valido(6) == true
+    assert es_valido(0) == false
+    assert es_valido(7) == false
+    assert es_titulo_principal(1) == true
+    assert es_titulo_principal(2) == false
+    assert normalizar(0) == 1
+    assert normalizar(9) == 6
+    assert normalizar(3) == 3
+    assert profundidad_restante(1) == 5
+    assert profundidad_restante(6) == 0
+    assert profundidad_restante(7) == 0
+}

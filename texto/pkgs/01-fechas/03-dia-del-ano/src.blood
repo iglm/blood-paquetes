@@ -1,0 +1,82 @@
+// Paquete 03: dia del anio, 1..366 (calendario gregoriano proleptico).
+// Codigo original. Fecha invalida devuelve 0.
+namespace pkg03_dia_del_ano;
+
+priv fn es_bisiesto(anio: u64) -> bool {
+    if anio % 400 == 0 {
+        return true;
+    }
+    if anio % 100 == 0 {
+        return false;
+    }
+    return anio % 4 == 0;
+}
+
+priv fn dias_en_mes(anio: u64, mes: u64) -> u64 {
+    if mes == 2 {
+        if es_bisiesto(anio) {
+            return 29;
+        }
+        return 28;
+    }
+    if mes == 4 || mes == 6 || mes == 9 || mes == 11 {
+        return 30;
+    }
+    if mes >= 1 && mes <= 12 {
+        return 31;
+    }
+    return 0;
+}
+
+// Dias acumulados antes del mes, en un anio comun.
+priv fn dias_antes_de_mes_comun(mes: u64) -> u64 {
+    if mes == 1 { return 0; }
+    if mes == 2 { return 31; }
+    if mes == 3 { return 59; }
+    if mes == 4 { return 90; }
+    if mes == 5 { return 120; }
+    if mes == 6 { return 151; }
+    if mes == 7 { return 181; }
+    if mes == 8 { return 212; }
+    if mes == 9 { return 243; }
+    if mes == 10 { return 273; }
+    if mes == 11 { return 304; }
+    if mes == 12 { return 334; }
+    return 0;
+}
+
+pub fn dia_del_ano(anio: u64, mes: u64, dia: u64) -> u64 {
+    if mes < 1 || mes > 12 {
+        return 0;
+    }
+    if dia < 1 || dia > dias_en_mes(anio, mes) {
+        return 0;
+    }
+    if es_bisiesto(anio) && mes > 2 {
+        return dias_antes_de_mes_comun(mes) + 1 + dia;
+    }
+    return dias_antes_de_mes_comun(mes) + dia;
+}
+
+test "primer dia del anio" {
+    assert dia_del_ano(2024, 1, 1) == 1;
+}
+
+test "29 de febrero bisiesto" {
+    assert dia_del_ano(2024, 2, 29) == 60;
+}
+
+test "ultimo dia bisiesto y comun" {
+    assert dia_del_ano(2024, 12, 31) == 366;
+    assert dia_del_ano(2023, 12, 31) == 365;
+}
+
+test "primero de marzo comun" {
+    assert dia_del_ano(2023, 3, 1) == 60;
+}
+
+test "fecha invalida devuelve cero" {
+    assert dia_del_ano(2023, 2, 29) == 0;
+    assert dia_del_ano(2024, 13, 1) == 0;
+    assert dia_del_ano(2024, 4, 31) == 0;
+}

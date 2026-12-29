@@ -1,0 +1,44 @@
+// Paquete original 19: porcentaje-redondeo
+// Porcentaje entero de una parte sobre un total, redondeado al
+// entero más cercano con la mitad hacia arriba, solo con aritmética
+// entera. Dominio seguro: total hasta 10^17 para que el resto por
+// cien no desborde u64. Total cero devuelve 0.
+
+namespace i18n.porcentaje_redondeo;
+
+/// Porcentaje redondeado de `parte` sobre `total` (0 si total es 0).
+pub fn porcentaje(parte: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else {
+        let cociente = parte / total;
+        let resto = parte % total;
+        cociente * 100 + (resto * 100 + total / 2) / total
+    }
+}
+
+/// Verdadero si la parte alcanza o supera el porcentaje objetivo.
+pub fn alcanza(parte: u64, total: u64, objetivo: u64) -> bool {
+    total > 0 && porcentaje(parte, total) >= objetivo
+}
+
+/// Porcentaje truncado (sin redondear), para contrastar.
+pub fn porcentaje_truncado(parte: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else {
+        (parte / total) * 100 + ((parte % total) * 100) / total
+    }
+}
+
+test "porcentaje_redondeo" {
+    assert porcentaje(1, 4) == 25;
+    assert porcentaje(1, 3) == 33;
+    assert porcentaje(2, 3) == 67;
+    assert porcentaje(1, 8) == 13;
+    assert porcentaje(0, 10) == 0;
+    assert porcentaje(5, 0) == 0;
+    assert porcentaje(10, 10) == 100;
+    assert alcanza(3, 4, 75) == true;
+    assert porcentaje_truncado(2, 3) == 66;
+}

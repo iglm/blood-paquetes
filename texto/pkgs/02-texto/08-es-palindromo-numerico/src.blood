@@ -1,0 +1,30 @@
+// Paquete 08: palindromo numerico decimal.
+// Codigo original: se invierte el numero digito a digito y se compara.
+// Precondicion practica: el numero invertido debe caber en u64.
+
+namespace texto08_es_palindromo_numerico;
+
+priv fn invertir_desde(restante: u64, acumulado: u64) -> u64 {
+    if restante == 0 {
+        return acumulado;
+    }
+    return invertir_desde(restante / 10, acumulado * 10 + restante % 10);
+}
+
+pub fn invertir_numerico(numero: u64) -> u64 {
+    return invertir_desde(numero, 0);
+}
+
+pub fn es_palindromo_numerico(numero: u64) -> bool {
+    return numero == invertir_numerico(numero);
+}
+
+test "casos" {
+    assert es_palindromo_numerico(0);
+    assert es_palindromo_numerico(7);
+    assert es_palindromo_numerico(121);
+    assert es_palindromo_numerico(1221);
+    assert !es_palindromo_numerico(123);
+    assert !es_palindromo_numerico(10);
+    assert invertir_numerico(123) == 321;
+}

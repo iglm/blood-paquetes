@@ -1,0 +1,45 @@
+// Paquete 09: longitud resultante de repetir un patron.
+// Codigo original: aritmetica de longitudes, sin construir texto.
+// Precondicion practica: el producto debe caber en u64.
+
+namespace texto09_repetir_patron_conteo;
+
+pub fn longitud_repetida(longitud_patron: u64, repeticiones: u64) -> u64 {
+    return longitud_patron * repeticiones;
+}
+
+pub fn longitud_repetida_con_separador(
+    longitud_patron: u64,
+    repeticiones: u64,
+    longitud_separador: u64
+) -> u64 {
+    if repeticiones == 0 {
+        return 0;
+    }
+    return longitud_patron * repeticiones
+        + longitud_separador * (repeticiones - 1);
+}
+
+pub fn repeticiones_para_alcanzar(
+    longitud_patron: u64,
+    longitud_objetivo: u64
+) -> u64 {
+    if longitud_patron == 0 {
+        return 0;
+    }
+    if longitud_objetivo == 0 {
+        return 0;
+    }
+    return (longitud_objetivo + longitud_patron - 1) / longitud_patron;
+}
+
+test "casos" {
+    assert longitud_repetida(3, 4) == 12;
+    assert longitud_repetida(5, 0) == 0;
+    assert longitud_repetida(0, 9) == 0;
+    assert longitud_repetida_con_separador(3, 4, 1) == 15;
+    assert longitud_repetida_con_separador(3, 1, 1) == 3;
+    assert longitud_repetida_con_separador(3, 0, 1) == 0;
+    assert repeticiones_para_alcanzar(3, 10) == 4;
+    assert repeticiones_para_alcanzar(3, 9) == 3;
+}

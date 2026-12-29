@@ -1,0 +1,28 @@
+// Paquete 07: conversion de una letra ASCII mayuscula a minuscula.
+// Codigo original: en ASCII, mayuscula y minuscula difieren en 32.
+
+namespace texto07_a_minuscula_ascii;
+
+pub fn es_mayuscula_ascii(codigo: u64) -> bool {
+    return codigo >= 65 && codigo <= 90;
+}
+
+pub fn es_minuscula_ascii(codigo: u64) -> bool {
+    return codigo >= 97 && codigo <= 122;
+}
+
+pub fn a_minuscula_ascii(codigo: u64) -> u64 {
+    if es_mayuscula_ascii(codigo) {
+        return codigo + 32;
+    }
+    return codigo;
+}
+
+test "casos" {
+    assert a_minuscula_ascii(65) == 97;
+    assert a_minuscula_ascii(90) == 122;
+    assert a_minuscula_ascii(97) == 97;
+    assert a_minuscula_ascii(48) == 48;
+    assert a_minuscula_ascii(32) == 32;
+    assert es_minuscula_ascii(a_minuscula_ascii(77));
+}

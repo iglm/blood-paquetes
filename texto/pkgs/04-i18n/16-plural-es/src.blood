@@ -1,0 +1,34 @@
+// Paquete original 16: plural-es
+// Regla propia del español: solo la cantidad 1 usa singular;
+// cualquier otra cantidad (incluido 0) usa plural.
+// Codificación de salida: 0 = singular, 1 = plural.
+
+namespace i18n.plural_es;
+
+/// Devuelve 0 si la cantidad exige singular y 1 si exige plural.
+pub fn codigo_plural(cantidad: u64) -> u64 {
+    if cantidad == 1 {
+        0
+    } else {
+        1
+    }
+}
+
+/// Verdadero cuando la cantidad exige forma plural.
+pub fn es_plural(cantidad: u64) -> bool {
+    cantidad != 1
+}
+
+/// Verdadero cuando la cantidad exige forma singular.
+pub fn es_singular(cantidad: u64) -> bool {
+    cantidad == 1
+}
+
+test "plural_es" {
+    assert codigo_plural(1) == 0;
+    assert codigo_plural(0) == 1;
+    assert codigo_plural(2) == 1;
+    assert codigo_plural(1000000) == 1;
+    assert es_singular(1) == true;
+    assert es_plural(0) == true;
+}
