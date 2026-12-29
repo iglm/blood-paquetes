@@ -1,0 +1,2 @@
+// aforo-forraje: índice genérico y público de ganadería, sin datos privados.
+fn indice_aforo_forraje(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
