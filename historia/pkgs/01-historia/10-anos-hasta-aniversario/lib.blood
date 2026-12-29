@@ -1,0 +1,72 @@
+namespace his10_anos_hasta_aniversario
+
+priv fn resto_seguro(dividendo: u64, divisor: u64) -> u64 {
+    if divisor == 0 {
+        0
+    } else {
+        dividendo % divisor
+    }
+}
+
+pub fn anos_hasta_aniversario(ano_evento: u64, ano_actual: u64, periodo: u64) -> u64 {
+    if periodo == 0 {
+        0
+    } else {
+        if ano_actual <= ano_evento {
+            ano_evento - ano_actual
+        } else {
+            if resto_seguro(ano_actual - ano_evento, periodo) == 0 {
+                0
+            } else {
+                periodo - resto_seguro(ano_actual - ano_evento, periodo)
+            }
+        }
+    }
+}
+
+pub fn es_ano_aniversario(ano_evento: u64, ano_actual: u64, periodo: u64) -> bool {
+    if periodo == 0 {
+        false
+    } else {
+        if ano_actual < ano_evento {
+            false
+        } else {
+            resto_seguro(ano_actual - ano_evento, periodo) == 0
+        }
+    }
+}
+
+pub fn proximo_aniversario(ano_evento: u64, ano_actual: u64, periodo: u64) -> u64 {
+    if periodo == 0 {
+        0
+    } else {
+        ano_actual + anos_hasta_aniversario(ano_evento, ano_actual, periodo)
+    }
+}
+
+pub fn aniversarios_cumplidos(ano_evento: u64, ano_actual: u64, periodo: u64) -> u64 {
+    if periodo == 0 {
+        0
+    } else {
+        if ano_actual < ano_evento {
+            0
+        } else {
+            (ano_actual - ano_evento) / periodo
+        }
+    }
+}
+
+test "casos" {
+    assert anos_hasta_aniversario(1819, 2026, 100) == 93;
+    assert anos_hasta_aniversario(1926, 2026, 100) == 0;
+    assert anos_hasta_aniversario(2000, 2026, 25) == 24;
+    assert anos_hasta_aniversario(2000, 2026, 0) == 0;
+    assert anos_hasta_aniversario(2030, 2026, 10) == 4;
+    assert es_ano_aniversario(1926, 2026, 100) == true;
+    assert es_ano_aniversario(1927, 2026, 100) == false;
+    assert es_ano_aniversario(2000, 2026, 0) == false;
+    assert proximo_aniversario(1819, 2026, 100) == 2119;
+    assert proximo_aniversario(2000, 2026, 0) == 0;
+    assert aniversarios_cumplidos(1819, 2026, 100) == 2;
+    assert aniversarios_cumplidos(2030, 2026, 10) == 0;
+}

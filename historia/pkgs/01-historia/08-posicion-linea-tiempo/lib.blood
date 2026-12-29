@@ -1,0 +1,60 @@
+namespace his08_posicion_linea_tiempo
+
+priv fn resta_segura(mayor: u64, menor: u64) -> u64 {
+    if mayor >= menor {
+        mayor - menor
+    } else {
+        0
+    }
+}
+
+pub fn posicion_x1000(ano_evento: u64, ano_inicio: u64, ano_fin: u64) -> u64 {
+    if ano_fin <= ano_inicio {
+        0
+    } else {
+        if ano_evento <= ano_inicio {
+            0
+        } else {
+            if ano_evento >= ano_fin {
+                1000
+            } else {
+                (ano_evento - ano_inicio) * 1000 / (ano_fin - ano_inicio)
+            }
+        }
+    }
+}
+
+pub fn distancia_anos(ano_a: u64, ano_b: u64) -> u64 {
+    if ano_a >= ano_b {
+        resta_segura(ano_a, ano_b)
+    } else {
+        resta_segura(ano_b, ano_a)
+    }
+}
+
+pub fn punto_medio(ano_inicio: u64, ano_fin: u64) -> u64 {
+    if ano_fin >= ano_inicio {
+        ano_inicio + (ano_fin - ano_inicio) / 2
+    } else {
+        ano_fin + (ano_inicio - ano_fin) / 2
+    }
+}
+
+pub fn es_anterior_a(ano_evento: u64, ano_referencia: u64) -> bool {
+    ano_evento < ano_referencia
+}
+
+test "casos" {
+    assert posicion_x1000(1500, 1000, 2000) == 500;
+    assert posicion_x1000(1000, 1000, 2000) == 0;
+    assert posicion_x1000(2000, 1000, 2000) == 1000;
+    assert posicion_x1000(900, 1000, 2000) == 0;
+    assert posicion_x1000(2100, 1000, 2000) == 1000;
+    assert posicion_x1000(1500, 2000, 1000) == 0;
+    assert posicion_x1000(1333, 1000, 2000) == 333;
+    assert distancia_anos(1810, 2026) == 216;
+    assert distancia_anos(2026, 1810) == 216;
+    assert punto_medio(1000, 2001) == 1500;
+    assert punto_medio(2000, 1000) == 1500;
+    assert es_anterior_a(1810, 2026) == true;
+}

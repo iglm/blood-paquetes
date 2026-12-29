@@ -1,0 +1,43 @@
+namespace his07_centenario_de_evento
+
+priv fn resta_segura(mayor: u64, menor: u64) -> u64 {
+    if mayor >= menor {
+        mayor - menor
+    } else {
+        0
+    }
+}
+
+pub fn ano_centenario(ano_evento: u64) -> u64 {
+    ano_evento + 100
+}
+
+pub fn anos_para_centenario(ano_evento: u64, ano_actual: u64) -> u64 {
+    resta_segura(ano_centenario(ano_evento), ano_actual)
+}
+
+pub fn ya_paso_centenario(ano_evento: u64, ano_actual: u64) -> bool {
+    ano_actual >= ano_centenario(ano_evento)
+}
+
+pub fn es_ano_centenario(ano_evento: u64, ano_actual: u64) -> bool {
+    ano_actual == ano_centenario(ano_evento)
+}
+
+pub fn centenarios_cumplidos(ano_evento: u64, ano_actual: u64) -> u64 {
+    resta_segura(ano_actual, ano_evento) / 100
+}
+
+test "casos" {
+    assert ano_centenario(1819) == 1919;
+    assert ano_centenario(1926) == 2026;
+    assert anos_para_centenario(1950, 2026) == 24;
+    assert anos_para_centenario(1819, 2026) == 0;
+    assert anos_para_centenario(1926, 2026) == 0;
+    assert ya_paso_centenario(1819, 2026) == true;
+    assert ya_paso_centenario(1950, 2026) == false;
+    assert es_ano_centenario(1926, 2026) == true;
+    assert es_ano_centenario(1925, 2026) == false;
+    assert centenarios_cumplidos(1819, 2026) == 2;
+    assert centenarios_cumplidos(1950, 2026) == 0;
+}

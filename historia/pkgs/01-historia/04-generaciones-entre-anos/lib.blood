@@ -1,0 +1,55 @@
+namespace his04_generaciones_entre_anos
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn generaciones_completas(inicio: u64, fin: u64, duracion: u64) -> u64 {
+    if duracion == 0 {
+        0
+    } else {
+        if fin <= inicio {
+            0
+        } else {
+            (fin - inicio) / duracion
+        }
+    }
+}
+
+pub fn generaciones_estimadas(inicio: u64, fin: u64, duracion: u64) -> u64 {
+    if duracion == 0 {
+        0
+    } else {
+        if fin <= inicio {
+            0
+        } else {
+            redondear_div(fin - inicio, duracion)
+        }
+    }
+}
+
+pub fn abarca_generaciones(inicio: u64, fin: u64, cantidad: u64, duracion: u64) -> bool {
+    if cantidad == 0 {
+        false
+    } else {
+        generaciones_completas(inicio, fin, duracion) >= cantidad
+    }
+}
+
+test "casos" {
+    assert generaciones_completas(1900, 2026, 25) == 5;
+    assert generaciones_completas(1900, 1925, 25) == 1;
+    assert generaciones_completas(1900, 1924, 25) == 0;
+    assert generaciones_completas(2026, 1900, 25) == 0;
+    assert generaciones_completas(2000, 2000, 25) == 0;
+    assert generaciones_completas(1900, 2026, 0) == 0;
+    assert generaciones_estimadas(1900, 1924, 25) == 1;
+    assert generaciones_estimadas(1900, 2026, 30) == 4;
+    assert abarca_generaciones(1900, 2026, 5, 25) == true;
+    assert abarca_generaciones(1900, 2026, 6, 25) == false;
+    assert abarca_generaciones(1900, 2026, 0, 25) == false;
+}

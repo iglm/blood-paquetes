@@ -1,0 +1,44 @@
+namespace geo11_densidad_poblacion
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn densidad_x100(poblacion: u64, area_km2: u64) -> u64 {
+    if area_km2 == 0 {
+        0
+    } else {
+        redondear_div(poblacion * 100, area_km2)
+    }
+}
+
+pub fn poblacion_estimada(area_km2: u64, densidad: u64) -> u64 {
+    redondear_div(area_km2 * densidad, 100)
+}
+
+pub fn es_densa(poblacion: u64, area_km2: u64, umbral_x100: u64) -> bool {
+    if area_km2 == 0 {
+        false
+    } else {
+        densidad_x100(poblacion, area_km2) >= umbral_x100
+    }
+}
+
+test "casos" {
+    assert densidad_x100(1000000, 1000) == 100000;
+    assert densidad_x100(123456, 789) == 15647;
+    assert densidad_x100(0, 500) == 0;
+    assert densidad_x100(500, 0) == 0;
+    assert densidad_x100(1, 3) == 33;
+    assert densidad_x100(2, 3) == 67;
+    assert densidad_x100(999, 1000) == 100;
+    assert poblacion_estimada(1000, 100000) == 1000000;
+    assert poblacion_estimada(789, 15647) == 123455;
+    assert poblacion_estimada(0, 5000) == 0;
+    assert es_densa(1000000, 1000, 100000) == true;
+    assert es_densa(123456, 789, 20000) == false;
+}

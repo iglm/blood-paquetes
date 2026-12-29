@@ -1,0 +1,31 @@
+namespace geo16_area_territorio
+
+priv fn producto_base_altura(base_km: u64, altura_km: u64) -> u64 {
+    base_km * altura_km
+}
+
+pub fn area_rectangular(base_km: u64, altura_km: u64) -> u64 {
+    producto_base_altura(base_km, altura_km)
+}
+
+pub fn area_triangular_x100(base_km: u64, altura_km: u64) -> u64 {
+    producto_base_altura(base_km, altura_km) * 50
+}
+
+pub fn es_territorio_grande(base_km: u64, altura_km: u64, umbral_km2: u64) -> bool {
+    area_rectangular(base_km, altura_km) >= umbral_km2
+}
+
+test "casos" {
+    assert area_rectangular(12, 8) == 96;
+    assert area_rectangular(0, 8) == 0;
+    assert area_rectangular(1, 1) == 1;
+    assert area_rectangular(250, 40) == 10000;
+    assert area_triangular_x100(10, 6) == 3000;
+    assert area_triangular_x100(7, 5) == 1750;
+    assert area_triangular_x100(0, 9) == 0;
+    assert area_triangular_x100(3, 3) == 450;
+    assert es_territorio_grande(12, 8, 96) == true;
+    assert es_territorio_grande(12, 8, 97) == false;
+    assert es_territorio_grande(0, 5, 1) == false;
+}

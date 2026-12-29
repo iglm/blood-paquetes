@@ -1,0 +1,43 @@
+namespace his03_milenio_de_ano
+
+priv fn es_positivo(valor: u64) -> bool {
+    valor > 0
+}
+
+pub fn milenio_de_ano(ano: u64) -> u64 {
+    if es_positivo(ano) {
+        (ano - 1) / 1000 + 1
+    } else {
+        0
+    }
+}
+
+pub fn primer_ano_milenio(milenio: u64) -> u64 {
+    if es_positivo(milenio) {
+        (milenio - 1) * 1000 + 1
+    } else {
+        0
+    }
+}
+
+pub fn ultimo_ano_milenio(milenio: u64) -> u64 {
+    if es_positivo(milenio) {
+        milenio * 1000
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert milenio_de_ano(1) == 1;
+    assert milenio_de_ano(1000) == 1;
+    assert milenio_de_ano(1001) == 2;
+    assert milenio_de_ano(2000) == 2;
+    assert milenio_de_ano(2001) == 3;
+    assert milenio_de_ano(2026) == 3;
+    assert milenio_de_ano(0) == 0;
+    assert primer_ano_milenio(3) == 2001;
+    assert ultimo_ano_milenio(3) == 3000;
+    assert primer_ano_milenio(0) == 0;
+    assert ultimo_ano_milenio(0) == 0;
+}

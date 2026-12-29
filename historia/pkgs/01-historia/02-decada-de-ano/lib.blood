@@ -1,0 +1,40 @@
+namespace his02_decada_de_ano
+
+priv fn resto_decada(ano: u64) -> u64 {
+    ano % 10
+}
+
+pub fn primer_ano_decada(ano: u64) -> u64 {
+    ano - resto_decada(ano)
+}
+
+pub fn ultimo_ano_decada(ano: u64) -> u64 {
+    primer_ano_decada(ano) + 9
+}
+
+pub fn indice_decada(ano: u64) -> u64 {
+    ano / 10
+}
+
+pub fn es_primer_ano_decada(ano: u64) -> bool {
+    if ano == 0 {
+        false
+    } else {
+        resto_decada(ano) == 0
+    }
+}
+
+test "casos" {
+    assert primer_ano_decada(2026) == 2020;
+    assert ultimo_ano_decada(2026) == 2029;
+    assert indice_decada(2026) == 202;
+    assert primer_ano_decada(1999) == 1990;
+    assert ultimo_ano_decada(1999) == 1999;
+    assert primer_ano_decada(10) == 10;
+    assert primer_ano_decada(0) == 0;
+    assert ultimo_ano_decada(0) == 9;
+    assert indice_decada(0) == 0;
+    assert es_primer_ano_decada(2000) == true;
+    assert es_primer_ano_decada(2026) == false;
+    assert es_primer_ano_decada(0) == false;
+}

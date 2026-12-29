@@ -1,0 +1,68 @@
+namespace geo15_clase_altitud
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+priv fn diferencia_absoluta(a: u64, b: u64) -> u64 {
+    if a >= b {
+        a - b
+    } else {
+        b - a
+    }
+}
+
+pub fn clase_codigo(altitud_m: u64) -> u64 {
+    if altitud_m < 200 {
+        0
+    } else {
+        if altitud_m < 1000 {
+            1
+        } else {
+            if altitud_m < 2500 {
+                2
+            } else {
+                if altitud_m < 5000 {
+                    3
+                } else {
+                    4
+                }
+            }
+        }
+    }
+}
+
+pub fn es_alta_montana(altitud_m: u64, umbral_m: u64) -> bool {
+    altitud_m >= umbral_m
+}
+
+pub fn diferencia_altitud(a_m: u64, b_m: u64) -> u64 {
+    diferencia_absoluta(a_m, b_m)
+}
+
+pub fn pendiente_x100(desnivel_m: u64, distancia_m: u64) -> u64 {
+    if distancia_m == 0 {
+        0
+    } else {
+        redondear_div(desnivel_m * 10000, distancia_m)
+    }
+}
+
+test "casos" {
+    assert clase_codigo(0) == 0;
+    assert clase_codigo(199) == 0;
+    assert clase_codigo(200) == 1;
+    assert clase_codigo(999) == 1;
+    assert clase_codigo(1000) == 2;
+    assert clase_codigo(2499) == 2;
+    assert clase_codigo(2500) == 3;
+    assert clase_codigo(4999) == 3;
+    assert clase_codigo(5000) == 4;
+    assert diferencia_altitud(100, 2500) == 2400;
+    assert pendiente_x100(100, 1000) == 1000;
+    assert pendiente_x100(100, 0) == 0;
+}

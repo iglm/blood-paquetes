@@ -1,0 +1,44 @@
+namespace geo12_escala_mapa
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn distancia_real_m(mapa_mm: u64, denominador: u64) -> u64 {
+    redondear_div(mapa_mm * denominador, 1000)
+}
+
+pub fn distancia_mapa_mm(real_m: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        redondear_div(real_m * 1000, denominador)
+    }
+}
+
+pub fn es_escala_grande(denominador: u64, umbral: u64) -> bool {
+    if denominador == 0 {
+        false
+    } else {
+        denominador <= umbral
+    }
+}
+
+test "casos" {
+    assert distancia_real_m(10, 50000) == 500;
+    assert distancia_real_m(25, 100000) == 2500;
+    assert distancia_real_m(1, 25000) == 25;
+    assert distancia_real_m(0, 50000) == 0;
+    assert distancia_real_m(10, 0) == 0;
+    assert distancia_real_m(3, 33333) == 100;
+    assert distancia_mapa_mm(500, 50000) == 10;
+    assert distancia_mapa_mm(2500, 100000) == 25;
+    assert distancia_mapa_mm(25, 25000) == 1;
+    assert distancia_mapa_mm(100, 0) == 0;
+    assert es_escala_grande(25000, 50000) == true;
+    assert es_escala_grande(0, 50000) == false;
+}

@@ -1,0 +1,42 @@
+namespace his06_antiguedad_desde_ano
+
+priv fn resta_segura(mayor: u64, menor: u64) -> u64 {
+    if mayor >= menor {
+        mayor - menor
+    } else {
+        0
+    }
+}
+
+pub fn antiguedad(ano_evento: u64, ano_actual: u64) -> u64 {
+    resta_segura(ano_actual, ano_evento)
+}
+
+pub fn antiguedad_en_decadas(ano_evento: u64, ano_actual: u64) -> u64 {
+    antiguedad(ano_evento, ano_actual) / 10
+}
+
+pub fn es_antiguo(ano_evento: u64, ano_actual: u64, umbral_anos: u64) -> bool {
+    if ano_actual < ano_evento {
+        false
+    } else {
+        antiguedad(ano_evento, ano_actual) >= umbral_anos
+    }
+}
+
+pub fn ano_desde_antiguedad(antiguedad_anos: u64, ano_actual: u64) -> u64 {
+    resta_segura(ano_actual, antiguedad_anos)
+}
+
+test "casos" {
+    assert antiguedad(1810, 2026) == 216;
+    assert antiguedad(2026, 2026) == 0;
+    assert antiguedad(2030, 2026) == 0;
+    assert antiguedad(1, 2026) == 2025;
+    assert antiguedad_en_decadas(1810, 2026) == 21;
+    assert es_antiguo(1810, 2026, 200) == true;
+    assert es_antiguo(1900, 2026, 200) == false;
+    assert es_antiguo(2030, 2026, 0) == false;
+    assert ano_desde_antiguedad(216, 2026) == 1810;
+    assert ano_desde_antiguedad(3000, 2026) == 0;
+}

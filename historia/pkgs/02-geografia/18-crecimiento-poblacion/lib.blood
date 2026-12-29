@@ -1,0 +1,48 @@
+namespace geo18_crecimiento_poblacion
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn crecimiento_absoluto(poblacion_inicial: u64, poblacion_final: u64) -> u64 {
+    if poblacion_final >= poblacion_inicial {
+        poblacion_final - poblacion_inicial
+    } else {
+        0
+    }
+}
+
+pub fn crecimiento_porcentual_x100(poblacion_inicial: u64, poblacion_final: u64) -> u64 {
+    if poblacion_inicial == 0 {
+        0
+    } else {
+        redondear_div(crecimiento_absoluto(poblacion_inicial, poblacion_final) * 10000, poblacion_inicial)
+    }
+}
+
+pub fn poblacion_proyectada_un_periodo(poblacion_inicial: u64, tasa_porcentual_x100: u64) -> u64 {
+    poblacion_inicial + redondear_div(poblacion_inicial * tasa_porcentual_x100, 10000)
+}
+
+pub fn es_crecimiento_positivo(poblacion_inicial: u64, poblacion_final: u64) -> bool {
+    poblacion_final > poblacion_inicial
+}
+
+test "casos" {
+    assert crecimiento_absoluto(1000, 1500) == 500;
+    assert crecimiento_absoluto(1000, 1000) == 0;
+    assert crecimiento_absoluto(1000, 800) == 0;
+    assert crecimiento_absoluto(0, 500) == 500;
+    assert crecimiento_porcentual_x100(1000, 1500) == 5000;
+    assert crecimiento_porcentual_x100(3, 4) == 3333;
+    assert crecimiento_porcentual_x100(0, 500) == 0;
+    assert crecimiento_porcentual_x100(1000, 800) == 0;
+    assert poblacion_proyectada_un_periodo(1000, 500) == 1050;
+    assert poblacion_proyectada_un_periodo(333, 1000) == 366;
+    assert es_crecimiento_positivo(1000, 1500) == true;
+    assert es_crecimiento_positivo(1000, 800) == false;
+}

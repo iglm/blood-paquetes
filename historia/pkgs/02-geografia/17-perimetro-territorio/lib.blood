@@ -1,0 +1,40 @@
+namespace geo17_perimetro_territorio
+
+priv fn suma_lados(a_km: u64, b_km: u64) -> u64 {
+    a_km + b_km
+}
+
+pub fn perimetro_rectangular(largo_km: u64, ancho_km: u64) -> u64 {
+    2 * suma_lados(largo_km, ancho_km)
+}
+
+pub fn perimetro_triangular(lado_a_km: u64, lado_b_km: u64, lado_c_km: u64) -> u64 {
+    suma_lados(suma_lados(lado_a_km, lado_b_km), lado_c_km)
+}
+
+pub fn perimetro_poligono_regular(lados: u64, longitud_lado_km: u64) -> u64 {
+    if lados < 3 {
+        0
+    } else {
+        lados * longitud_lado_km
+    }
+}
+
+pub fn es_perimetro_suficiente(perimetro_km: u64, minimo_km: u64) -> bool {
+    perimetro_km >= minimo_km
+}
+
+test "casos" {
+    assert perimetro_rectangular(12, 8) == 40;
+    assert perimetro_rectangular(0, 8) == 16;
+    assert perimetro_rectangular(1, 1) == 4;
+    assert perimetro_triangular(3, 4, 5) == 12;
+    assert perimetro_triangular(0, 0, 0) == 0;
+    assert perimetro_triangular(10, 10, 10) == 30;
+    assert perimetro_poligono_regular(6, 5) == 30;
+    assert perimetro_poligono_regular(2, 5) == 0;
+    assert perimetro_poligono_regular(3, 7) == 21;
+    assert perimetro_poligono_regular(0, 5) == 0;
+    assert es_perimetro_suficiente(40, 40) == true;
+    assert es_perimetro_suficiente(39, 40) == false;
+}

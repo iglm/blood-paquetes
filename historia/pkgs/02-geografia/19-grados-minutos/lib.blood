@@ -1,0 +1,64 @@
+namespace geo19_grados_minutos
+
+priv fn minutos_de_grados(grados: u64) -> u64 {
+    grados * 60
+}
+
+pub fn grados_a_minutos(grados: u64) -> u64 {
+    minutos_de_grados(grados)
+}
+
+pub fn grados_minutos_a_minutos_totales(grados: u64, minutos: u64) -> u64 {
+    if minutos >= 60 {
+        0
+    } else {
+        minutos_de_grados(grados) + minutos
+    }
+}
+
+pub fn minutos_totales_a_grados(minutos_totales: u64) -> u64 {
+    minutos_totales / 60
+}
+
+pub fn minutos_restantes(minutos_totales: u64) -> u64 {
+    minutos_totales % 60
+}
+
+pub fn es_coordenada_valida(grados: u64, minutos: u64, maximo_grados: u64) -> bool {
+    if minutos >= 60 {
+        false
+    } else {
+        if grados > maximo_grados {
+            false
+        } else {
+            if grados == maximo_grados {
+                minutos == 0
+            } else {
+                true
+            }
+        }
+    }
+}
+
+pub fn es_grado_exacto(minutos_totales: u64) -> bool {
+    if minutos_totales == 0 {
+        false
+    } else {
+        minutos_totales % 60 == 0
+    }
+}
+
+test "casos" {
+    assert grados_a_minutos(45) == 2700;
+    assert grados_a_minutos(180) == 10800;
+    assert grados_minutos_a_minutos_totales(45, 30) == 2730;
+    assert grados_minutos_a_minutos_totales(45, 60) == 0;
+    assert minutos_totales_a_grados(2730) == 45;
+    assert minutos_totales_a_grados(59) == 0;
+    assert minutos_restantes(2730) == 30;
+    assert minutos_restantes(60) == 0;
+    assert es_coordenada_valida(45, 30, 90) == true;
+    assert es_coordenada_valida(180, 1, 180) == false;
+    assert es_coordenada_valida(91, 0, 90) == false;
+    assert es_grado_exacto(120) == true;
+}

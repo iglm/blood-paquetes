@@ -1,0 +1,64 @@
+namespace geo14_zona_latitud
+
+priv fn es_latitud_valida(latitud_x100: u64) -> bool {
+    latitud_x100 <= 9000
+}
+
+pub fn es_valida(latitud_x100: u64) -> bool {
+    es_latitud_valida(latitud_x100)
+}
+
+pub fn zona_codigo(latitud_x100: u64) -> u64 {
+    if latitud_x100 < 2350 {
+        0
+    } else {
+        if latitud_x100 < 6650 {
+            1
+        } else {
+            if es_latitud_valida(latitud_x100) {
+                2
+            } else {
+                3
+            }
+        }
+    }
+}
+
+pub fn distancia_polo_x100(latitud_x100: u64) -> u64 {
+    if es_latitud_valida(latitud_x100) {
+        9000 - latitud_x100
+    } else {
+        0
+    }
+}
+
+pub fn es_tropical(latitud_x100: u64) -> bool {
+    latitud_x100 < 2350
+}
+
+pub fn codigo_zona_hemisferio(latitud_x100: u64, es_sur: bool) -> u64 {
+    if es_latitud_valida(latitud_x100) {
+        if es_sur {
+            zona_codigo(latitud_x100) * 2 + 1
+        } else {
+            zona_codigo(latitud_x100) * 2
+        }
+    } else {
+        99
+    }
+}
+
+test "casos" {
+    assert es_valida(0) == true;
+    assert es_valida(9000) == true;
+    assert es_valida(9001) == false;
+    assert zona_codigo(2349) == 0;
+    assert zona_codigo(2350) == 1;
+    assert zona_codigo(6649) == 1;
+    assert zona_codigo(6650) == 2;
+    assert zona_codigo(9001) == 3;
+    assert distancia_polo_x100(4500) == 4500;
+    assert distancia_polo_x100(9001) == 0;
+    assert codigo_zona_hemisferio(4500, true) == 3;
+    assert codigo_zona_hemisferio(9001, true) == 99;
+}

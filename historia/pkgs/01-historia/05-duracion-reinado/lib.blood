@@ -1,0 +1,43 @@
+namespace his05_duracion_reinado
+
+priv fn diferencia_segura(inicio: u64, fin: u64) -> u64 {
+    if fin < inicio {
+        0
+    } else {
+        fin - inicio
+    }
+}
+
+pub fn duracion_anos(inicio: u64, fin: u64) -> u64 {
+    diferencia_segura(inicio, fin)
+}
+
+pub fn ano_mitad_reinado(inicio: u64, fin: u64) -> u64 {
+    if fin < inicio {
+        0
+    } else {
+        inicio + diferencia_segura(inicio, fin) / 2
+    }
+}
+
+pub fn es_reinado_largo(inicio: u64, fin: u64, umbral: u64) -> bool {
+    if umbral == 0 {
+        false
+    } else {
+        duracion_anos(inicio, fin) >= umbral
+    }
+}
+
+test "casos" {
+    assert duracion_anos(1837, 1901) == 64;
+    assert duracion_anos(1558, 1603) == 45;
+    assert duracion_anos(2000, 2000) == 0;
+    assert duracion_anos(1901, 1837) == 0;
+    assert duracion_anos(0, 44) == 44;
+    assert ano_mitad_reinado(1837, 1901) == 1869;
+    assert ano_mitad_reinado(1558, 1603) == 1580;
+    assert ano_mitad_reinado(1901, 1837) == 0;
+    assert es_reinado_largo(1837, 1901, 50) == true;
+    assert es_reinado_largo(1837, 1901, 65) == false;
+    assert es_reinado_largo(1837, 1901, 0) == false;
+}

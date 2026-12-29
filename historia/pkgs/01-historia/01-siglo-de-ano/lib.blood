@@ -1,0 +1,43 @@
+namespace his01_siglo_de_ano
+
+priv fn es_positivo(valor: u64) -> bool {
+    valor > 0
+}
+
+pub fn siglo_de_ano(ano: u64) -> u64 {
+    if es_positivo(ano) {
+        (ano - 1) / 100 + 1
+    } else {
+        0
+    }
+}
+
+pub fn primer_ano_siglo(siglo: u64) -> u64 {
+    if es_positivo(siglo) {
+        (siglo - 1) * 100 + 1
+    } else {
+        0
+    }
+}
+
+pub fn ultimo_ano_siglo(siglo: u64) -> u64 {
+    if es_positivo(siglo) {
+        siglo * 100
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert siglo_de_ano(1) == 1;
+    assert siglo_de_ano(100) == 1;
+    assert siglo_de_ano(101) == 2;
+    assert siglo_de_ano(1900) == 19;
+    assert siglo_de_ano(2000) == 20;
+    assert siglo_de_ano(2026) == 21;
+    assert siglo_de_ano(0) == 0;
+    assert primer_ano_siglo(21) == 2001;
+    assert ultimo_ano_siglo(21) == 2100;
+    assert primer_ano_siglo(0) == 0;
+    assert ultimo_ano_siglo(0) == 0;
+}

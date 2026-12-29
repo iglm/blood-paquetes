@@ -1,0 +1,48 @@
+namespace geo20_distancia_por_escala
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn distancia_real_metros(mapa_mm: u64, denominador_escala: u64) -> u64 {
+    redondear_div(mapa_mm * denominador_escala, 1000)
+}
+
+pub fn distancia_mapa_mm(real_metros: u64, denominador_escala: u64) -> u64 {
+    if denominador_escala == 0 {
+        0
+    } else {
+        redondear_div(real_metros * 1000, denominador_escala)
+    }
+}
+
+pub fn distancia_real_km_x100(mapa_mm: u64, denominador_escala: u64) -> u64 {
+    redondear_div(mapa_mm * denominador_escala, 10000)
+}
+
+pub fn es_escala_detallada(denominador_escala: u64) -> bool {
+    if denominador_escala == 0 {
+        false
+    } else {
+        denominador_escala <= 25000
+    }
+}
+
+test "casos" {
+    assert distancia_real_metros(50, 50000) == 2500;
+    assert distancia_real_metros(1, 25000) == 25;
+    assert distancia_real_metros(10, 0) == 0;
+    assert distancia_real_metros(33, 10000) == 330;
+    assert distancia_mapa_mm(2500, 50000) == 50;
+    assert distancia_mapa_mm(2500, 0) == 0;
+    assert distancia_mapa_mm(1000, 25000) == 40;
+    assert distancia_real_km_x100(50, 50000) == 250;
+    assert distancia_real_km_x100(10, 100000) == 100;
+    assert distancia_real_km_x100(1, 25000) == 3;
+    assert es_escala_detallada(25000) == true;
+    assert es_escala_detallada(0) == false;
+}

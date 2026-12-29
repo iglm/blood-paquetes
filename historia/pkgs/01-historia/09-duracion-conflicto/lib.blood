@@ -1,0 +1,56 @@
+namespace his09_duracion_conflicto
+
+priv fn diferencia_segura(inicio: u64, fin: u64) -> u64 {
+    if fin < inicio {
+        0
+    } else {
+        fin - inicio
+    }
+}
+
+pub fn duracion_anos(ano_inicio: u64, ano_fin: u64) -> u64 {
+    diferencia_segura(ano_inicio, ano_fin)
+}
+
+pub fn duracion_inclusiva(ano_inicio: u64, ano_fin: u64) -> u64 {
+    if ano_fin >= ano_inicio {
+        diferencia_segura(ano_inicio, ano_fin) + 1
+    } else {
+        0
+    }
+}
+
+pub fn duracion_en_meses(ano_inicio: u64, ano_fin: u64) -> u64 {
+    duracion_anos(ano_inicio, ano_fin) * 12
+}
+
+pub fn es_conflicto_largo(ano_inicio: u64, ano_fin: u64, umbral_anos: u64) -> bool {
+    if ano_fin < ano_inicio {
+        false
+    } else {
+        duracion_anos(ano_inicio, ano_fin) >= umbral_anos
+    }
+}
+
+pub fn ano_medio_conflicto(ano_inicio: u64, ano_fin: u64) -> u64 {
+    if ano_fin < ano_inicio {
+        0
+    } else {
+        ano_inicio + diferencia_segura(ano_inicio, ano_fin) / 2
+    }
+}
+
+test "casos" {
+    assert duracion_anos(1914, 1918) == 4;
+    assert duracion_anos(1939, 1945) == 6;
+    assert duracion_anos(2000, 2000) == 0;
+    assert duracion_anos(2001, 2000) == 0;
+    assert duracion_inclusiva(1914, 1918) == 5;
+    assert duracion_inclusiva(2001, 2000) == 0;
+    assert es_conflicto_largo(1939, 1945, 5) == true;
+    assert es_conflicto_largo(1914, 1918, 5) == false;
+    assert es_conflicto_largo(2001, 2000, 0) == false;
+    assert ano_medio_conflicto(1939, 1945) == 1942;
+    assert duracion_en_meses(1914, 1918) == 48;
+    assert ano_medio_conflicto(2001, 2000) == 0;
+}

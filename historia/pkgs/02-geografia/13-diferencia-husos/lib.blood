@@ -1,0 +1,48 @@
+namespace geo13_diferencia_husos
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+priv fn diferencia_absoluta(a: u64, b: u64) -> u64 {
+    if a >= b {
+        a - b
+    } else {
+        b - a
+    }
+}
+
+pub fn diferencia_minutos(huso_a: u64, huso_b: u64) -> u64 {
+    diferencia_absoluta(huso_a, huso_b)
+}
+
+pub fn diferencia_horas_x100(huso_a: u64, huso_b: u64) -> u64 {
+    redondear_div(diferencia_minutos(huso_a, huso_b) * 100, 60)
+}
+
+pub fn hora_local_minutos(hora_utc_minutos: u64, huso: u64) -> u64 {
+    (hora_utc_minutos + huso + 720) % 1440
+}
+
+pub fn es_mismo_huso(huso_a: u64, huso_b: u64) -> bool {
+    huso_a == huso_b
+}
+
+test "casos" {
+    assert diferencia_minutos(720, 720) == 0;
+    assert diferencia_minutos(720, 1020) == 300;
+    assert diferencia_minutos(1020, 720) == 300;
+    assert diferencia_minutos(0, 1560) == 1560;
+    assert diferencia_horas_x100(720, 1020) == 500;
+    assert diferencia_horas_x100(0, 1560) == 2600;
+    assert diferencia_horas_x100(720, 750) == 50;
+    assert hora_local_minutos(0, 720) == 0;
+    assert hora_local_minutos(0, 1020) == 300;
+    assert hora_local_minutos(1380, 420) == 1080;
+    assert hora_local_minutos(60, 0) == 780;
+    assert hora_local_minutos(1439, 1560) == 839;
+}
