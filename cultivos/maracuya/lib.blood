@@ -1,0 +1,2 @@
+// maracuya: índice genérico y público de cultivo, sin datos privados.
+fn indice_maracuya(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
