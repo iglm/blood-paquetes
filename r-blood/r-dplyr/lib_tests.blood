@@ -1,0 +1,11 @@
+namespace r_dplyr
+
+test "dplyr nucleos conocidos" {
+    assert filter_keep_per_mille(25, 100) == 250
+    assert summarise_mean(100, 4) == 25
+    assert count_share_per_mille(1, 4) == 250
+    assert slice_head_len(10, 3) == 3
+    assert distinct_share_per_mille(5, 10) == 500
+    assert pivot_longer_cells(10, 3) == 30
+    assert drop_na_per_mille(2, 10) == 800
+}
