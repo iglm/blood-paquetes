@@ -1,0 +1,9 @@
+namespace interrupt_nombrado
+
+test "solo para el interrupt nombrado" {
+    let i = nuevo("cuota")
+    assert debe_parar(i, "cuota") == false
+    disparar(mut i, "limite semanal")
+    assert debe_parar(i, "cuota") == true
+    assert debe_parar(i, "otro") == false
+}

@@ -1,0 +1,8 @@
+namespace versionado_semantico
+
+test "orden de versiones" {
+    assert comparar(Version { mayor: 1, menor: 2, parche: 0 }, Version { mayor: 1, menor: 10, parche: 0 }) == -1
+    assert comparar(Version { mayor: 2, menor: 0, parche: 0 }, Version { mayor: 1, menor: 9, parche: 9 }) == 1
+    assert compatible(Version { mayor: 1, menor: 3, parche: 0 }, Version { mayor: 1, menor: 2, parche: 0 }) == true
+    assert compatible(Version { mayor: 2, menor: 0, parche: 0 }, Version { mayor: 1, menor: 2, parche: 0 }) == false
+}

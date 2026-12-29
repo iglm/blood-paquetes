@@ -1,0 +1,10 @@
+// Latido y último éxito: saber si un vigilante vive y cuándo logró algo por última vez.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace latido_ultimo_exito
+
+@derive(Copy, Eq)
+pub struct Latido { ultimo: u64, ultimo_exito: u64, fallos: u64 }
+pub fn latir(mut l: Latido, t: u64) { l.ultimo = t }
+pub fn exito(mut l: Latido, t: u64) { l.ultimo = t; l.ultimo_exito = t; l.fallos = 0 }
+pub fn fallo(mut l: Latido, t: u64) { l.ultimo = t; l.fallos += 1 }
+pub fn vivo(l: Latido, ahora: u64, ventana: u64) -> bool { ahora - l.ultimo <= ventana }

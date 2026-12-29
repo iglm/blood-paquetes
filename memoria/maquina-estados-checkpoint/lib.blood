@@ -1,0 +1,19 @@
+// Máquina de estados con checkpoint: estados de una misión con punto de guardado restaurable.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace maquina_estados_checkpoint
+
+@derive(Copy, Eq)
+pub enum Estado { Pendiente, EnCurso, EnVerificacion, Cerrada, Bloqueada }
+@derive(Copy, Eq)
+pub struct Checkpoint { estado: Estado, paso: u64 }
+pub fn avanzar(e: Estado) -> Estado {
+    match e {
+        .Pendiente => .EnCurso,
+        .EnCurso => .EnVerificacion,
+        .EnVerificacion => .Cerrada,
+        .Cerrada => .Cerrada,
+        .Bloqueada => .Bloqueada,
+    }
+}
+pub fn guardar(e: Estado, paso: u64) -> Checkpoint { Checkpoint { estado: e, paso } }
+pub fn restaurar(c: Checkpoint) -> Estado { c.estado }

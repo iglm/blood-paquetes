@@ -1,0 +1,8 @@
+namespace idempotencia
+
+test "segunda entrega con misma clave no entra" {
+    let r = nuevo()
+    assert marcar(mut r, "entrega-1") == true
+    assert marcar(mut r, "entrega-1") == false
+    assert marcar(mut r, "entrega-2") == true
+}

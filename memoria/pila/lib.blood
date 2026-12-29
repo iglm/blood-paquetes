@@ -1,0 +1,16 @@
+// Pila: pila de deshacer: último en entrar, primero en salir.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace pila
+
+pub struct Pila { items: Vec<i64> }
+pub fn nueva() -> Pila { Pila { items: [] } }
+pub fn apilar(mut p: Pila, v: i64) { p.items.push(v) }
+pub fn desapilar(mut p: Pila) -> Option<i64> {
+    if p.items.len == 0 { return .None }
+    let v = p.items[p.items.len - 1]
+    p.items.truncate(p.items.len - 1)
+    .Some(v)
+}
+pub fn cima(p: Pila) -> Option<i64> {
+    if p.items.len == 0 { .None } else { .Some(p.items[p.items.len - 1]) }
+}

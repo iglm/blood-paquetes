@@ -1,0 +1,14 @@
+// Cola FIFO: cola de trabajos: primero en entrar, primero en salir.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cola_fifo
+
+pub struct Cola { items: Vec<u64>, frente: u64 }
+pub fn nueva() -> Cola { Cola { items: [], frente: 0 } }
+pub fn encolar(mut c: Cola, v: u64) { c.items.push(v) }
+pub fn desencolar(mut c: Cola) -> Option<u64> {
+    if c.frente >= c.items.len { return .None }
+    let v = c.items[c.frente]
+    c.frente += 1
+    .Some(v)
+}
+pub fn pendientes(c: Cola) -> u64 { c.items.len - c.frente }

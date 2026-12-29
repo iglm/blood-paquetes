@@ -1,0 +1,15 @@
+// Migración de esquemas: subir un registro de versión paso a paso, sin saltos.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace migracion_esquemas
+
+@derive(Eq)
+pub struct Registro { version: u64, nombre: str, activo: bool }
+pub fn migrar(mut r: Registro, destino: u64) -> bool {
+    if destino < r.version { return false }
+    loop {
+        if r.version >= destino { break }
+        r.version += 1
+        if r.version == 2 && r.nombre == "" { r.nombre = "sin-nombre" }
+    }
+    true
+}

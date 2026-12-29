@@ -1,0 +1,11 @@
+namespace cola_fifo
+
+test "orden fifo de trabajos" {
+    let c = nueva()
+    encolar(mut c, 10)
+    encolar(mut c, 20)
+    assert pendientes(c) == 2
+    assert desencolar(mut c) == .Some(10)
+    assert desencolar(mut c) == .Some(20)
+    assert desencolar(mut c) == .None
+}

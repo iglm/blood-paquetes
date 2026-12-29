@@ -1,0 +1,7 @@
+namespace indice_invertido
+
+test "busca documentos por palabra" {
+    let ps: Vec<Par> = [Par { palabra: "cuota", doc: 1 }, Par { palabra: "libro", doc: 2 }, Par { palabra: "cuota", doc: 3 }]
+    assert cuenta(ps, "cuota") == 2
+    assert cuenta(ps, "ausente") == 0
+}

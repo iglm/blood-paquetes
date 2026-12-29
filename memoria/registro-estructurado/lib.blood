@@ -1,0 +1,9 @@
+// Registro estructurado: registro con nivel, código y mensaje, sin texto libre suelto.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace registro_estructurado
+
+@derive(Copy, Eq)
+pub enum Nivel { Info, Aviso, Error }
+pub struct Registro { nivel: Nivel, codigo: str, mensaje: str }
+pub fn es_error(r: Registro) -> bool { r.nivel == .Error }
+pub fn texto(r: Registro) -> str { "[$r.codigo] $r.mensaje" }

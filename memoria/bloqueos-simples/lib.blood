@@ -1,0 +1,19 @@
+// Bloqueos simples: bloqueo con dueño y vencimiento, sin pisar el carril ajeno.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace bloqueos_simples
+
+@derive(Eq)
+pub struct Bloqueo { dueno: str, vence: u64 }
+pub fn libre(b: Bloqueo, ahora: u64) -> bool { b.dueno == "" || ahora >= b.vence }
+pub fn tomar(mut b: Bloqueo, dueno: str, ahora: u64, duracion: u64) -> bool {
+    if libre(b, ahora) == false && b.dueno != dueno { return false }
+    b.dueno = dueno
+    b.vence = ahora + duracion
+    true
+}
+pub fn soltar(mut b: Bloqueo, dueno: str) -> bool {
+    if b.dueno != dueno { return false }
+    b.dueno = ""
+    b.vence = 0
+    true
+}

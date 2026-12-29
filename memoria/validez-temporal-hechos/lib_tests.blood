@@ -1,0 +1,10 @@
+namespace validez_temporal_hechos
+
+test "regla vigente segun fecha" {
+    let viejo = Hecho { id: 1, valid_at: 100, invalid_at: 0, superseded_by: 0 }
+    assert vigente_en(viejo, 150) == true
+    superseder(mut viejo, 200, 2)
+    assert vigente_en(viejo, 150) == true
+    assert vigente_en(viejo, 250) == false
+    assert viejo.superseded_by == 2
+}

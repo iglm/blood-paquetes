@@ -1,0 +1,13 @@
+// Diario de decisiones: decisión con fecha, autor y estado, sin reescribir la historia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace diario_decisiones
+
+@derive(Eq)
+pub struct Decision { id: u64, fecha: u64, autor: str, texto: str, superada_por: u64 }
+pub fn vigente(d: Decision) -> bool { d.superada_por == 0 }
+pub fn superseder(mut d: Decision, nueva: u64) { d.superada_por = nueva }
+pub fn vigentes(ds: Vec<Decision>) -> u64 {
+    let n: u64 = 0
+    for d in ds { if vigente(d) { n += 1 } }
+    n
+}

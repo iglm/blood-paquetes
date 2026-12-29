@@ -1,0 +1,7 @@
+namespace registro_estructurado
+
+test "error con codigo de bloqueador" {
+    let r = Registro { nivel: .Error, codigo: "B-CUOTA", mensaje: "sin cifra consultada" }
+    assert es_error(r) == true
+    assert texto(r) == "[B-CUOTA] sin cifra consultada"
+}

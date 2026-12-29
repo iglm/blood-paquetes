@@ -1,0 +1,10 @@
+// Validación de mensajes: mensaje de red con remitente, tipo y cuerpo no vacío.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace validacion_mensajes
+
+@derive(Eq)
+pub struct Mensaje { remitente: str, tipo: str, cuerpo: str }
+pub fn valido(m: Mensaje) -> bool {
+    m.remitente.len > 0 && m.tipo.len > 0 && m.cuerpo.len > 0 && m.cuerpo.len <= 8000
+}
+pub fn es_entrega(m: Mensaje) -> bool { valido(m) && m.tipo == "entrega" }

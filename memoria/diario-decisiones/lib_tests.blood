@@ -1,0 +1,10 @@
+namespace diario_decisiones
+
+test "la superada queda en el diario" {
+    let ds: Vec<Decision> = [Decision { id: 1, fecha: 100, autor: "lucas", texto: "maximo 2", superada_por: 0 }, Decision { id: 2, fecha: 200, autor: "lucas", texto: "segun cuota", superada_por: 0 }]
+    assert vigentes(ds) == 2
+    let d = ds[0]
+    superseder(mut d, 2)
+    assert vigente(d) == false
+    assert d.texto == "maximo 2"
+}

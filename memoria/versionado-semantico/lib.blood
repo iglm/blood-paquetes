@@ -1,0 +1,13 @@
+// Versionado semántico: comparar versiones mayor.menor.parche sin adivinar.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace versionado_semantico
+
+@derive(Copy, Eq)
+pub struct Version { mayor: u64, menor: u64, parche: u64 }
+pub fn comparar(a: Version, b: Version) -> i64 {
+    if a.mayor != b.mayor { return if a.mayor > b.mayor { 1 } else { -1 } }
+    if a.menor != b.menor { return if a.menor > b.menor { 1 } else { -1 } }
+    if a.parche != b.parche { return if a.parche > b.parche { 1 } else { -1 } }
+    0
+}
+pub fn compatible(a: Version, b: Version) -> bool { a.mayor == b.mayor && comparar(a, b) >= 0 }

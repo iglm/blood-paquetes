@@ -1,0 +1,13 @@
+// Búsqueda por palabras: contar apariciones y exigir todas las palabras.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace busqueda_palabras
+
+pub fn contiene(texto: str, palabra: str) -> bool { texto.contains(palabra) }
+pub fn todas(texto: str, palabras: Vec<str>) -> bool {
+    for p in palabras { if contiene(texto, p) == false { return false } }
+    true
+}
+pub fn alguna(texto: str, palabras: Vec<str>) -> bool {
+    for p in palabras { if contiene(texto, p) { return true } }
+    false
+}

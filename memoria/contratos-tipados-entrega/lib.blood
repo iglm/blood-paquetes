@@ -1,0 +1,9 @@
+// Contratos tipados de entrega: entrega válida solo con huella, verificador distinto y denominador.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace contratos_tipados_entrega
+
+pub struct Entrega { huella: str, productor: str, verificador: str, total: u64, hechos: u64 }
+pub fn valida(e: Entrega) -> bool {
+    e.huella.len == 64 && e.productor != e.verificador && e.hechos <= e.total && e.total > 0
+}
+pub fn completa(e: Entrega) -> bool { valida(e) && e.hechos == e.total }

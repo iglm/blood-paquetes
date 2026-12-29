@@ -1,0 +1,13 @@
+// Validez temporal de hechos: hechos con ventana de validez y sustitución sin borrar.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace validez_temporal_hechos
+
+@derive(Copy, Eq)
+pub struct Hecho { id: u64, valid_at: u64, invalid_at: u64, superseded_by: u64 }
+pub fn vigente_en(h: Hecho, t: u64) -> bool {
+    t >= h.valid_at && (h.invalid_at == 0 || t < h.invalid_at)
+}
+pub fn superseder(mut h: Hecho, t: u64, nuevo_id: u64) {
+    h.invalid_at = t
+    h.superseded_by = nuevo_id
+}

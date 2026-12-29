@@ -1,0 +1,10 @@
+namespace bloqueos_simples
+
+test "otro no toma el bloqueo vivo" {
+    let b = Bloqueo { dueno: "", vence: 0 }
+    assert tomar(mut b, "claude9", 100, 60) == true
+    assert tomar(mut b, "claude8", 110, 60) == false
+    assert tomar(mut b, "claude8", 200, 60) == true
+    assert soltar(mut b, "claude9") == false
+    assert soltar(mut b, "claude8") == true
+}

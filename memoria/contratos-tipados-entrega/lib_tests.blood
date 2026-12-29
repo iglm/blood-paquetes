@@ -1,0 +1,10 @@
+namespace contratos_tipados_entrega
+
+test "sin huella completa no valida" {
+    let h = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    let e = Entrega { huella: h, productor: "claude9", verificador: "claude8", total: 20, hechos: 20 }
+    assert valida(e) == true
+    assert completa(e) == true
+    let mala = Entrega { huella: "corta", productor: "a", verificador: "a", total: 20, hechos: 21 }
+    assert valida(mala) == false
+}

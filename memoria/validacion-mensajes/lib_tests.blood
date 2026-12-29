@@ -1,0 +1,7 @@
+namespace validacion_mensajes
+
+test "vacio no pasa" {
+    assert valido(Mensaje { remitente: "claude9", tipo: "entrega", cuerpo: "paquete listo" }) == true
+    assert valido(Mensaje { remitente: "", tipo: "entrega", cuerpo: "x" }) == false
+    assert es_entrega(Mensaje { remitente: "claude9", tipo: "latido", cuerpo: "voy" }) == false
+}

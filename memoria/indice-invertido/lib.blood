@@ -1,0 +1,12 @@
+// Índice invertido pequeño: palabra a documentos que la contienen.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace indice_invertido
+
+@derive(Eq)
+pub struct Par { palabra: str, doc: u64 }
+pub fn documentos(pares: Vec<Par>, palabra: str) -> Vec<u64> {
+    let out: Vec<u64> = []
+    for p in pares { if p.palabra == palabra { out.push(p.doc) } }
+    out
+}
+pub fn cuenta(pares: Vec<Par>, palabra: str) -> u64 { documentos(pares, palabra).len }

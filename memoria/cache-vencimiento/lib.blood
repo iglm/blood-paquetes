@@ -1,0 +1,13 @@
+// Caché con vencimiento: valor guardado con fecha de caducidad explícita.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cache_vencimiento
+
+@derive(Eq)
+pub struct Entrada { clave: str, valor: str, vence: u64 }
+pub fn vigente(e: Entrada, ahora: u64) -> bool { ahora < e.vence }
+pub fn buscar(es: Vec<Entrada>, clave: str, ahora: u64) -> Option<str> {
+    for e in es {
+        if e.clave == clave && vigente(e, ahora) { return .Some(e.valor.clone()) }
+    }
+    .None
+}

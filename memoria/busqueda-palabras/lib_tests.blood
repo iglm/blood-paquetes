@@ -1,0 +1,7 @@
+namespace busqueda_palabras
+
+test "todas y alguna" {
+    assert todas("cuota semanal libre", ["cuota", "libre"]) == true
+    assert todas("cuota semanal", ["cuota", "libre"]) == false
+    assert alguna("cuota semanal", ["libre", "cuota"]) == true
+}

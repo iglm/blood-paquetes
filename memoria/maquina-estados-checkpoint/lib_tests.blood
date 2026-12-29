@@ -1,0 +1,10 @@
+namespace maquina_estados_checkpoint
+
+test "flujo y restauracion" {
+    assert avanzar(.Pendiente) == .EnCurso
+    assert avanzar(.EnCurso) == .EnVerificacion
+    assert avanzar(.Cerrada) == .Cerrada
+    let c = guardar(.Bloqueada, 4)
+    assert restaurar(c) == .Bloqueada
+    assert c.paso == 4
+}

@@ -1,0 +1,11 @@
+namespace pila
+
+test "deshacer en orden inverso" {
+    let p = nueva()
+    apilar(mut p, 1)
+    apilar(mut p, 2)
+    assert cima(p) == .Some(2)
+    assert desapilar(mut p) == .Some(2)
+    assert desapilar(mut p) == .Some(1)
+    assert desapilar(mut p) == .None
+}

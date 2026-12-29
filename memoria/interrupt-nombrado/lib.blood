@@ -1,0 +1,9 @@
+// Interrupt nombrado: señal de parada con nombre y causa, sin matar a ciegas.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace interrupt_nombrado
+
+@derive(Eq)
+pub struct Interrupt { nombre: str, causa: str, activo: bool }
+pub fn nuevo(nombre: str) -> Interrupt { Interrupt { nombre, causa: "", activo: false } }
+pub fn disparar(mut i: Interrupt, causa: str) { i.activo = true; i.causa = causa }
+pub fn debe_parar(i: Interrupt, nombre: str) -> bool { i.activo && i.nombre == nombre }

@@ -1,0 +1,7 @@
+namespace cola_prioridad
+
+test "urgente primero y empate por antiguedad" {
+    let ts: Vec<Tarea> = [Tarea { id: 1, prioridad: 5, orden: 2 }, Tarea { id: 2, prioridad: 9, orden: 3 }, Tarea { id: 3, prioridad: 9, orden: 1 }]
+    assert mas_urgente(ts) == .Some(3)
+    assert mas_urgente([]) == .None
+}

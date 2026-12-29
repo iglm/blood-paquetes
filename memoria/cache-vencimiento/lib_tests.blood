@@ -1,0 +1,8 @@
+namespace cache_vencimiento
+
+test "caducado no se sirve" {
+    let es: Vec<Entrada> = [Entrada { clave: "cuota", valor: "1%", vence: 200 }]
+    assert buscar(es, "cuota", 100) == .Some("1%")
+    assert buscar(es, "cuota", 250) == .None
+    assert buscar(es, "otra", 100) == .None
+}

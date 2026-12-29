@@ -1,0 +1,15 @@
+// Idempotencia: misma clave, mismo resultado: no duplicar entregas.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace idempotencia
+
+pub struct Registro { claves: Vec<str> }
+pub fn nuevo() -> Registro { Registro { claves: [] } }
+pub fn ya_vista(r: Registro, clave: str) -> bool {
+    for c in r.claves { if c == clave { return true } }
+    false
+}
+pub fn marcar(mut r: Registro, clave: str) -> bool {
+    if ya_vista(r, clave) { return false }
+    r.claves.push(clave)
+    true
+}

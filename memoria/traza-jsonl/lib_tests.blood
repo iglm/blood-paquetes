@@ -1,0 +1,7 @@
+namespace traza_jsonl
+
+test "linea y verificador distinto" {
+    let t = Traza { mision: "M-1", productor: "claude9", verificador: "claude8", huella: "abc", veredicto: "apto" }
+    assert verificador_distinto(t) == true
+    assert linea(t).len > 20
+}

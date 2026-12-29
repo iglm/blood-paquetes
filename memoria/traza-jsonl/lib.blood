@@ -1,0 +1,9 @@
+// Traza JSONL: una línea JSON por misión: productor, verificador, huellas, veredicto.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace traza_jsonl
+
+pub struct Traza { mision: str, productor: str, verificador: str, huella: str, veredicto: str }
+pub fn linea(t: Traza) -> str {
+    "{\"mision\":\"$t.mision\",\"productor\":\"$t.productor\",\"verificador\":\"$t.verificador\",\"huella\":\"$t.huella\",\"veredicto\":\"$t.veredicto\"}"
+}
+pub fn verificador_distinto(t: Traza) -> bool { t.productor != t.verificador }

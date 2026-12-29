@@ -1,0 +1,15 @@
+// Cola de prioridad: atender primero lo urgente; a igual prioridad, el más viejo.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cola_prioridad
+
+@derive(Copy, Eq)
+pub struct Tarea { id: u64, prioridad: u64, orden: u64 }
+pub fn mas_urgente(ts: Vec<Tarea>) -> Option<u64> {
+    if ts.len == 0 { return .None }
+    let mejor = ts[0]
+    for t in ts {
+        if t.prioridad > mejor.prioridad { mejor = t }
+        if t.prioridad == mejor.prioridad && t.orden < mejor.orden { mejor = t }
+    }
+    .Some(mejor.id)
+}

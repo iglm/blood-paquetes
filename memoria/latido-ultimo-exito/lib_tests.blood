@@ -1,0 +1,11 @@
+namespace latido_ultimo_exito
+
+test "vivo dentro de ventana" {
+    let l = Latido { ultimo: 0, ultimo_exito: 0, fallos: 0 }
+    exito(mut l, 100)
+    fallo(mut l, 110)
+    assert vivo(l, 130, 30) == true
+    assert vivo(l, 200, 30) == false
+    assert l.ultimo_exito == 100
+    assert l.fallos == 1
+}

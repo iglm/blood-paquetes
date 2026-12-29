@@ -1,0 +1,16 @@
+// Reintentos con espera: espera exponencial con techo, sin reintentar para siempre.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace reintentos_espera
+
+pub fn espera_ms(intento: u64, base: u64, techo: u64) -> u64 {
+    let e = base
+    let i: u64 = 0
+    loop {
+        if i >= intento { break }
+        e = e * 2
+        if e > techo { e = techo }
+        i += 1
+    }
+    if e > techo { techo } else { e }
+}
+pub fn debe_reintentar(intento: u64, maximo: u64) -> bool { intento < maximo }

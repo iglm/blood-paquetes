@@ -1,0 +1,9 @@
+namespace migracion_esquemas
+
+test "migra sin bajar de version" {
+    let r = Registro { version: 1, nombre: "", activo: true }
+    assert migrar(mut r, 3) == true
+    assert r.version == 3
+    assert r.nombre == "sin-nombre"
+    assert migrar(mut r, 2) == false
+}
