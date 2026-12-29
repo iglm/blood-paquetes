@@ -22,8 +22,8 @@ test "ensayo cafe calculado a mano" {
     assert close(a.f_value, 19.0)
     assert close(coefficient_variation(a.ms_error, a.grand_mean), 8.8235)
     assert close(standard_error_mean(1.0, 3.0), 0.5774)
-    assert close(lsd(2.447, 1.0, 3.0), 1.9982)
-    assert close(tukey_hsd(4.34, 1.0, 3.0), 2.5058)
+    assert close(lsd(2.447, 1.0, 3.0), 1.9980)
+    assert close(tukey_hsd(4.34, 1.0, 3.0), 2.5057)
     let r = ranking(means)
     assert r[0] == 1
     assert r[1] == 0
