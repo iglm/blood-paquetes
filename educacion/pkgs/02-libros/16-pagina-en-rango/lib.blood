@@ -1,0 +1,47 @@
+// Paquete original 16 (ola 2, libros): pagina-en-rango
+// Una pagina dentro de un rango inclusivo [inicio, fin] de un libro y
+// las paginas que ese rango contiene. Las paginas se numeran desde 1:
+// un rango con inicio 0 o con inicio mayor que fin es invalido y las
+// funciones devuelven false o 0 segun el caso.
+
+namespace lib16_pagina_en_rango
+
+priv fn resta_saturada(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+priv fn rango_valido(inicio: u64, fin: u64) -> bool {
+    inicio >= 1 && inicio <= fin
+}
+
+/// Verdadero si la pagina cae dentro del rango inclusivo [inicio, fin].
+pub fn en_rango(pagina: u64, inicio: u64, fin: u64) -> bool {
+    rango_valido(inicio, fin) && pagina >= inicio && pagina <= fin
+}
+
+/// Cantidad de paginas del rango inclusivo (0 si el rango es invalido).
+pub fn paginas_en_rango(inicio: u64, fin: u64) -> u64 {
+    if rango_valido(inicio, fin) { fin - inicio + 1 } else { 0 }
+}
+
+/// Posicion de la pagina dentro del rango, desde 1 (0 si esta fuera).
+pub fn posicion_en_rango(pagina: u64, inicio: u64, fin: u64) -> u64 {
+    if en_rango(pagina, inicio, fin) { pagina - inicio + 1 } else { 0 }
+}
+
+/// Paginas que faltan desde la pagina hasta el fin del rango (0 fuera).
+pub fn paginas_restantes(pagina: u64, inicio: u64, fin: u64) -> u64 {
+    if en_rango(pagina, inicio, fin) { resta_saturada(fin, pagina) } else { 0 }
+}
+
+test "casos" {
+    assert en_rango(10, 10, 20) == true;
+    assert en_rango(20, 10, 20) == true;
+    assert en_rango(9, 10, 20) == false;
+    assert en_rango(21, 10, 20) == false;
+    assert paginas_en_rango(10, 20) == 11;
+    assert paginas_en_rango(20, 10) == 0;
+    assert posicion_en_rango(15, 10, 20) == 6;
+    assert posicion_en_rango(9, 10, 20) == 0;
+    assert paginas_restantes(15, 10, 20) == 5;
+}

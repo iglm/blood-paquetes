@@ -1,0 +1,46 @@
+// Paquete original 19 (ola 2, libros): regalias
+// Regalias de un libro en centavos enteros: precio * porcentaje *
+// ejemplares / 100, con division entera que trunca el resto de
+// centavo. Un porcentaje mayor que 100 se limita a 100. Dominio
+// seguro: el producto precio * porcentaje * ejemplares debe caber en
+// u64 (por ejemplo precio hasta 10^7 centavos y hasta 10^6 ejemplares).
+
+namespace lib19_regalias
+
+priv fn porcentaje_limitado(porcentaje: u64) -> u64 {
+    if porcentaje > 100 { 100 } else { porcentaje }
+}
+
+/// Regalias por ejemplar vendido, en centavos (division truncada).
+pub fn regalias_por_ejemplar(precio_centavos: u64, porcentaje: u64) -> u64 {
+    precio_centavos * porcentaje_limitado(porcentaje) / 100
+}
+
+/// Regalias totales en centavos por los ejemplares vendidos.
+pub fn regalias_totales(precio_centavos: u64, porcentaje: u64, ejemplares: u64) -> u64 {
+    precio_centavos * porcentaje_limitado(porcentaje) * ejemplares / 100
+}
+
+/// Ejemplares necesarios para alcanzar una meta de regalias en
+/// centavos, redondeando hacia arriba; 0 si por ejemplar no se gana
+/// nada (precio o porcentaje en cero).
+pub fn ejemplares_para_meta(precio_centavos: u64, porcentaje: u64, meta_centavos: u64) -> u64 {
+    let por_ejemplar: u64 = regalias_por_ejemplar(precio_centavos, porcentaje)
+    if por_ejemplar == 0 {
+        0
+    } else {
+        (meta_centavos + por_ejemplar - 1) / por_ejemplar
+    }
+}
+
+test "casos" {
+    assert regalias_por_ejemplar(2000, 10) == 200;
+    assert regalias_totales(2000, 10, 500) == 100000;
+    assert regalias_totales(1999, 10, 3) == 599;
+    assert regalias_totales(2000, 10, 0) == 0;
+    assert regalias_totales(2000, 0, 500) == 0;
+    assert regalias_totales(2000, 150, 10) == 20000;
+    assert ejemplares_para_meta(2000, 10, 1000) == 5;
+    assert ejemplares_para_meta(2000, 10, 1001) == 6;
+    assert ejemplares_para_meta(0, 10, 1000) == 0;
+}

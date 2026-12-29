@@ -1,0 +1,40 @@
+namespace edu08_repeticion_espaciada
+
+/// Tope del intervalo entre repasos: 180 días.
+priv fn con_tope_180(dias: u64) -> u64 {
+    if dias > 180 { 180 } else { dias }
+}
+
+/// Intervalo siguiente en días. acierto vale 1 si recordó y 0 si falló:
+/// al acertar el intervalo se duplica con tope de 180 días; al fallar,
+/// o al partir de 0, vuelve a 1 día.
+pub fn intervalo_siguiente(intervalo_actual: u64, acierto: u64) -> u64 {
+    if acierto == 0 || intervalo_actual == 0 {
+        1
+    } else {
+        con_tope_180(intervalo_actual * 2)
+    }
+}
+
+/// Días que faltan para que el intervalo llegue a la meta; 0 si ya llegó.
+pub fn dias_hasta_meta(intervalo_actual: u64, meta_dias: u64) -> u64 {
+    if intervalo_actual >= meta_dias { 0 } else { meta_dias - intervalo_actual }
+}
+
+/// Si el intervalo ya alcanzó la meta (meta mayor que 0).
+pub fn alcanza_meta(intervalo_actual: u64, meta_dias: u64) -> bool {
+    meta_dias > 0 && intervalo_actual >= meta_dias
+}
+
+test "casos" {
+    assert intervalo_siguiente(1, 1) == 2;
+    assert intervalo_siguiente(7, 1) == 14;
+    assert intervalo_siguiente(90, 1) == 180;
+    assert intervalo_siguiente(100, 1) == 180;
+    assert intervalo_siguiente(30, 0) == 1;
+    assert intervalo_siguiente(0, 1) == 1;
+    assert dias_hasta_meta(30, 90) == 60;
+    assert dias_hasta_meta(90, 90) == 0;
+    assert dias_hasta_meta(120, 90) == 0;
+    assert alcanza_meta(90, 90) == true;
+}

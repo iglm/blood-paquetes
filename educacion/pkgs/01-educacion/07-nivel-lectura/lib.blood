@@ -1,0 +1,38 @@
+namespace edu07_nivel_lectura
+
+/// Acota un grado estimado al rango escolar 1..12.
+priv fn acotar_grado(grado: u64) -> u64 {
+    if grado < 1 { 1 } else if grado > 12 { 12 } else { grado }
+}
+
+/// Palabras por oración multiplicadas por 10, para no usar decimales.
+pub fn palabras_por_oracion_x10(palabras: u64, oraciones: u64) -> u64 {
+    if oraciones == 0 { 0 } else { palabras * 10 / oraciones }
+}
+
+/// Grado escolar estimado (1..12) desde la longitud media de oración.
+pub fn grado_estimado(palabras: u64, oraciones: u64) -> u64 {
+    if palabras == 0 || oraciones == 0 {
+        1
+    } else {
+        acotar_grado(palabras_por_oracion_x10(palabras, oraciones) / 25)
+    }
+}
+
+/// Si el texto se estima de lectura fácil (grado 6 o menor, con datos).
+pub fn es_lectura_facil(palabras: u64, oraciones: u64) -> bool {
+    palabras > 0 && oraciones > 0 && grado_estimado(palabras, oraciones) <= 6
+}
+
+test "casos" {
+    assert palabras_por_oracion_x10(150, 10) == 150;
+    assert palabras_por_oracion_x10(100, 0) == 0;
+    assert palabras_por_oracion_x10(95, 10) == 95;
+    assert grado_estimado(150, 10) == 6;
+    assert grado_estimado(300, 10) == 12;
+    assert grado_estimado(400, 10) == 12;
+    assert grado_estimado(10, 10) == 1;
+    assert grado_estimado(0, 10) == 1;
+    assert es_lectura_facil(150, 10) == true;
+    assert es_lectura_facil(200, 10) == false;
+}

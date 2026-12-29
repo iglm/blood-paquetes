@@ -1,0 +1,40 @@
+namespace edu03_escala_nota_cinco
+
+priv fn minimo(a: u64, b: u64) -> u64 {
+    if a < b {
+        a
+    } else {
+        b
+    }
+}
+
+pub fn nota_x100(porcentaje: u64) -> u64 {
+    minimo(porcentaje * 5, 500)
+}
+
+pub fn banda(nota_x100: u64) -> u64 {
+    if nota_x100 >= 450 {
+        4
+    } else if nota_x100 >= 400 {
+        3
+    } else if nota_x100 >= 300 {
+        2
+    } else if nota_x100 >= 200 {
+        1
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert nota_x100(0) == 0;
+    assert nota_x100(60) == 300;
+    assert nota_x100(85) == 425;
+    assert nota_x100(100) == 500;
+    assert nota_x100(120) == 500;
+    assert banda(500) == 4;
+    assert banda(400) == 3;
+    assert banda(300) == 2;
+    assert banda(250) == 1;
+    assert banda(199) == 0;
+}

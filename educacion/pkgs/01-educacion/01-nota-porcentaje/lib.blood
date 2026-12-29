@@ -1,0 +1,32 @@
+namespace edu01_nota_porcentaje
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn porcentaje(puntos: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else {
+        redondear_div(puntos * 100, total)
+    }
+}
+
+pub fn aprobado(porcentaje: u64, umbral: u64) -> bool {
+    porcentaje >= umbral
+}
+
+test "casos" {
+    assert porcentaje(45, 50) == 90;
+    assert porcentaje(1, 3) == 33;
+    assert porcentaje(2, 3) == 67;
+    assert porcentaje(1, 8) == 13;
+    assert porcentaje(0, 10) == 0;
+    assert porcentaje(10, 0) == 0;
+    assert aprobado(60, 60) == true;
+    assert aprobado(59, 60) == false;
+}

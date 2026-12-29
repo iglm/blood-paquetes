@@ -1,0 +1,29 @@
+namespace edu05_creditos_por_horas
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn creditos(horas: u64) -> u64 {
+    redondear_div(horas, 48)
+}
+
+pub fn horas_para_creditos(creditos: u64) -> u64 {
+    creditos * 48
+}
+
+test "casos" {
+    assert creditos(48) == 1;
+    assert creditos(96) == 2;
+    assert creditos(24) == 1;
+    assert creditos(23) == 0;
+    assert creditos(72) == 2;
+    assert creditos(0) == 0;
+    assert horas_para_creditos(3) == 144;
+    assert horas_para_creditos(0) == 0;
+    assert horas_para_creditos(16) == 768;
+}

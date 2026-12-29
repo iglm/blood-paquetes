@@ -1,0 +1,42 @@
+// Paquete original 18 (ola 2, libros): precio-descuento
+// Precio de un libro en centavos con un descuento porcentual entero,
+// redondeado al centavo mas cercano con la mitad hacia arriba. Un
+// porcentaje mayor que 100 se limita a 100. Dominio seguro: precio
+// hasta 10^16 centavos, para que precio * porcentaje no desborde u64.
+
+namespace lib18_precio_descuento
+
+priv fn porcentaje_limitado(porcentaje: u64) -> u64 {
+    if porcentaje > 100 { 100 } else { porcentaje }
+}
+
+priv fn resta_saturada(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+/// Verdadero si el porcentaje es un descuento valido (0 a 100).
+pub fn es_descuento_valido(porcentaje: u64) -> bool {
+    porcentaje <= 100
+}
+
+/// Ahorro en centavos: precio * porcentaje / 100, mitad hacia arriba.
+pub fn ahorro(precio_centavos: u64, porcentaje: u64) -> u64 {
+    (precio_centavos * porcentaje_limitado(porcentaje) + 50) / 100
+}
+
+/// Precio final en centavos tras aplicar el descuento.
+pub fn precio_con_descuento(precio_centavos: u64, porcentaje: u64) -> u64 {
+    resta_saturada(precio_centavos, ahorro(precio_centavos, porcentaje))
+}
+
+test "casos" {
+    assert precio_con_descuento(10000, 10) == 9000;
+    assert precio_con_descuento(999, 10) == 899;
+    assert precio_con_descuento(1000, 0) == 1000;
+    assert precio_con_descuento(1000, 100) == 0;
+    assert precio_con_descuento(1000, 150) == 0;
+    assert ahorro(999, 10) == 100;
+    assert ahorro(1050, 5) == 53;
+    assert precio_con_descuento(1050, 5) == 997;
+    assert es_descuento_valido(10) == true;
+}

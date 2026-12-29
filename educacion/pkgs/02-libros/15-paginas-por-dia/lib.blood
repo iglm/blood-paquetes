@@ -1,0 +1,42 @@
+namespace lib15_paginas_por_dia
+
+/// Ritmo de lectura: páginas por día necesarias y días para terminar.
+/// Funciones puras sobre u64; sin efectos ni capacidades.
+
+priv fn techo_div(a: u64, b: u64) -> u64 {
+    if b == 0 { 0 } else { if a == 0 { 0 } else { (a - 1) / b + 1 } }
+}
+
+/// Páginas por día necesarias para leer un total en un plazo de días,
+/// redondeando hacia arriba. Con plazo cero devuelve 0.
+pub fn paginas_por_dia(paginas: u64, dias: u64) -> u64 {
+    techo_div(paginas, dias)
+}
+
+/// Días necesarios para terminar un total a un ritmo de páginas por
+/// día, redondeando hacia arriba. Con ritmo cero devuelve 0.
+pub fn dias_para_terminar(paginas: u64, por_dia: u64) -> u64 {
+    techo_div(paginas, por_dia)
+}
+
+/// Verdadero si el ritmo dado alcanza para terminar dentro del plazo.
+/// Sin páginas por leer siempre alcanza; con ritmo cero y páginas
+/// pendientes, nunca.
+pub fn alcanza(paginas: u64, por_dia: u64, dias: u64) -> bool {
+    if paginas == 0 { true } else {
+        if por_dia == 0 { false } else { dias_para_terminar(paginas, por_dia) <= dias }
+    }
+}
+
+test "casos" {
+    assert paginas_por_dia(300, 7) == 43;
+    assert paginas_por_dia(280, 7) == 40;
+    assert paginas_por_dia(300, 0) == 0;
+    assert paginas_por_dia(0, 7) == 0;
+    assert dias_para_terminar(300, 20) == 15;
+    assert dias_para_terminar(301, 20) == 16;
+    assert dias_para_terminar(300, 0) == 0;
+    assert alcanza(300, 20, 15) == true;
+    assert alcanza(301, 20, 15) == false;
+    assert alcanza(0, 0, 0) == true;
+}

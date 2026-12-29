@@ -1,0 +1,5 @@
+Package {
+    name: "lib17_edicion_siguiente"
+    src: "."
+    caps: []
+}

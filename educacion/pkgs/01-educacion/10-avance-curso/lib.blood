@@ -1,0 +1,44 @@
+namespace edu10_avance_curso
+
+/// División con techo segura: denominador 0 o numerador 0 devuelve 0.
+priv fn division_techo(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 || numerador == 0 {
+        0
+    } else {
+        (numerador + denominador - 1) / denominador
+    }
+}
+
+/// Avance del curso en porcentaje entero, acotado a 100.
+pub fn avance_porcentaje(completadas: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else if completadas * 100 / total > 100 {
+        100
+    } else {
+        completadas * 100 / total
+    }
+}
+
+/// Lecciones que faltan; 0 si ya se completó el curso o se pasó del total.
+pub fn lecciones_restantes(completadas: u64, total: u64) -> u64 {
+    if completadas >= total { 0 } else { total - completadas }
+}
+
+/// Días para terminar al ritmo dado, redondeando hacia arriba.
+pub fn dias_para_terminar(completadas: u64, total: u64, lecciones_por_dia: u64) -> u64 {
+    division_techo(lecciones_restantes(completadas, total), lecciones_por_dia)
+}
+
+test "casos" {
+    assert avance_porcentaje(5, 20) == 25;
+    assert avance_porcentaje(0, 20) == 0;
+    assert avance_porcentaje(20, 20) == 100;
+    assert avance_porcentaje(25, 20) == 100;
+    assert avance_porcentaje(5, 0) == 0;
+    assert lecciones_restantes(5, 20) == 15;
+    assert lecciones_restantes(25, 20) == 0;
+    assert dias_para_terminar(5, 20, 3) == 5;
+    assert dias_para_terminar(5, 20, 4) == 4;
+    assert dias_para_terminar(5, 20, 0) == 0;
+}

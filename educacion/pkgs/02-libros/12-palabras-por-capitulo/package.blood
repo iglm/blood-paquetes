@@ -1,0 +1,1 @@
+Package { name: "lib12_palabras_por_capitulo" src: "." caps: [] }

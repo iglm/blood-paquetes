@@ -1,0 +1,37 @@
+namespace edu09_meta_estudio
+
+/// Menor de dos valores, para acotar porcentajes.
+priv fn menor(a: u64, b: u64) -> u64 {
+    if a < b { a } else { b }
+}
+
+/// Minutos que faltan para la meta semanal; 0 si ya se cumplió o se pasó.
+pub fn minutos_restantes(meta_semanal: u64, minutos_hechos: u64) -> u64 {
+    if minutos_hechos >= meta_semanal { 0 } else { meta_semanal - minutos_hechos }
+}
+
+/// Si la meta semanal está cumplida (meta mayor que 0).
+pub fn cumple_meta(meta_semanal: u64, minutos_hechos: u64) -> bool {
+    meta_semanal > 0 && minutos_hechos >= meta_semanal
+}
+
+/// Porcentaje de la meta cumplido, acotado a 100; meta 0 devuelve 0.
+pub fn porcentaje_meta(meta_semanal: u64, minutos_hechos: u64) -> u64 {
+    if meta_semanal == 0 {
+        0
+    } else {
+        menor(100, minutos_hechos * 100 / meta_semanal)
+    }
+}
+
+test "casos" {
+    assert minutos_restantes(300, 120) == 180;
+    assert minutos_restantes(300, 300) == 0;
+    assert minutos_restantes(300, 400) == 0;
+    assert cumple_meta(300, 300) == true;
+    assert cumple_meta(300, 299) == false;
+    assert cumple_meta(0, 0) == false;
+    assert porcentaje_meta(300, 150) == 50;
+    assert porcentaje_meta(0, 150) == 0;
+    assert porcentaje_meta(300, 600) == 100;
+}

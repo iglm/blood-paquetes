@@ -1,0 +1,37 @@
+namespace lib11_avance_libro
+
+/// Avance de lectura de un libro: porcentaje leído y páginas restantes.
+/// Funciones puras sobre u64; sin efectos ni capacidades.
+
+priv fn menor(a: u64, b: u64) -> u64 {
+    if a < b { a } else { b }
+}
+
+/// Porcentaje entero leído (0 a 100), truncado hacia abajo.
+/// Con total cero devuelve 0; si leidas supera el total, satura en 100.
+pub fn avance_porcentaje(leidas: u64, total: u64) -> u64 {
+    if total == 0 { 0 } else { menor(leidas, total) * 100 / total }
+}
+
+/// Páginas que faltan por leer; 0 si ya se alcanzó o superó el total.
+pub fn paginas_restantes(leidas: u64, total: u64) -> u64 {
+    if leidas >= total { 0 } else { total - leidas }
+}
+
+/// Verdadero solo si el libro tiene páginas y ya se leyeron todas.
+pub fn terminado(leidas: u64, total: u64) -> bool {
+    total > 0 && leidas >= total
+}
+
+test "casos" {
+    assert avance_porcentaje(0, 300) == 0;
+    assert avance_porcentaje(150, 300) == 50;
+    assert avance_porcentaje(1, 3) == 33;
+    assert avance_porcentaje(300, 300) == 100;
+    assert avance_porcentaje(350, 300) == 100;
+    assert avance_porcentaje(10, 0) == 0;
+    assert paginas_restantes(120, 300) == 180;
+    assert paginas_restantes(350, 300) == 0;
+    assert terminado(300, 300) == true;
+    assert terminado(299, 300) == false;
+}

@@ -1,0 +1,32 @@
+namespace edu02_promedio_ponderado
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio_ponderado_x100(suma_puntos_x_peso: u64, suma_pesos: u64) -> u64 {
+    if suma_pesos == 0 {
+        0
+    } else {
+        redondear_div(suma_puntos_x_peso, suma_pesos)
+    }
+}
+
+pub fn es_aprobado(promedio_x100: u64) -> bool {
+    promedio_x100 >= 300
+}
+
+test "casos" {
+    assert promedio_ponderado_x100(1100, 3) == 367;
+    assert promedio_ponderado_x100(900, 3) == 300;
+    assert promedio_ponderado_x100(850, 3) == 283;
+    assert promedio_ponderado_x100(601, 2) == 301;
+    assert promedio_ponderado_x100(0, 5) == 0;
+    assert promedio_ponderado_x100(500, 0) == 0;
+    assert es_aprobado(300) == true;
+    assert es_aprobado(299) == false;
+}

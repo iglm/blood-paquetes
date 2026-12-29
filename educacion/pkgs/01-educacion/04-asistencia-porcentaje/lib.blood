@@ -1,0 +1,32 @@
+namespace edu04_asistencia_porcentaje
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn asistencia_porcentaje(asistidas: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else {
+        redondear_div(asistidas * 100, total)
+    }
+}
+
+pub fn cumple_minimo(porcentaje: u64, minimo: u64) -> bool {
+    porcentaje >= minimo
+}
+
+test "casos" {
+    assert asistencia_porcentaje(18, 20) == 90;
+    assert asistencia_porcentaje(2, 3) == 67;
+    assert asistencia_porcentaje(1, 8) == 13;
+    assert asistencia_porcentaje(0, 20) == 0;
+    assert asistencia_porcentaje(5, 0) == 0;
+    assert cumple_minimo(80, 80) == true;
+    assert cumple_minimo(79, 80) == false;
+    assert cumple_minimo(100, 80) == true;
+}

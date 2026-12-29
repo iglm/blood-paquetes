@@ -1,0 +1,32 @@
+namespace edu06_tiempo_por_pregunta
+
+/// División entera segura: denominador cero devuelve 0.
+priv fn division_segura(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 { 0 } else { numerador / denominador }
+}
+
+/// Segundos disponibles por pregunta en un examen o práctica.
+pub fn segundos_por_pregunta(total_segundos: u64, preguntas: u64) -> u64 {
+    division_segura(total_segundos, preguntas)
+}
+
+/// Cuántas preguntas caben en el tiempo total a un ritmo dado.
+pub fn preguntas_en_tiempo(total_segundos: u64, segundos_cada_una: u64) -> u64 {
+    division_segura(total_segundos, segundos_cada_una)
+}
+
+/// Si el tiempo total alcanza para todas las preguntas al ritmo dado.
+pub fn alcanza_tiempo(total_segundos: u64, preguntas: u64, segundos_cada_una: u64) -> bool {
+    preguntas * segundos_cada_una <= total_segundos
+}
+
+test "casos" {
+    assert segundos_por_pregunta(600, 20) == 30;
+    assert segundos_por_pregunta(90, 0) == 0;
+    assert segundos_por_pregunta(100, 3) == 33;
+    assert preguntas_en_tiempo(600, 30) == 20;
+    assert preguntas_en_tiempo(600, 0) == 0;
+    assert preguntas_en_tiempo(95, 10) == 9;
+    assert alcanza_tiempo(600, 20, 30) == true;
+    assert alcanza_tiempo(599, 20, 30) == false;
+}

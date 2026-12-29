@@ -1,0 +1,73 @@
+// Paquete original 20 (ola 2, libros): capitulo-en-pagina
+// Capitulo estimado de una pagina suponiendo capitulos uniformes de
+// un numero fijo de paginas, con el capitulo 1 empezando en la
+// pagina 1. Pagina, capitulo o paginas por capitulo en cero devuelven
+// 0: la division siempre esta protegida contra divisor cero.
+
+namespace lib20_capitulo_en_pagina
+
+priv fn resta_saturada(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+priv fn datos_validos(valor: u64, paginas_por_capitulo: u64) -> bool {
+    valor >= 1 && paginas_por_capitulo >= 1
+}
+
+/// Capitulo estimado al que pertenece la pagina (0 si no es valida).
+pub fn capitulo_en_pagina(pagina: u64, paginas_por_capitulo: u64) -> u64 {
+    if datos_validos(pagina, paginas_por_capitulo) {
+        resta_saturada(pagina, 1) / paginas_por_capitulo + 1
+    } else {
+        0
+    }
+}
+
+/// Pagina en la que empieza el capitulo (0 si no es valido).
+pub fn pagina_inicio_capitulo(capitulo: u64, paginas_por_capitulo: u64) -> u64 {
+    if datos_validos(capitulo, paginas_por_capitulo) {
+        resta_saturada(capitulo, 1) * paginas_por_capitulo + 1
+    } else {
+        0
+    }
+}
+
+/// Pagina en la que termina el capitulo (0 si no es valido).
+pub fn pagina_fin_capitulo(capitulo: u64, paginas_por_capitulo: u64) -> u64 {
+    if datos_validos(capitulo, paginas_por_capitulo) {
+        pagina_inicio_capitulo(capitulo, paginas_por_capitulo) + paginas_por_capitulo - 1
+    } else {
+        0
+    }
+}
+
+/// Posicion de la pagina dentro de su capitulo, desde 1 (0 si invalida).
+pub fn posicion_en_capitulo(pagina: u64, paginas_por_capitulo: u64) -> u64 {
+    if datos_validos(pagina, paginas_por_capitulo) {
+        resta_saturada(pagina, 1) % paginas_por_capitulo + 1
+    } else {
+        0
+    }
+}
+
+/// Capitulos estimados de un libro, redondeando hacia arriba.
+pub fn total_capitulos(total_paginas: u64, paginas_por_capitulo: u64) -> u64 {
+    if datos_validos(total_paginas, paginas_por_capitulo) {
+        total_paginas / paginas_por_capitulo
+            + if total_paginas % paginas_por_capitulo == 0 { 0 } else { 1 }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert capitulo_en_pagina(1, 20) == 1;
+    assert capitulo_en_pagina(20, 20) == 1;
+    assert capitulo_en_pagina(21, 20) == 2;
+    assert capitulo_en_pagina(0, 20) == 0;
+    assert capitulo_en_pagina(10, 0) == 0;
+    assert pagina_inicio_capitulo(3, 20) == 41;
+    assert pagina_fin_capitulo(3, 20) == 60;
+    assert posicion_en_capitulo(60, 20) == 20;
+    assert total_capitulos(395, 20) == 20;
+}

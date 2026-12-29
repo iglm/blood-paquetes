@@ -1,0 +1,39 @@
+namespace lib12_palabras_por_capitulo
+
+/// Palabras por capítulo y estimación de capítulos de un manuscrito.
+/// Funciones puras sobre u64; sin efectos ni capacidades.
+
+priv fn techo_div(a: u64, b: u64) -> u64 {
+    if b == 0 { 0 } else { if a == 0 { 0 } else { (a - 1) / b + 1 } }
+}
+
+/// Promedio entero de palabras por capítulo, truncado hacia abajo.
+/// Con cero capítulos devuelve 0.
+pub fn palabras_por_capitulo(palabras: u64, capitulos: u64) -> u64 {
+    if capitulos == 0 { 0 } else { palabras / capitulos }
+}
+
+/// Capítulos estimados para un total de palabras a un ritmo objetivo
+/// de palabras por capítulo, redondeando hacia arriba: un capítulo
+/// empezado cuenta como capítulo. Con objetivo cero devuelve 0.
+pub fn capitulos_estimados(palabras: u64, objetivo_por_capitulo: u64) -> u64 {
+    techo_div(palabras, objetivo_por_capitulo)
+}
+
+/// Palabras que sobran tras llenar capítulos completos al ritmo dado.
+/// Con ritmo cero devuelve 0.
+pub fn palabras_sobrantes(palabras: u64, por_capitulo: u64) -> u64 {
+    if por_capitulo == 0 { 0 } else { palabras % por_capitulo }
+}
+
+test "casos" {
+    assert palabras_por_capitulo(60000, 12) == 5000;
+    assert palabras_por_capitulo(1000, 3) == 333;
+    assert palabras_por_capitulo(1000, 0) == 0;
+    assert capitulos_estimados(60000, 5000) == 12;
+    assert capitulos_estimados(60001, 5000) == 13;
+    assert capitulos_estimados(0, 5000) == 0;
+    assert capitulos_estimados(100, 0) == 0;
+    assert palabras_sobrantes(1000, 300) == 100;
+    assert palabras_sobrantes(1000, 0) == 0;
+}

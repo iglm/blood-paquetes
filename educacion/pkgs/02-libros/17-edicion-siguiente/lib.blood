@@ -1,0 +1,53 @@
+// Paquete original 17 (ola 2, libros): edicion-siguiente
+// Edicion de un libro como version mayor.menor empaquetada en un u64
+// como mayor * 100 + menor, con menor entre 0 y 99 (un menor mayor se
+// limita a 99). Dominio seguro: mayor hasta 10^16, para que el
+// empaquetado y la edicion siguiente no desborden u64.
+
+namespace lib17_edicion_siguiente
+
+priv fn menor_limitado(menor: u64) -> u64 {
+    if menor > 99 { 99 } else { menor }
+}
+
+/// Empaqueta mayor.menor como mayor * 100 + menor (menor limitado a 99).
+pub fn empaquetar(mayor: u64, menor: u64) -> u64 {
+    mayor * 100 + menor_limitado(menor)
+}
+
+/// Edicion siguiente menor: 2.3 pasa a 2.4 y 2.99 pasa a 3.0.
+pub fn siguiente_menor(mayor: u64, menor: u64) -> u64 {
+    empaquetar(mayor, menor) + 1
+}
+
+/// Edicion siguiente mayor: 2.3 pasa a 3.0 (el menor vuelve a 0).
+pub fn siguiente_mayor(mayor: u64, menor: u64) -> u64 {
+    empaquetar(mayor + 1, 0)
+}
+
+/// Parte mayor de una edicion empaquetada.
+pub fn mayor_de(empaquetada: u64) -> u64 {
+    empaquetada / 100
+}
+
+/// Parte menor de una edicion empaquetada.
+pub fn menor_de(empaquetada: u64) -> u64 {
+    empaquetada % 100
+}
+
+/// Verdadero si la primera edicion es mayor que la segunda.
+pub fn es_mayor(a_mayor: u64, a_menor: u64, b_mayor: u64, b_menor: u64) -> bool {
+    empaquetar(a_mayor, a_menor) > empaquetar(b_mayor, b_menor)
+}
+
+test "casos" {
+    assert empaquetar(2, 3) == 203;
+    assert siguiente_menor(2, 3) == 204;
+    assert siguiente_menor(2, 99) == 300;
+    assert siguiente_mayor(2, 3) == 300;
+    assert mayor_de(204) == 2;
+    assert menor_de(204) == 4;
+    assert es_mayor(2, 0, 1, 99) == true;
+    assert es_mayor(1, 99, 2, 0) == false;
+    assert es_mayor(2, 3, 2, 3) == false;
+}

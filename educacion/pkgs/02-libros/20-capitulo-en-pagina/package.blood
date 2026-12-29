@@ -1,0 +1,5 @@
+Package {
+    name: "lib20_capitulo_en_pagina"
+    src: "."
+    caps: []
+}

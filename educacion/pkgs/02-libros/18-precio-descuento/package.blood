@@ -1,0 +1,5 @@
+Package {
+    name: "lib18_precio_descuento"
+    src: "."
+    caps: []
+}
