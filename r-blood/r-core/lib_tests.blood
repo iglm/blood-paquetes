@@ -1,0 +1,29 @@
+namespace r_core
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "r core known values" {
+    assert mean([1.0, 2.0, 3.0, 4.0])? == 2.5
+    assert close(var([1.0, 2.0, 3.0, 4.0])?, 1.6666666667)
+    assert close(sd([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])?, 2.1380899353)
+    assert median([3.0, 1.0, 2.0])? == 2.0
+    assert quantile([1.0, 2.0, 3.0, 4.0], 0.25)? == 1.75
+    let s = summary([1.0, 2.0, 3.0, 4.0])?
+    assert s.min == 1.0
+    assert s.max == 4.0
+    assert s.mean == 2.5
+    assert close(cor([1.0, 2.0, 3.0], [2.0, 4.0, 6.0])?, 1.0)
+    let fit = lm([1.0, 2.0, 3.0], [3.0, 5.0, 7.0])?
+    assert fit.slope == 2.0
+    assert fit.intercept == 1.0
+    assert close(fit.r2, 1.0)
+    let r = seq(1.0, 5.0, 2.0)?
+    assert r.len() == 3
+    assert r[2] == 5.0
+    let v = rep(7.0, 3)
+    assert v.len() == 3
+    assert close(dnorm(0.0), 0.3989422804)
+    assert close(pnorm(0.0), 0.5)
+}

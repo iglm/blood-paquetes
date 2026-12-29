@@ -1,0 +1,324 @@
+namespace pandas_core
+
+/// Menor de dos conteos, para acotar longitudes sin desbordar.
+priv fn menor(a: u64, b: u64) -> u64 {
+    if a < b {
+        a
+    } else {
+        b
+    }
+}
+
+/// Acota una dimensión a 1000000000: el producto de dos acotadas no desborda u64.
+priv fn acotar_dimension(x: u64) -> u64 {
+    menor(x, 1000000000)
+}
+
+/// Tanto por mil truncado de parte sobre total, acotado a 1000.
+/// Dominio seguro exacto: total <= 1000000000000000 (parte * 1000 no desborda).
+/// Total 0 devuelve 0 y parte >= total devuelve 1000. Fuera del dominio
+/// parte y total se acotan a ese tope, sin desbordamiento.
+priv fn per_mille(parte: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else {
+        if parte >= total {
+            1000
+        } else {
+            (menor(parte, 1000000000000000) * 1000) / menor(total, 1000000000000000)
+        }
+    }
+}
+
+/// Celdas de una tabla de filas por columnas (shape de pandas).
+/// Dominio seguro exacto: filas y columnas <= 1000000000.
+/// Fuera del dominio cada dimensión se acota a ese tope (satura, no devuelve 0).
+pub fn shape_cells(filas: u64, columnas: u64) -> u64 {
+    acotar_dimension(filas) * acotar_dimension(columnas)
+}
+
+/// Faltantes por cada mil celdas o filas (isna de pandas, en tanto por mil).
+/// Dominio seguro exacto: total <= 1000000000000000. Total 0 devuelve 0.
+/// Fuera del dominio parte y total se acotan a ese tope y el resultado puede ser inexacto.
+pub fn missing_per_mille(faltantes: u64, total: u64) -> u64 {
+    per_mille(faltantes, total)
+}
+
+/// Presentes: total menos faltantes, sin bajar de 0 (count de pandas).
+pub fn present_count(total: u64, faltantes: u64) -> u64 {
+    if faltantes >= total {
+        0
+    } else {
+        total - faltantes
+    }
+}
+
+/// Filas que devuelve head(n) sobre total filas: el menor de ambos.
+pub fn head_len(total: u64, n: u64) -> u64 {
+    menor(total, n)
+}
+
+/// Filas que devuelve tail(n) sobre total filas: el menor de ambos.
+pub fn tail_len(total: u64, n: u64) -> u64 {
+    menor(total, n)
+}
+
+/// Filas del corte [inicio, fin) acotado a total (iloc o slice de dplyr).
+/// Fin menor o igual que inicio devuelve 0.
+pub fn slice_len(total: u64, inicio: u64, fin: u64) -> u64 {
+    if menor(fin, total) <= menor(inicio, total) {
+        0
+    } else {
+        menor(fin, total) - menor(inicio, total)
+    }
+}
+
+/// Duplicados: filas por encima de los valores distintos, sin bajar de 0
+/// (duplicated de pandas o filas repetidas frente a distinct de dplyr).
+pub fn duplicate_count(total: u64, distintos: u64) -> u64 {
+    if distintos >= total {
+        0
+    } else {
+        total - distintos
+    }
+}
+
+/// Distintos por cada mil filas (n_distinct de dplyr, en tanto por mil).
+/// Dominio seguro exacto: total <= 1000000000000000. Total 0 devuelve 0.
+/// Fuera del dominio parte y total se acotan a ese tope y el resultado puede ser inexacto.
+pub fn distinct_per_mille(distintos: u64, total: u64) -> u64 {
+    per_mille(distintos, total)
+}
+
+/// Conteo válido: de 1 a 1000000000 (denominador nunca cero).
+priv fn es_conteo_valido(n: u64) -> bool {
+    if n == 0 {
+        false
+    } else {
+        n <= 1000000000
+    }
+}
+
+/// Filas válidas: de 0 a 1000000000.
+priv fn es_filas_validas(n: u64) -> bool {
+    n <= 1000000000
+}
+
+/// Suma válida: de 0 a 1000000000000 (suma * 1000 no desborda).
+priv fn es_suma_valida(total: u64) -> bool {
+    total <= 1000000000000
+}
+
+/// Tanto por mil válido: de 0 a 1000.
+priv fn es_per_mille_valido(q: u64) -> bool {
+    q <= 1000
+}
+
+/// Lado de join válido: de 0 a 1000000 (producto <= 10^12).
+priv fn es_lado_join_valido(n: u64) -> bool {
+    n <= 1000000
+}
+
+/// Media en milésimas truncada (mean de pandas / summarise(mean()) de dplyr).
+/// Dominio seguro: total <= 1000000000000 y count de 1 a 1000000000.
+/// Fuera del dominio devuelve el centinela 0.
+pub fn mean_milli(total: u64, count: u64) -> u64 {
+    if es_suma_valida(total) {
+        if es_conteo_valido(count) {
+            total * 1000 / count
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Tamaño medio de grupo en milésimas truncado (groupby size / group_by count).
+/// Dominio seguro: rows <= 1000000000 y groups de 1 a 1000000000. Fuera: 0.
+pub fn group_average_size_milli(rows: u64, groups: u64) -> u64 {
+    if es_filas_validas(rows) {
+        if es_conteo_valido(groups) {
+            rows * 1000 / groups
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Ventanas completas de rolling(window): total_rows - window + 1.
+/// Dominio seguro: filas <= 1000000000 y window de 1 a 1000000000 y <= filas. Fuera: 0.
+pub fn rolling_window_count(total_rows: u64, window: u64) -> u64 {
+    if es_filas_validas(total_rows) {
+        if es_conteo_valido(window) {
+            if window <= total_rows {
+                total_rows - window + 1
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Índice 0-based del cuantil q (tanto por mil) en la serie ordenada.
+/// Dominio seguro: n de 1 a 1000000000 y q <= 1000. Fuera: 0.
+pub fn quantile_position_index(n: u64, q_per_mille: u64) -> u64 {
+    if es_conteo_valido(n) {
+        if es_per_mille_valido(q_per_mille) {
+            (n - 1) * q_per_mille / 1000
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Cota cartesiana del inner join (merge inner / inner_join).
+/// Dominio seguro: cada lado <= 1000000. Fuera: 0.
+pub fn join_inner_upper_bound(left_rows: u64, right_rows: u64) -> u64 {
+    if es_lado_join_valido(left_rows) {
+        if es_lado_join_valido(right_rows) {
+            left_rows * right_rows
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Retención de filtro en tanto por mil truncado (máscara / filter()).
+/// Dominio seguro: kept y total <= 1000000000, total >= 1, kept <= total. Fuera: 0.
+pub fn filter_keep_per_mille(kept: u64, total: u64) -> u64 {
+    if es_filas_validas(kept) {
+        if es_conteo_valido(total) {
+            if kept <= total {
+                kept * 1000 / total
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Participación acumulada en tanto por mil truncado (cumsum sobre total).
+/// Dominio seguro: cumulative y total <= 1000000000, total >= 1, cumulative <= total. Fuera: 0.
+pub fn cumulative_share_per_mille(cumulative: u64, total: u64) -> u64 {
+    if es_filas_validas(cumulative) {
+        if es_conteo_valido(total) {
+            if cumulative <= total {
+                cumulative * 1000 / total
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// Percentil de rango en tanto por mil truncado (rank(pct=True) de pandas;
+/// no es percent_rank() de dplyr, que es (rank-1)/(n-1)).
+/// Dominio seguro: rank y total de 1 a 1000000000, rank <= total. Fuera: 0.
+pub fn rank_percentile_per_mille(rank: u64, total: u64) -> u64 {
+    if es_conteo_valido(rank) {
+        if es_conteo_valido(total) {
+            if rank <= total {
+                rank * 1000 / total
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert shape_cells(4, 3) == 12;
+    assert shape_cells(0, 5) == 0;
+    assert shape_cells(1000000, 1000) == 1000000000;
+    assert missing_per_mille(25, 200) == 125;
+    assert missing_per_mille(1, 3) == 333;
+    assert missing_per_mille(5, 0) == 0;
+    assert missing_per_mille(300, 200) == 1000;
+    assert present_count(200, 25) == 175;
+    assert present_count(10, 15) == 0;
+    assert present_count(0, 0) == 0;
+    assert head_len(100, 5) == 5;
+    assert head_len(3, 5) == 3;
+    assert head_len(0, 5) == 0;
+    assert tail_len(100, 5) == 5;
+    assert tail_len(2, 5) == 2;
+    assert slice_len(100, 10, 25) == 15;
+    assert slice_len(100, 90, 200) == 10;
+    assert slice_len(100, 50, 50) == 0;
+    assert slice_len(100, 80, 20) == 0;
+    assert slice_len(10, 20, 30) == 0;
+    assert duplicate_count(100, 73) == 27;
+    assert duplicate_count(50, 50) == 0;
+    assert duplicate_count(50, 60) == 0;
+    assert distinct_per_mille(73, 100) == 730;
+    assert distinct_per_mille(1, 3) == 333;
+    assert distinct_per_mille(0, 0) == 0;
+    assert distinct_per_mille(120, 100) == 1000;
+    assert mean_milli(100, 4) == 25000;
+    assert mean_milli(10, 3) == 3333;
+    assert mean_milli(0, 5) == 0;
+    assert mean_milli(100, 0) == 0;
+    assert mean_milli(1000000000000, 1000000000) == 1000000;
+    assert mean_milli(1000000000001, 4) == 0;
+    assert group_average_size_milli(1000, 4) == 250000;
+    assert group_average_size_milli(10, 3) == 3333;
+    assert group_average_size_milli(0, 5) == 0;
+    assert group_average_size_milli(100, 0) == 0;
+    assert rolling_window_count(10, 3) == 8;
+    assert rolling_window_count(5, 5) == 1;
+    assert rolling_window_count(5, 6) == 0;
+    assert rolling_window_count(10, 0) == 0;
+    assert rolling_window_count(0, 1) == 0;
+    assert quantile_position_index(101, 500) == 50;
+    assert quantile_position_index(101, 1000) == 100;
+    assert quantile_position_index(101, 0) == 0;
+    assert quantile_position_index(10, 250) == 2;
+    assert quantile_position_index(0, 500) == 0;
+    assert quantile_position_index(10, 1001) == 0;
+    assert join_inner_upper_bound(100, 200) == 20000;
+    assert join_inner_upper_bound(0, 200) == 0;
+    assert join_inner_upper_bound(1000000, 1000000) == 1000000000000;
+    assert join_inner_upper_bound(1000001, 2) == 0;
+    assert filter_keep_per_mille(25, 200) == 125;
+    assert filter_keep_per_mille(1, 3) == 333;
+    assert filter_keep_per_mille(200, 200) == 1000;
+    assert filter_keep_per_mille(201, 200) == 0;
+    assert filter_keep_per_mille(5, 0) == 0;
+    assert cumulative_share_per_mille(30, 120) == 250;
+    assert cumulative_share_per_mille(120, 120) == 1000;
+    assert cumulative_share_per_mille(121, 120) == 0;
+    assert cumulative_share_per_mille(1, 0) == 0;
+    assert rank_percentile_per_mille(1, 4) == 250;
+    assert rank_percentile_per_mille(4, 4) == 1000;
+    assert rank_percentile_per_mille(1, 1) == 1000;
+    assert rank_percentile_per_mille(2, 3) == 666;
+    assert rank_percentile_per_mille(0, 4) == 0;
+    assert rank_percentile_per_mille(5, 4) == 0;
+    assert shape_cells(2000000000, 2) == 2000000000;
+    assert join_inner_upper_bound(2, 1000001) == 0;
+    assert mean_milli(100, 1000000001) == 0;
+    assert rolling_window_count(1000000001, 1) == 0;
+}

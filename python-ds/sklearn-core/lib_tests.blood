@@ -1,0 +1,93 @@
+namespace sklearn_core
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "linear regression simple and multiple" {
+    let simple: LinearModel = linear_regression_fit([1.0, 2.0, 3.0, 4.0], [2.0, 4.0, 5.0, 8.0])?
+    assert close(simple.coef[0], 1.9)
+    assert close(simple.intercept, 0.0)
+    assert close(linear_predict(simple, [5.0])?, 9.5)
+    let multiple: LinearModel = linear_regression_fit_multiple([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 1.0], [1.0, 2.0]], [1.0, 3.0, 4.0, 6.0, 8.0, 9.0])?
+    assert close(multiple.intercept, 1.0)
+    assert close(multiple.coef[0], 2.0)
+    assert close(multiple.coef[1], 3.0)
+    assert close(linear_predict(multiple, [2.0, 2.0])?, 11.0)
+}
+
+test "logistic regression by gradient descent" {
+    assert close(sigmoid(0.0), 0.5)
+    let model: LogisticModel = logistic_regression_fit([[0.0], [1.0], [2.0], [3.0]], [0, 0, 1, 1], 0.1, 200)?
+    assert close(model.coef[0], 1.663649)
+    assert close(model.intercept, 0.0 - 2.018336)
+    assert close(logistic_predict_proba(model, [0.0])?, 0.117291)
+    assert close(logistic_predict_proba(model, [3.0])?, 0.951321)
+    assert logistic_predict(model, [0.0])? == 0
+    assert logistic_predict(model, [3.0])? == 1
+    assert model.iterations == 200
+}
+
+test "kmeans seeded and deterministic" {
+    let result: KMeansResult = kmeans([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [10.0, 10.0], [10.0, 11.0], [11.0, 10.0]], 2, 100, 7)?
+    assert result.labels[0] == 1
+    assert result.labels[1] == 1
+    assert result.labels[2] == 1
+    assert result.labels[3] == 0
+    assert result.labels[4] == 0
+    assert result.labels[5] == 0
+    assert close(result.centroids[0][0], 10.333333)
+    assert close(result.centroids[0][1], 10.333333)
+    assert close(result.centroids[1][0], 0.333333)
+    assert close(result.centroids[1][1], 0.333333)
+    assert close(result.inertia, 2.666667)
+    assert result.iterations == 2
+}
+
+test "train test split seeded" {
+    let split: Split = train_test_split(10, 0.3, 42)?
+    assert split.test_indices.len() == 3
+    assert split.train_indices.len() == 7
+    assert split.test_indices[0] == 8
+    assert split.test_indices[1] == 9
+    assert split.test_indices[2] == 5
+    assert split.train_indices[0] == 6
+    assert split.train_indices[6] == 4
+    let again: Split = train_test_split(10, 0.3, 42)?
+    assert again.test_indices[0] == split.test_indices[0]
+    assert again.train_indices[0] == split.train_indices[0]
+}
+
+test "standard scaler population deviation" {
+    let scaler: StandardScaler = standard_scaler_fit([[1.0, 10.0], [2.0, 20.0], [3.0, 30.0], [4.0, 40.0]])?
+    assert close(scaler.mean[0], 2.5)
+    assert close(scaler.mean[1], 25.0)
+    assert close(scaler.scale[0], 1.118034)
+    assert close(scaler.scale[1], 11.180340)
+    let row: Vec<f64> = standard_scaler_transform_row(scaler, [1.0, 10.0])?
+    assert close(row[0], 0.0 - 1.341641)
+    assert close(row[1], 0.0 - 1.341641)
+    let all: Vec<Vec<f64>> = standard_scaler_transform(scaler, [[1.0, 10.0], [2.0, 20.0], [3.0, 30.0], [4.0, 40.0]])?
+    assert close(all[3][0], 1.341641)
+    let flat: StandardScaler = standard_scaler_fit([[5.0], [5.0]])?
+    assert close(flat.scale[0], 1.0)
+    let flat_row: Vec<f64> = standard_scaler_transform_row(flat, [5.0])?
+    assert close(flat_row[0], 0.0)
+}
+
+test "classification and regression metrics" {
+    let matrix: ConfusionMatrix = confusion_matrix([1, 1, 0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 1, 1, 0])?
+    assert matrix.true_positive == 3
+    assert matrix.false_positive == 1
+    assert matrix.true_negative == 3
+    assert matrix.false_negative == 1
+    assert close(accuracy_score([1, 1, 0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 1, 1, 0])?, 0.75)
+    assert close(precision_score([1, 1, 0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 1, 1, 0])?, 0.75)
+    assert close(recall_score([1, 1, 0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 1, 1, 0])?, 0.75)
+    assert close(f1_score([1, 1, 0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 1, 1, 0])?, 0.75)
+    assert close(mean_squared_error([2.0, 4.0, 5.0, 8.0], [1.9, 3.8, 5.7, 7.6])?, 0.175)
+    assert close(root_mean_squared_error([2.0, 4.0, 5.0, 8.0], [1.9, 3.8, 5.7, 7.6])?, 0.418330)
+    assert close(r2_score([2.0, 4.0, 5.0, 8.0], [1.9, 3.8, 5.7, 7.6])?, 0.962667)
+    assert close(r2_score([3.0, 3.0], [3.0, 3.0])?, 1.0)
+    assert close(precision_score([0, 0], [0, 0])?, 0.0)
+}

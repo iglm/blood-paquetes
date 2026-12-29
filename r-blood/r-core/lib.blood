@@ -1,0 +1,204 @@
+namespace r_core
+
+@derive(Copy)
+pub enum Error {
+    Empty
+    LengthMismatch
+    BadStep
+    ZeroVariance
+}
+
+@derive(Copy)
+pub struct Summary {
+    min: f64
+    q1: f64
+    median: f64
+    mean: f64
+    q3: f64
+    max: f64
+}
+
+@derive(Copy)
+pub struct Lm {
+    slope: f64
+    intercept: f64
+    r2: f64
+}
+
+pub fn seq(from: f64, to: f64, by: f64) -> Vec<f64> fails { Error } {
+    if by == 0.0 {
+        fail .BadStep
+    }
+    let out: Vec<f64> = []
+    let x: f64 = from
+    if by > 0.0 {
+        while x <= to {
+            out.push(x)
+            x += by
+        }
+    } else {
+        while x >= to {
+            out.push(x)
+            x += by
+        }
+    }
+    out
+}
+
+pub fn rep(x: f64, times: u64) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..times {
+        out.push(x)
+    }
+    out
+}
+
+pub fn sum(xs: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+    }
+    total
+}
+
+pub fn mean(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    sum(xs) / xs.len().to_f64()
+}
+
+pub fn var(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() < 2 {
+        fail .Empty
+    }
+    let m: f64 = mean(xs)?
+    let acc: f64 = 0.0
+    for i in 0..xs.len() {
+        let d: f64 = xs[i] - m
+        acc += d * d
+    }
+    acc / (xs.len() - 1).to_f64()
+}
+
+pub fn sd(xs: [f64]) -> f64 fails { Error } {
+    std.f64.sqrt(var(xs)?)
+}
+
+pub fn sort_copy(xs: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        out.push(xs[i])
+    }
+    for i in 0..out.len() {
+        for j in i + 1..out.len() {
+            if out[j] < out[i] {
+                let t: f64 = out[i]
+                out[i] = out[j]
+                out[j] = t
+            }
+        }
+    }
+    out
+}
+
+pub fn median(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let v = sort_copy(xs)
+    if v.len() % 2 == 1 {
+        v[v.len() / 2]
+    } else {
+        (v[v.len() / 2 - 1] + v[v.len() / 2]) / 2.0
+    }
+}
+
+pub fn quantile(xs: [f64], p: f64) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let v = sort_copy(xs)
+    let pos: f64 = p * (v.len() - 1).to_f64()
+    let lo: u64 = pos.to_u64()
+    if lo + 1 >= v.len() {
+        return v[v.len() - 1]
+    }
+    let frac: f64 = pos - lo.to_f64()
+    v[lo] + frac * (v[lo + 1] - v[lo])
+}
+
+pub fn summary(xs: [f64]) -> Summary fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let v = sort_copy(xs)
+    Summary {
+        min: v[0]
+        q1: quantile(xs, 0.25)?
+        median: median(xs)?
+        mean: mean(xs)?
+        q3: quantile(xs, 0.75)?
+        max: v[v.len() - 1]
+    }
+}
+
+pub fn cor(x: [f64], y: [f64]) -> f64 fails { Error } {
+    if x.len() != y.len() {
+        fail .LengthMismatch
+    }
+    let mx: f64 = mean(x)?
+    let my: f64 = mean(y)?
+    let num: f64 = 0.0
+    let dx: f64 = 0.0
+    let dy: f64 = 0.0
+    for i in 0..x.len() {
+        num += (x[i] - mx) * (y[i] - my)
+        dx += (x[i] - mx) * (x[i] - mx)
+        dy += (y[i] - my) * (y[i] - my)
+    }
+    if dx == 0.0 || dy == 0.0 {
+        fail .ZeroVariance
+    }
+    num / std.f64.sqrt(dx * dy)
+}
+
+pub fn lm(x: [f64], y: [f64]) -> Lm fails { Error } {
+    if x.len() != y.len() {
+        fail .LengthMismatch
+    }
+    let mx: f64 = mean(x)?
+    let my: f64 = mean(y)?
+    let num: f64 = 0.0
+    let den: f64 = 0.0
+    for i in 0..x.len() {
+        num += (x[i] - mx) * (y[i] - my)
+        den += (x[i] - mx) * (x[i] - mx)
+    }
+    if den == 0.0 {
+        fail .ZeroVariance
+    }
+    let slope: f64 = num / den
+    let r: f64 = cor(x, y)?
+    Lm {
+        slope: slope
+        intercept: my - slope * mx
+        r2: r * r
+    }
+}
+
+pub fn t_test(xs: [f64], mu: f64) -> f64 fails { Error } {
+    let s: f64 = sd(xs)?
+    if s == 0.0 {
+        fail .ZeroVariance
+    }
+    (mean(xs)? - mu) / (s / std.f64.sqrt(xs.len().to_f64()))
+}
+
+pub fn dnorm(x: f64) -> f64 {
+    0.3989422804014327 * std.f64.exp(-0.5 * x * x)
+}
+
+pub fn pnorm(x: f64) -> f64 {
+    1.0 / (1.0 + std.f64.exp(-1.702 * x))
+}
