@@ -1,0 +1,42 @@
+namespace finanzas_balances
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn equity(assets: f64, liabilities: f64) -> f64 {
+    assets - liabilities
+}
+pub fn balances(assets: f64, liabilities: f64, equity_value: f64) -> bool {
+    std.f64.abs(assets - liabilities - equity_value) < 0.01
+}
+pub fn working_capital(current_assets: f64, current_liabilities: f64) -> f64 {
+    current_assets - current_liabilities
+}
+pub fn current_ratio(current_assets: f64, current_liabilities: f64) -> f64 fails { Error } {
+    if current_liabilities == 0.0 {
+        fail .Invalid
+    }
+    current_assets / current_liabilities
+}
+pub fn debt_ratio(liabilities: f64, assets: f64) -> f64 fails { Error } {
+    if assets == 0.0 {
+        fail .Invalid
+    }
+    liabilities / assets
+}
+pub fn roa(net_income: f64, assets: f64) -> f64 fails { Error } {
+    if assets == 0.0 {
+        fail .Invalid
+    }
+    net_income / assets
+}
+pub fn roe(net_income: f64, equity_value: f64) -> f64 fails { Error } {
+    if equity_value == 0.0 {
+        fail .Invalid
+    }
+    net_income / equity_value
+}

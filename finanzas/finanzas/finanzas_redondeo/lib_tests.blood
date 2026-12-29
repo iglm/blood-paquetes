@@ -1,0 +1,15 @@
+namespace finanzas_redondeo
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "money rounding reference values" {
+    assert close(round_money(1234.567), 1234.57)
+    assert close(round_money(1234.564), 1234.56)
+    assert close(round_to(1234.567, 0), 1235.0)
+    assert close(floor_money(1234.567), 1234.56)
+    assert close(ceil_money(1234.561), 1234.57)
+    assert close(round_to_nearest(1234.0, 50.0)?, 1250.0)
+    assert close(round_to_nearest(-1234.0, 50.0)?, -1250.0)
+}

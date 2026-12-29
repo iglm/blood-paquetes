@@ -1,0 +1,38 @@
+namespace finanzas_equilibrio
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn contribution_margin(price: f64, variable_cost: f64) -> f64 {
+    price - variable_cost
+}
+pub fn margin_ratio(price: f64, variable_cost: f64) -> f64 fails { Error } {
+    if price == 0.0 {
+        fail .Invalid
+    }
+    contribution_margin(price, variable_cost) / price
+}
+pub fn break_even_units(fixed_costs: f64, price: f64, variable_cost: f64) -> f64 fails { Error } {
+    let margin: f64 = contribution_margin(price, variable_cost)
+    if margin <= 0.0 {
+        fail .Invalid
+    }
+    fixed_costs / margin
+}
+pub fn break_even_revenue(fixed_costs: f64, price: f64, variable_cost: f64) -> f64 fails { Error } {
+    break_even_units(fixed_costs, price, variable_cost)? * price
+}
+pub fn profit(units: f64, fixed_costs: f64, price: f64, variable_cost: f64) -> f64 {
+    units * contribution_margin(price, variable_cost) - fixed_costs
+}
+pub fn target_units(fixed_costs: f64, target_profit: f64, price: f64, variable_cost: f64) -> f64 fails { Error } {
+    let margin: f64 = contribution_margin(price, variable_cost)
+    if margin <= 0.0 {
+        fail .Invalid
+    }
+    (fixed_costs + target_profit) / margin
+}

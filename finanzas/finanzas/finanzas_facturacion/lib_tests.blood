@@ -1,0 +1,13 @@
+namespace finanzas_facturacion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "invoicing reference values" {
+    assert close(line_total(10.0, 5000.0, 0.10), 45000.0)
+    assert close(subtotal([45000.0, 55000.0]), 100000.0)
+    assert close(invoice_total(100000.0, 0.19, 0.025), 116500.0)
+    assert close(balance_due(116500.0, 66500.0), 50000.0)
+    assert is_paid(116500.0, 116500.0)
+}

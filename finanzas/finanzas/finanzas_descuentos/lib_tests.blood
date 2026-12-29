@@ -1,0 +1,13 @@
+namespace finanzas_descuentos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "discounts reference values" {
+    assert close(discount_amount(100000.0, 0.20), 20000.0)
+    assert close(net_price(100000.0, 0.20), 80000.0)
+    assert close(successive_discount(100000.0, [0.10, 0.10]), 81000.0)
+    assert close(implied_discount_rate(100000.0, 81000.0)?, 0.19)
+    assert close(combined_discount_rate([0.10, 0.10]), 0.19)
+}

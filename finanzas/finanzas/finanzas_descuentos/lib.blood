@@ -1,0 +1,31 @@
+namespace finanzas_descuentos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn discount_amount(price: f64, rate: f64) -> f64 {
+    price * rate
+}
+pub fn net_price(price: f64, rate: f64) -> f64 {
+    price * (1.0 - rate)
+}
+pub fn successive_discount(price: f64, rates: [f64]) -> f64 {
+    let result: f64 = price
+    for i in 0..rates.len() {
+        result = result * (1.0 - rates[i])
+    }
+    result
+}
+pub fn implied_discount_rate(list_price: f64, net: f64) -> f64 fails { Error } {
+    if list_price == 0.0 {
+        fail .Invalid
+    }
+    1.0 - net / list_price
+}
+pub fn combined_discount_rate(rates: [f64]) -> f64 {
+    1.0 - successive_discount(1.0, rates)
+}

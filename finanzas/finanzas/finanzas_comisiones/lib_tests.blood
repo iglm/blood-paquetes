@@ -1,0 +1,14 @@
+namespace finanzas_comisiones
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "commissions reference values" {
+    assert close(commission(10000000.0, 0.05), 500000.0)
+    assert close(tiered_commission(15000000.0, 10000000.0, 0.03, 0.06), 600000.0)
+    assert close(net_after_commission(10000000.0, 0.05), 9500000.0)
+    assert close(effective_rate(15000000.0, 600000.0)?, 0.04)
+    assert close(target_bonus(15000000.0, 10000000.0, 200000.0), 200000.0)
+    assert close(target_bonus(5000000.0, 10000000.0, 200000.0), 0.0)
+}

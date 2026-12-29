@@ -1,0 +1,46 @@
+namespace finanzas_amortizacion
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn german_principal(principal: f64, payments: u64) -> f64 fails { Error } {
+    if payments == 0 {
+        fail .Invalid
+    }
+    principal / payments.to_f64()
+}
+pub fn german_payment(principal: f64, rate: f64, payments: u64, index: u64) -> f64 fails { Error } {
+    if payments == 0 || index >= payments {
+        fail .Invalid
+    }
+    let capital: f64 = german_principal(principal, payments)?
+    let balance_before: f64 = principal - capital * index.to_f64()
+    capital + balance_before * rate
+}
+pub fn german_total_interest(principal: f64, rate: f64, payments: u64) -> f64 fails { Error } {
+    if payments == 0 {
+        fail .Invalid
+    }
+    let total: f64 = 0.0
+    for i in 0..payments {
+        total += german_payment(principal, rate, payments, i)? - german_principal(principal, payments)?
+    }
+    total
+}
+pub fn straight_line_depreciation(cost: f64, salvage: f64, life_years: f64) -> f64 fails { Error } {
+    if life_years <= 0.0 {
+        fail .Invalid
+    }
+    (cost - salvage) / life_years
+}
+pub fn book_value(cost: f64, salvage: f64, life_years: f64, years: f64) -> f64 fails { Error } {
+    let value: f64 = cost - straight_line_depreciation(cost, salvage, life_years)? * years
+    if value < salvage {
+        return salvage
+    }
+    value
+}

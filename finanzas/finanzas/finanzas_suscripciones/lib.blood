@@ -1,0 +1,39 @@
+namespace finanzas_suscripciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn monthly_equivalent(annual_price: f64) -> f64 {
+    annual_price / 12.0
+}
+pub fn annual_cost(monthly_price: f64, discount_rate: f64) -> f64 {
+    monthly_price * 12.0 * (1.0 - discount_rate)
+}
+pub fn prorated(monthly_price: f64, days_used: f64, days_in_period: f64) -> f64 fails { Error } {
+    if days_in_period <= 0.0 {
+        fail .Invalid
+    }
+    monthly_price * days_used / days_in_period
+}
+pub fn churn_rate(lost: f64, starting: f64) -> f64 fails { Error } {
+    if starting == 0.0 {
+        fail .Invalid
+    }
+    lost / starting
+}
+pub fn mrr(subscribers: f64, monthly_price: f64) -> f64 {
+    subscribers * monthly_price
+}
+pub fn arr(monthly_recurring: f64) -> f64 {
+    monthly_recurring * 12.0
+}
+pub fn lifetime_value(monthly_margin: f64, churn: f64) -> f64 fails { Error } {
+    if churn <= 0.0 {
+        fail .Invalid
+    }
+    monthly_margin / churn
+}

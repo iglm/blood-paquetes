@@ -1,0 +1,14 @@
+namespace finanzas_cuotas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "loan installments reference values" {
+    assert close(monthly_payment(1200000.0, 0.0, 12)?, 100000.0)
+    assert close(monthly_payment(1000000.0, 0.01, 12)?, 88848.7886783417)
+    assert close(total_paid(1000000.0, 0.01, 12)?, 1066185.4641401004)
+    assert close(total_interest(1000000.0, 0.01, 12)?, 66185.46414010041)
+    assert close(remaining_balance(1000000.0, 0.01, 12, 12)?, 0.0)
+    assert close(remaining_balance(1000000.0, 0.01, 12, 0)?, 1000000.0)
+}

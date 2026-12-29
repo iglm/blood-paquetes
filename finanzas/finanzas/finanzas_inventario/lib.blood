@@ -1,0 +1,48 @@
+namespace finanzas_inventario
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn inventory_value(quantity: f64, unit_cost: f64) -> f64 {
+    quantity * unit_cost
+}
+pub fn weighted_average_cost(quantities: [f64], unit_costs: [f64]) -> f64 fails { Error } {
+    if quantities.len() != unit_costs.len() {
+        fail .LengthMismatch
+    }
+    let value: f64 = 0.0
+    let units: f64 = 0.0
+    for i in 0..quantities.len() {
+        value += quantities[i] * unit_costs[i]
+        units += quantities[i]
+    }
+    if units == 0.0 {
+        fail .Empty
+    }
+    value / units
+}
+pub fn reorder_point(daily_demand: f64, lead_days: f64, safety_stock: f64) -> f64 {
+    daily_demand * lead_days + safety_stock
+}
+pub fn eoq(annual_demand: f64, order_cost: f64, holding_cost: f64) -> f64 fails { Error } {
+    if holding_cost <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.sqrt(2.0 * annual_demand * order_cost / holding_cost)
+}
+pub fn turnover(cost_of_goods: f64, average_inventory: f64) -> f64 fails { Error } {
+    if average_inventory == 0.0 {
+        fail .Invalid
+    }
+    cost_of_goods / average_inventory
+}
+pub fn days_of_inventory(turnover_value: f64) -> f64 fails { Error } {
+    if turnover_value == 0.0 {
+        fail .Invalid
+    }
+    365.0 / turnover_value
+}

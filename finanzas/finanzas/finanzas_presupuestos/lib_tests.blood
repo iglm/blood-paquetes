@@ -1,0 +1,14 @@
+namespace finanzas_presupuestos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "budgets reference values" {
+    assert close(variance(1100000.0, 1000000.0), 100000.0)
+    assert close(variance_percent(1100000.0, 1000000.0)?, 0.10)
+    assert close(utilization(750000.0, 1000000.0)?, 0.75)
+    assert close(remaining(750000.0, 1000000.0), 250000.0)
+    assert allocate(1000000.0, [1.0, 3.0])?[1] == 750000.0
+    assert close(savings_rate(2000000.0, 1500000.0)?, 0.25)
+}

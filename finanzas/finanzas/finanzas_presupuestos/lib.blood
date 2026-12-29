@@ -1,0 +1,47 @@
+namespace finanzas_presupuestos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn variance(actual: f64, budget: f64) -> f64 {
+    actual - budget
+}
+pub fn variance_percent(actual: f64, budget: f64) -> f64 fails { Error } {
+    if budget == 0.0 {
+        fail .Invalid
+    }
+    variance(actual, budget) / budget
+}
+pub fn utilization(spent: f64, budget: f64) -> f64 fails { Error } {
+    if budget == 0.0 {
+        fail .Invalid
+    }
+    spent / budget
+}
+pub fn remaining(spent: f64, budget: f64) -> f64 {
+    budget - spent
+}
+pub fn allocate(total: f64, weights: [f64]) -> Vec<f64> fails { Error } {
+    let weight_total: f64 = 0.0
+    for i in 0..weights.len() {
+        weight_total += weights[i]
+    }
+    if weight_total == 0.0 {
+        fail .Empty
+    }
+    let out: Vec<f64> = []
+    for i in 0..weights.len() {
+        out.push(total * weights[i] / weight_total)
+    }
+    out
+}
+pub fn savings_rate(income: f64, expenses: f64) -> f64 fails { Error } {
+    if income == 0.0 {
+        fail .Invalid
+    }
+    (income - expenses) / income
+}

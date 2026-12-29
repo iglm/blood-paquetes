@@ -1,0 +1,5 @@
+Package {
+    name: "finanzas_descuentos"
+    version: "0.1.0"
+    caps: []
+}

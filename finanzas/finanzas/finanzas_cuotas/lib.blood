@@ -1,0 +1,43 @@
+namespace finanzas_cuotas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+priv fn power(base: f64, exponent: u64) -> f64 {
+    let result: f64 = 1.0
+    for i in 0..exponent {
+        result = result * base
+    }
+    result
+}
+pub fn monthly_payment(principal: f64, rate: f64, payments: u64) -> f64 fails { Error } {
+    if payments == 0 {
+        fail .Invalid
+    }
+    if rate == 0.0 {
+        return principal / payments.to_f64()
+    }
+    let factor: f64 = power(1.0 + rate, payments)
+    principal * rate * factor / (factor - 1.0)
+}
+pub fn total_paid(principal: f64, rate: f64, payments: u64) -> f64 fails { Error } {
+    monthly_payment(principal, rate, payments)? * payments.to_f64()
+}
+pub fn total_interest(principal: f64, rate: f64, payments: u64) -> f64 fails { Error } {
+    total_paid(principal, rate, payments)? - principal
+}
+pub fn remaining_balance(principal: f64, rate: f64, payments: u64, paid: u64) -> f64 fails { Error } {
+    if paid > payments {
+        fail .Invalid
+    }
+    let payment: f64 = monthly_payment(principal, rate, payments)?
+    let balance: f64 = principal
+    for i in 0..paid {
+        balance = balance * (1.0 + rate) - payment
+    }
+    balance
+}

@@ -1,0 +1,43 @@
+namespace finanzas_redondeo
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+priv fn scale(decimals: u64) -> f64 {
+    let result: f64 = 1.0
+    for i in 0..decimals {
+        result = result * 10.0
+    }
+    result
+}
+pub fn round_to(value: f64, decimals: u64) -> f64 {
+    let factor: f64 = scale(decimals)
+    let scaled: f64 = value * factor
+    if scaled >= 0.0 {
+        return std.f64.floor(scaled + 0.5) / factor
+    }
+    -std.f64.floor(-scaled + 0.5) / factor
+}
+pub fn round_money(value: f64) -> f64 {
+    round_to(value, 2)
+}
+pub fn floor_money(value: f64) -> f64 {
+    std.f64.floor(value * 100.0) / 100.0
+}
+pub fn ceil_money(value: f64) -> f64 {
+    std.f64.ceil(value * 100.0) / 100.0
+}
+pub fn round_to_nearest(value: f64, step: f64) -> f64 fails { Error } {
+    if step <= 0.0 {
+        fail .Invalid
+    }
+    let units: f64 = value / step
+    if units >= 0.0 {
+        return std.f64.floor(units + 0.5) * step
+    }
+    -std.f64.floor(-units + 0.5) * step
+}

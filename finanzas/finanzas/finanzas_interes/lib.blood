@@ -1,0 +1,38 @@
+namespace finanzas_interes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn simple_interest(principal: f64, rate: f64, periods: f64) -> f64 {
+    principal * rate * periods
+}
+pub fn simple_amount(principal: f64, rate: f64, periods: f64) -> f64 {
+    principal + simple_interest(principal, rate, periods)
+}
+pub fn compound_amount(principal: f64, rate: f64, periods: u64) -> f64 {
+    let amount: f64 = principal
+    for i in 0..periods {
+        amount = amount * (1.0 + rate)
+    }
+    amount
+}
+pub fn compound_interest(principal: f64, rate: f64, periods: u64) -> f64 {
+    compound_amount(principal, rate, periods) - principal
+}
+pub fn effective_annual_rate(nominal: f64, periods_per_year: u64) -> f64 fails { Error } {
+    if periods_per_year == 0 {
+        fail .Invalid
+    }
+    let m: f64 = periods_per_year.to_f64()
+    compound_amount(1.0, nominal / m, periods_per_year) - 1.0
+}
+pub fn rule_of_72(rate: f64) -> f64 fails { Error } {
+    if rate <= 0.0 {
+        fail .Invalid
+    }
+    0.72 / rate
+}

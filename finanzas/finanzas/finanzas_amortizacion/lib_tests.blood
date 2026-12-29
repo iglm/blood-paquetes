@@ -1,0 +1,14 @@
+namespace finanzas_amortizacion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "amortization and depreciation reference values" {
+    assert close(german_principal(1200000.0, 12)?, 100000.0)
+    assert close(german_payment(1200000.0, 0.01, 12, 0)?, 112000.0)
+    assert close(german_payment(1200000.0, 0.01, 12, 11)?, 101000.0)
+    assert close(german_total_interest(1200000.0, 0.01, 12)?, 78000.0)
+    assert close(straight_line_depreciation(10000000.0, 1000000.0, 9.0)?, 1000000.0)
+    assert close(book_value(10000000.0, 1000000.0, 9.0, 3.0)?, 7000000.0)
+}

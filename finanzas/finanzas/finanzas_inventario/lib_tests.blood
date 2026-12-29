@@ -1,0 +1,14 @@
+namespace finanzas_inventario
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "inventory reference values" {
+    assert close(inventory_value(100.0, 2500.0), 250000.0)
+    assert close(weighted_average_cost([10.0, 10.0], [1000.0, 2000.0])?, 1500.0)
+    assert close(reorder_point(20.0, 5.0, 30.0), 130.0)
+    assert close(eoq(10000.0, 50000.0, 2500.0)?, 632.4555320336759)
+    assert close(turnover(1200000.0, 200000.0)?, 6.0)
+    assert close(days_of_inventory(6.0)?, 60.833333333333336)
+}

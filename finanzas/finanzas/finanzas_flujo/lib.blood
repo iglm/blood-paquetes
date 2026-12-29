@@ -1,0 +1,56 @@
+namespace finanzas_flujo
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn net_flow(inflows: [f64], outflows: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..inflows.len() {
+        total += inflows[i]
+    }
+    for i in 0..outflows.len() {
+        total -= outflows[i]
+    }
+    total
+}
+pub fn cumulative(flows: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    let running: f64 = 0.0
+    for i in 0..flows.len() {
+        running += flows[i]
+        out.push(running)
+    }
+    out
+}
+pub fn ending_balance(opening: f64, flows: [f64]) -> f64 {
+    opening + net_flow(flows, [])
+}
+pub fn average_flow(flows: [f64]) -> f64 fails { Error } {
+    if flows.len() == 0 {
+        fail .Empty
+    }
+    net_flow(flows, []) / flows.len().to_f64()
+}
+pub fn npv(rate: f64, flows: [f64]) -> f64 {
+    let total: f64 = 0.0
+    let discount: f64 = 1.0
+    for i in 0..flows.len() {
+        discount = discount * (1.0 + rate)
+        total += flows[i] / discount
+    }
+    total
+}
+pub fn payback_period(initial: f64, flows: [f64]) -> Option<u64> {
+    let running: f64 = 0.0
+    for i in 0..flows.len() {
+        running += flows[i]
+        if running >= initial {
+            return .Some(i + 1)
+        }
+    }
+    .None
+}

@@ -1,0 +1,33 @@
+namespace finanzas_divisas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn convert(amount: f64, rate: f64) -> f64 {
+    amount * rate
+}
+pub fn inverse_rate(rate: f64) -> f64 fails { Error } {
+    if rate == 0.0 {
+        fail .Invalid
+    }
+    1.0 / rate
+}
+pub fn cross_rate(rate_a: f64, rate_b: f64) -> f64 fails { Error } {
+    if rate_b == 0.0 {
+        fail .Invalid
+    }
+    rate_a / rate_b
+}
+pub fn spread_percent(buy: f64, sell: f64) -> f64 fails { Error } {
+    if buy == 0.0 {
+        fail .Invalid
+    }
+    (sell - buy) / buy
+}
+pub fn convert_with_fee(amount: f64, rate: f64, fee_rate: f64) -> f64 {
+    amount * rate * (1.0 - fee_rate)
+}

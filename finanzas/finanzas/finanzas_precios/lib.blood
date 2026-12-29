@@ -1,0 +1,33 @@
+namespace finanzas_precios
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn price_with_margin(cost: f64, margin_rate: f64) -> f64 fails { Error } {
+    if margin_rate >= 1.0 {
+        fail .Invalid
+    }
+    cost / (1.0 - margin_rate)
+}
+pub fn price_with_markup(cost: f64, markup_rate: f64) -> f64 {
+    cost * (1.0 + markup_rate)
+}
+pub fn margin_rate(price: f64, cost: f64) -> f64 fails { Error } {
+    if price == 0.0 {
+        fail .Invalid
+    }
+    (price - cost) / price
+}
+pub fn markup_rate(price: f64, cost: f64) -> f64 fails { Error } {
+    if cost == 0.0 {
+        fail .Invalid
+    }
+    (price - cost) / cost
+}
+pub fn minimum_price(cost: f64, minimum_margin: f64) -> f64 fails { Error } {
+    price_with_margin(cost, minimum_margin)?
+}

@@ -1,0 +1,5 @@
+Package {
+    name: "finanzas_divisas"
+    version: "0.1.0"
+    caps: []
+}

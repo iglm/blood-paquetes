@@ -1,0 +1,37 @@
+namespace finanzas_recibos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn receipt_total(amounts: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..amounts.len() {
+        total += amounts[i]
+    }
+    total
+}
+pub fn tip_amount(total: f64, rate: f64) -> f64 {
+    total * rate
+}
+pub fn total_with_tip(total: f64, rate: f64) -> f64 {
+    total + tip_amount(total, rate)
+}
+pub fn change_due(paid: f64, total: f64) -> f64 {
+    paid - total
+}
+pub fn split_bill(total: f64, people: u64) -> f64 fails { Error } {
+    if people == 0 {
+        fail .Invalid
+    }
+    total / people.to_f64()
+}
+pub fn balance_after_payment(total: f64, payments: [f64]) -> f64 {
+    total - receipt_total(payments)
+}
+pub fn is_fully_paid(total: f64, payments: [f64]) -> bool {
+    balance_after_payment(total, payments) <= 0.0
+}

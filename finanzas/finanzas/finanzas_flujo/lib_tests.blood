@@ -1,0 +1,14 @@
+namespace finanzas_flujo
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "cash flow reference values" {
+    assert close(net_flow([100.0, 200.0], [50.0]), 250.0)
+    assert cumulative([100.0, -30.0, 50.0])[2] == 120.0
+    assert close(ending_balance(1000.0, [100.0, -30.0]), 1070.0)
+    assert close(average_flow([100.0, 200.0, 300.0])?, 200.0)
+    assert close(npv(0.10, [110.0, 121.0]), 200.0)
+    assert payback_period(150.0, [100.0, 100.0]) == .Some(2)
+}

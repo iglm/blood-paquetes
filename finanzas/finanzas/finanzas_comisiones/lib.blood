@@ -1,0 +1,33 @@
+namespace finanzas_comisiones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn commission(sales: f64, rate: f64) -> f64 {
+    sales * rate
+}
+pub fn tiered_commission(sales: f64, threshold: f64, low_rate: f64, high_rate: f64) -> f64 {
+    if sales <= threshold {
+        return sales * low_rate
+    }
+    threshold * low_rate + (sales - threshold) * high_rate
+}
+pub fn net_after_commission(sales: f64, rate: f64) -> f64 {
+    sales - commission(sales, rate)
+}
+pub fn effective_rate(sales: f64, commission_value: f64) -> f64 fails { Error } {
+    if sales == 0.0 {
+        fail .Invalid
+    }
+    commission_value / sales
+}
+pub fn target_bonus(sales: f64, target: f64, bonus: f64) -> f64 {
+    if sales >= target {
+        return bonus
+    }
+    0.0
+}

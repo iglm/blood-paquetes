@@ -1,0 +1,13 @@
+namespace finanzas_precios
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "pricing with margin reference values" {
+    assert close(price_with_margin(6000.0, 0.40)?, 10000.0)
+    assert close(price_with_markup(6000.0, 0.50), 9000.0)
+    assert close(margin_rate(10000.0, 6000.0)?, 0.40)
+    assert close(markup_rate(9000.0, 6000.0)?, 0.50)
+    assert close(minimum_price(6000.0, 0.25)?, 8000.0)
+}

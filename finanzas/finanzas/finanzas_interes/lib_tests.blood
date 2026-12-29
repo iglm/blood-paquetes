@@ -1,0 +1,14 @@
+namespace finanzas_interes
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "simple and compound interest reference values" {
+    assert close(simple_interest(1000000.0, 0.12, 2.0), 240000.0)
+    assert close(simple_amount(1000000.0, 0.12, 2.0), 1240000.0)
+    assert close(compound_amount(1000000.0, 0.10, 2), 1210000.0)
+    assert close(compound_interest(1000000.0, 0.10, 2), 210000.0)
+    assert close(effective_annual_rate(0.12, 12)?, 0.12682503013196977)
+    assert close(rule_of_72(0.12)?, 6.0)
+}

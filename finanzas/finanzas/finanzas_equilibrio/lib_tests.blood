@@ -1,0 +1,14 @@
+namespace finanzas_equilibrio
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "break-even reference values" {
+    assert close(contribution_margin(10000.0, 6000.0), 4000.0)
+    assert close(margin_ratio(10000.0, 6000.0)?, 0.4)
+    assert close(break_even_units(2000000.0, 10000.0, 6000.0)?, 500.0)
+    assert close(break_even_revenue(2000000.0, 10000.0, 6000.0)?, 5000000.0)
+    assert close(profit(600.0, 2000000.0, 10000.0, 6000.0), 400000.0)
+    assert close(target_units(2000000.0, 400000.0, 10000.0, 6000.0)?, 600.0)
+}

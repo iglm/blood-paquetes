@@ -1,0 +1,25 @@
+namespace finanzas_prestaciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn severance(base: f64, days: f64) -> f64 {
+    base * days / 360.0
+}
+pub fn severance_interest(severance_value: f64, days: f64) -> f64 {
+    severance_value * 0.12 * days / 360.0
+}
+pub fn service_bonus(base: f64, days: f64) -> f64 {
+    base * days / 360.0
+}
+pub fn vacation_pay(salary: f64, days: f64) -> f64 {
+    salary * days / 720.0
+}
+pub fn total_benefits(base: f64, salary: f64, days: f64) -> f64 {
+    let sev: f64 = severance(base, days)
+    sev + severance_interest(sev, days) + service_bonus(base, days) + vacation_pay(salary, days)
+}

@@ -1,0 +1,14 @@
+namespace finanzas_nomina
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "basic payroll reference values" {
+    assert close(daily_wage(1800000.0), 60000.0)
+    assert close(hourly_wage(1800000.0, 180.0)?, 10000.0)
+    assert close(gross_pay(1800000.0, 10.0, 12500.0), 1925000.0)
+    assert close(deductions(1800000.0, 0.04, 0.04), 144000.0)
+    assert close(net_pay(1800000.0, 0.04, 0.04, 0.0), 1656000.0)
+    assert close(employer_cost(1800000.0, 0.50), 2700000.0)
+}

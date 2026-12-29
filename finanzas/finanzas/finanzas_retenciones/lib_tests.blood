@@ -1,0 +1,13 @@
+namespace finanzas_retenciones
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "withholdings reference values" {
+    assert close(withholding(1000000.0, 0.025), 25000.0)
+    assert close(net_after_withholding(1000000.0, 0.025), 975000.0)
+    assert close(gross_from_net(975000.0, 0.025)?, 1000000.0)
+    assert close(total_withholdings([1000000.0, 200000.0], [0.025, 0.10])?, 45000.0)
+    assert close(effective_rate(1000000.0, 25000.0)?, 0.025)
+}

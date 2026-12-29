@@ -1,0 +1,30 @@
+namespace finanzas_nomina
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn daily_wage(monthly_salary: f64) -> f64 {
+    monthly_salary / 30.0
+}
+pub fn hourly_wage(monthly_salary: f64, monthly_hours: f64) -> f64 fails { Error } {
+    if monthly_hours <= 0.0 {
+        fail .Invalid
+    }
+    monthly_salary / monthly_hours
+}
+pub fn gross_pay(monthly_salary: f64, overtime_hours: f64, overtime_rate: f64) -> f64 {
+    monthly_salary + overtime_hours * overtime_rate
+}
+pub fn deductions(base: f64, health_rate: f64, pension_rate: f64) -> f64 {
+    base * (health_rate + pension_rate)
+}
+pub fn net_pay(gross: f64, health_rate: f64, pension_rate: f64, other: f64) -> f64 {
+    gross - deductions(gross, health_rate, pension_rate) - other
+}
+pub fn employer_cost(salary: f64, burden_rate: f64) -> f64 {
+    salary * (1.0 + burden_rate)
+}

@@ -1,0 +1,15 @@
+namespace finanzas_suscripciones
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "subscriptions reference values" {
+    assert close(monthly_equivalent(120000.0), 10000.0)
+    assert close(annual_cost(10000.0, 0.20), 96000.0)
+    assert close(prorated(30000.0, 10.0, 30.0)?, 10000.0)
+    assert close(churn_rate(5.0, 100.0)?, 0.05)
+    assert close(mrr(100.0, 10000.0), 1000000.0)
+    assert close(arr(1000000.0), 12000000.0)
+    assert close(lifetime_value(8000.0, 0.05)?, 160000.0)
+}

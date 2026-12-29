@@ -1,0 +1,15 @@
+namespace finanzas_balances
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "balance sheets reference values" {
+    assert close(equity(10000000.0, 4000000.0), 6000000.0)
+    assert balances(10000000.0, 4000000.0, 6000000.0)
+    assert close(working_capital(3000000.0, 1500000.0), 1500000.0)
+    assert close(current_ratio(3000000.0, 1500000.0)?, 2.0)
+    assert close(debt_ratio(4000000.0, 10000000.0)?, 0.4)
+    assert close(roa(1000000.0, 10000000.0)?, 0.1)
+    assert close(roe(1000000.0, 6000000.0)?, 0.16666666666666666)
+}

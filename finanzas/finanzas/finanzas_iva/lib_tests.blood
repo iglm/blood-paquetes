@@ -1,0 +1,14 @@
+namespace finanzas_iva
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "colombia vat reference values" {
+    assert close(general_rate(), 0.19)
+    assert close(vat_amount(100000.0, general_rate()), 19000.0)
+    assert close(total_with_vat(100000.0, 0.19), 119000.0)
+    assert close(base_from_total(119000.0, 0.19)?, 100000.0)
+    assert close(vat_from_total(119000.0, 0.19)?, 19000.0)
+    assert close(net_vat_payable(19000.0, 9500.0), 9500.0)
+}

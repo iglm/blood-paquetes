@@ -1,0 +1,30 @@
+namespace finanzas_iva
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn general_rate() -> f64 {
+    0.19
+}
+pub fn vat_amount(base: f64, rate: f64) -> f64 {
+    base * rate
+}
+pub fn total_with_vat(base: f64, rate: f64) -> f64 {
+    base * (1.0 + rate)
+}
+pub fn base_from_total(total: f64, rate: f64) -> f64 fails { Error } {
+    if rate <= -1.0 {
+        fail .Invalid
+    }
+    total / (1.0 + rate)
+}
+pub fn vat_from_total(total: f64, rate: f64) -> f64 fails { Error } {
+    total - base_from_total(total, rate)?
+}
+pub fn net_vat_payable(generated: f64, deductible: f64) -> f64 {
+    generated - deductible
+}

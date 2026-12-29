@@ -1,0 +1,13 @@
+namespace finanzas_divisas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "currencies reference values" {
+    assert close(convert(100.0, 4000.0), 400000.0)
+    assert close(inverse_rate(4000.0)?, 0.00025)
+    assert close(cross_rate(4000.0, 5000.0)?, 0.8)
+    assert close(spread_percent(3900.0, 4100.0)?, 0.05128205128205128)
+    assert close(convert_with_fee(100.0, 4000.0, 0.01), 396000.0)
+}

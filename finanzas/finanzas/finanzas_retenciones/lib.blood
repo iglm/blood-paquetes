@@ -1,0 +1,37 @@
+namespace finanzas_retenciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn withholding(base: f64, rate: f64) -> f64 {
+    base * rate
+}
+pub fn net_after_withholding(base: f64, rate: f64) -> f64 {
+    base * (1.0 - rate)
+}
+pub fn gross_from_net(net: f64, rate: f64) -> f64 fails { Error } {
+    if rate >= 1.0 {
+        fail .Invalid
+    }
+    net / (1.0 - rate)
+}
+pub fn total_withholdings(bases: [f64], rates: [f64]) -> f64 fails { Error } {
+    if bases.len() != rates.len() {
+        fail .LengthMismatch
+    }
+    let total: f64 = 0.0
+    for i in 0..bases.len() {
+        total += bases[i] * rates[i]
+    }
+    total
+}
+pub fn effective_rate(base: f64, withheld: f64) -> f64 fails { Error } {
+    if base == 0.0 {
+        fail .Invalid
+    }
+    withheld / base
+}

@@ -1,0 +1,28 @@
+namespace finanzas_facturacion
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    Empty
+    LengthMismatch
+}
+
+pub fn line_total(quantity: f64, unit_price: f64, discount_rate: f64) -> f64 {
+    quantity * unit_price * (1.0 - discount_rate)
+}
+pub fn subtotal(lines: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..lines.len() {
+        total += lines[i]
+    }
+    total
+}
+pub fn invoice_total(subtotal_value: f64, vat_rate: f64, withholding_rate: f64) -> f64 {
+    subtotal_value * (1.0 + vat_rate) - subtotal_value * withholding_rate
+}
+pub fn balance_due(total: f64, paid: f64) -> f64 {
+    total - paid
+}
+pub fn is_paid(total: f64, paid: f64) -> bool {
+    paid >= total
+}
