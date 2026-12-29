@@ -1,0 +1,2 @@
+// fotosintesis
+fn principal(entrada: String) -> String { entrada }

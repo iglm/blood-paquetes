@@ -1,0 +1,2 @@
+// genetica-mendeliana
+fn principal(entrada: String) -> String { entrada }

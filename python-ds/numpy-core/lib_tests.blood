@@ -1,0 +1,38 @@
+namespace numpy_core
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "numpy core known values" {
+    assert sum([1.0, 2.0, 3.0]) == 6.0
+    assert mean([1.0, 2.0, 3.0])? == 2.0
+    assert close(var([1.0, 2.0, 3.0])?, 0.6666666666666666)
+    assert close(std([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])?, 2.0)
+    assert min([3.0, 1.0, 2.0])? == 1.0
+    assert max([3.0, 1.0, 2.0])? == 3.0
+    assert argmin([3.0, 1.0, 2.0])? == 1
+    assert argmax([3.0, 1.0, 2.0])? == 0
+    assert dot([1.0, 2.0], [3.0, 4.0])? == 11.0
+    assert norm([3.0, 4.0]) == 5.0
+    let r = arange(0.0, 5.0, 2.0)?
+    assert r.len() == 3
+    assert r[2] == 4.0
+    let l = linspace(0.0, 1.0, 5)?
+    assert l.len() == 5
+    assert close(l[1], 0.25)
+    let c = cumsum([1.0, 2.0, 3.0])
+    assert c[2] == 6.0
+    let d = diff([1.0, 4.0, 9.0])
+    assert d[0] == 3.0
+    assert d[1] == 5.0
+    let s = add([1.0, 2.0], [10.0, 20.0])?
+    assert s[1] == 22.0
+    let p = mul([2.0, 3.0], [4.0, 5.0])?
+    assert p[0] == 8.0
+    let q = sqrt_vec([4.0, 9.0])?
+    assert q[1] == 3.0
+    let z = zeros(3)
+    assert z.len() == 3
+    assert z[0] == 0.0
+}

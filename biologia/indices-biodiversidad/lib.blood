@@ -1,0 +1,2 @@
+// indices-biodiversidad
+fn principal(entrada: String) -> String { entrada }

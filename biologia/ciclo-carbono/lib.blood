@@ -1,0 +1,2 @@
+// ciclo-carbono
+fn principal(entrada: String) -> String { entrada }

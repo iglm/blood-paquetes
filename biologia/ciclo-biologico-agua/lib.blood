@@ -1,0 +1,2 @@
+// ciclo-biologico-agua
+fn principal(entrada: String) -> String { entrada }
