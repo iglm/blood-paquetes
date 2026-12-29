@@ -1,0 +1,6 @@
+// Concreto y mezclas: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace concreto_mezclas
+pub fn arena_m3(volumen_m3: i64) -> i64 { volumen_m3 * 6 / 10 }
+pub fn grava_m3(volumen_m3: i64) -> i64 { volumen_m3 * 8 / 10 }
+pub fn agua_l(volumen_m3: i64) -> i64 { volumen_m3 * 180 }

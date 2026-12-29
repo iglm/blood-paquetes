@@ -1,0 +1,6 @@
+namespace ladrillos
+test "caso real ladrillos" {
+assert por_muro(10) == 500
+assert con_desperdicio(200) == 210
+assert costo(1000, 800) == 800000
+}

@@ -1,0 +1,6 @@
+// Pisos: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace pisos
+pub fn baldosas(area_m2: i64) -> i64 { area_m2 * 4 }
+pub fn cajas(baldosas_n: i64) -> i64 { baldosas_n / 10 }
+pub fn pegante_kg(area_m2: i64) -> i64 { area_m2 * 4 }

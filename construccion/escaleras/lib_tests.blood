@@ -1,0 +1,6 @@
+namespace escaleras
+test "caso real escaleras" {
+assert pasos(270) == 15
+assert huella_cm(18) == 27
+assert largo_cm(15, 27) == 405
+}

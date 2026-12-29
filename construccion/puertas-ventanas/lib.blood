@@ -1,0 +1,6 @@
+// Puertas y ventanas: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace puertas_ventanas
+pub fn area(ancho: i64, alto: i64) -> i64 { ancho * alto }
+pub fn bisagras(puertas_n: i64) -> i64 { puertas_n * 3 }
+pub fn costo(n: i64, precio: i64) -> i64 { n * precio }

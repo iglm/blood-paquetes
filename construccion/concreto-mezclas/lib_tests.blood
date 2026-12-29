@@ -1,0 +1,6 @@
+namespace concreto_mezclas
+test "caso real concreto-mezclas" {
+assert arena_m3(10) == 6
+assert grava_m3(10) == 8
+assert agua_l(2) == 360
+}

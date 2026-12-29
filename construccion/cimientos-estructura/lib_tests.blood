@@ -1,0 +1,6 @@
+namespace cimientos_estructura
+test "caso real cimientos-estructura" {
+assert volumen(10, 1, 1) == 10
+assert zapatas(8) == 8
+assert acero_kg(5) == 400
+}

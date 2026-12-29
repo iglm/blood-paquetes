@@ -1,0 +1,6 @@
+namespace cemento
+test "caso real cemento" {
+assert bolsas(2) == 14
+assert kg(4) == 200
+assert costo(10, 30000) == 300000
+}

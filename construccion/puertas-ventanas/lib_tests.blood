@@ -1,0 +1,6 @@
+namespace puertas_ventanas
+test "caso real puertas-ventanas" {
+assert area(1, 2) == 2
+assert bisagras(4) == 12
+assert costo(4, 350000) == 1400000
+}

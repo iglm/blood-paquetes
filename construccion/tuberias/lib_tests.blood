@@ -1,0 +1,6 @@
+namespace tuberias
+test "caso real tuberias" {
+assert tramos(24) == 4
+assert codos(6) == 6
+assert caida_cm(10) == 20
+}

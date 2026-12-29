@@ -1,0 +1,6 @@
+namespace pintura
+test "caso real pintura" {
+assert galones(60) == 2
+assert manos_l(2, 2) == 4
+assert costo(3, 90000) == 270000
+}

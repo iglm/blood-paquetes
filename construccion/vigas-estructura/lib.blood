@@ -1,0 +1,6 @@
+// Vigas: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace vigas_estructura
+pub fn concreto_l(largo: i64) -> i64 { largo * 60 }
+pub fn varillas(vigas_n: i64) -> i64 { vigas_n * 4 }
+pub fn formaleta_m2(largo: i64) -> i64 { largo * 1 }

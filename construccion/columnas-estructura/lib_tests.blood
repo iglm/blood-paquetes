@@ -1,0 +1,6 @@
+namespace columnas_estructura
+test "caso real columnas-estructura" {
+assert concreto_l(3) == 270
+assert varillas(8) == 32
+assert estribos(3) == 18
+}

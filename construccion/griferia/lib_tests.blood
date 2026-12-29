@@ -1,0 +1,6 @@
+namespace griferia
+test "caso real griferia" {
+assert llaves(2) == 6
+assert ahorro_l(12, 8) == 4
+assert costo(6, 120000) == 720000
+}

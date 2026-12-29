@@ -1,0 +1,6 @@
+// Aislamiento: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace aislamiento
+pub fn laminas(area_m2: i64) -> i64 { area_m2 / 3 }
+pub fn ahorro_pct(antes: i64, despues: i64) -> i64 { (antes - despues) * 100 / antes }
+pub fn costo(area_m2: i64, precio: i64) -> i64 { area_m2 * precio }

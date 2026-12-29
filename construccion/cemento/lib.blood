@@ -1,0 +1,6 @@
+// Cemento: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cemento
+pub fn bolsas(volumen_m3: i64) -> i64 { volumen_m3 * 7 }
+pub fn kg(bolsas_n: i64) -> i64 { bolsas_n * 50 }
+pub fn costo(bolsas_n: i64, precio: i64) -> i64 { bolsas_n * precio }

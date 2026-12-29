@@ -1,0 +1,6 @@
+// Tuberías: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace tuberias
+pub fn tramos(metros: i64) -> i64 { metros / 6 }
+pub fn codos(giros: i64) -> i64 { giros * 1 }
+pub fn caida_cm(metros: i64) -> i64 { metros * 2 }

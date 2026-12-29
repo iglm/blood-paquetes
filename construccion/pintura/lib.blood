@@ -1,0 +1,6 @@
+// Pintura: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace pintura
+pub fn galones(area_m2: i64) -> i64 { area_m2 / 30 }
+pub fn manos_l(galones_n: i64, manos: i64) -> i64 { galones_n * manos }
+pub fn costo(galones_n: i64, precio: i64) -> i64 { galones_n * precio }

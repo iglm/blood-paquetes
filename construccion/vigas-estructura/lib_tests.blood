@@ -1,0 +1,6 @@
+namespace vigas_estructura
+test "caso real vigas-estructura" {
+assert concreto_l(5) == 300
+assert varillas(6) == 24
+assert formaleta_m2(5) == 5
+}

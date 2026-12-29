@@ -1,0 +1,6 @@
+// Ladrillos: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace ladrillos
+pub fn por_muro(area_m2: i64) -> i64 { area_m2 * 50 }
+pub fn con_desperdicio(n: i64) -> i64 { n * 105 / 100 }
+pub fn costo(n: i64, precio: i64) -> i64 { n * precio }

@@ -1,0 +1,6 @@
+// Seguridad en obra: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace seguridad_obra
+pub fn cascos(obreros: i64) -> i64 { obreros * 1 }
+pub fn dias_sin_accidente(hoy: i64, ultimo: i64) -> i64 { hoy - ultimo }
+pub fn inspecciones(semanas: i64) -> i64 { semanas * 2 }

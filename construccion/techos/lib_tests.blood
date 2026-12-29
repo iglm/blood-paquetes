@@ -1,0 +1,6 @@
+namespace techos
+test "caso real techos" {
+assert area(8, 6) == 48
+assert tejas(10) == 120
+assert pendiente_pct(3, 10) == 30
+}

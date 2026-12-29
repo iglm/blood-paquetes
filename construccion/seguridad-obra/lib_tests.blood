@@ -1,0 +1,6 @@
+namespace seguridad_obra
+test "caso real seguridad-obra" {
+assert cascos(12) == 12
+assert dias_sin_accidente(100, 40) == 60
+assert inspecciones(4) == 8
+}

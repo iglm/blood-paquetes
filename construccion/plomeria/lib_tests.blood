@@ -1,0 +1,6 @@
+namespace plomeria
+test "caso real plomeria" {
+assert puntos(2, 1) == 12
+assert tubo_m(10) == 30
+assert costo(12, 150000) == 1800000
+}

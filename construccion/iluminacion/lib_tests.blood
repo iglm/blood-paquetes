@@ -1,0 +1,6 @@
+namespace iluminacion
+test "caso real iluminacion" {
+assert lumenes(20) == 3000
+assert bombillos(3200) == 4
+assert consumo_w(10) == 90
+}

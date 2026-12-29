@@ -1,0 +1,6 @@
+// Plomería: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace plomeria
+pub fn puntos(banos: i64, cocinas: i64) -> i64 { banos * 5 + cocinas * 2 }
+pub fn tubo_m(puntos_n: i64) -> i64 { puntos_n * 3 }
+pub fn costo(puntos_n: i64, precio: i64) -> i64 { puntos_n * precio }

@@ -1,0 +1,6 @@
+namespace ventilacion
+test "caso real ventilacion" {
+assert caudal_m3h(50) == 300
+assert ventana_m2(30) == 3
+assert renovaciones(300, 50) == 6
+}

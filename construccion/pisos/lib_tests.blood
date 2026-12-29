@@ -1,0 +1,6 @@
+namespace pisos
+test "caso real pisos" {
+assert baldosas(20) == 80
+assert cajas(80) == 8
+assert pegante_kg(20) == 80
+}

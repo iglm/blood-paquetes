@@ -1,0 +1,6 @@
+// Escaleras: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace escaleras
+pub fn pasos(alto_cm: i64) -> i64 { alto_cm / 18 }
+pub fn huella_cm(contrahuella_cm: i64) -> i64 { 63 - contrahuella_cm * 2 }
+pub fn largo_cm(pasos_n: i64, huella: i64) -> i64 { pasos_n * huella }

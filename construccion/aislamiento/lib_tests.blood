@@ -1,0 +1,6 @@
+namespace aislamiento
+test "caso real aislamiento" {
+assert laminas(30) == 10
+assert ahorro_pct(100, 70) == 30
+assert costo(30, 20000) == 600000
+}

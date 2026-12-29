@@ -1,0 +1,6 @@
+// Cimientos: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cimientos_estructura
+pub fn volumen(largo: i64, ancho: i64, alto: i64) -> i64 { largo * ancho * alto }
+pub fn zapatas(columnas_n: i64) -> i64 { columnas_n * 1 }
+pub fn acero_kg(volumen_m3: i64) -> i64 { volumen_m3 * 80 }

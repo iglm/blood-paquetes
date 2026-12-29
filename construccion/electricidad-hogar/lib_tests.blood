@@ -1,0 +1,6 @@
+namespace electricidad_hogar
+test "caso real electricidad-hogar" {
+assert watts(110, 10) == 1100
+assert circuitos(3) == 5
+assert cable_m(4) == 100
+}

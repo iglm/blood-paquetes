@@ -1,0 +1,6 @@
+// Electricidad del hogar: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace electricidad_hogar
+pub fn watts(voltios: i64, amperios: i64) -> i64 { voltios * amperios }
+pub fn circuitos(cuartos: i64) -> i64 { cuartos + 2 }
+pub fn cable_m(circuitos_n: i64) -> i64 { circuitos_n * 25 }

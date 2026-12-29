@@ -1,0 +1,6 @@
+// Columnas: construcción/hogar técnico, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace columnas_estructura
+pub fn concreto_l(alto: i64) -> i64 { alto * 90 }
+pub fn varillas(columnas_n: i64) -> i64 { columnas_n * 4 }
+pub fn estribos(alto: i64) -> i64 { alto * 6 }
