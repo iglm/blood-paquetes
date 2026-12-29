@@ -1,0 +1,2 @@
+// bordes-redondeados
+fn principal(entrada: String) -> String { entrada }

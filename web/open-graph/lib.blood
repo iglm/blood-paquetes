@@ -1,0 +1,2 @@
+// open-graph
+fn principal(entrada: String) -> String { entrada }

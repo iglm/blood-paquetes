@@ -1,0 +1,2 @@
+// curvas-animacion
+fn principal(entrada: String) -> String { entrada }

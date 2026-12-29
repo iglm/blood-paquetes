@@ -1,0 +1,2 @@
+// accesibilidad-aria
+fn principal(entrada: String) -> String { entrada }

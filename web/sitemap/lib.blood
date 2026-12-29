@@ -1,0 +1,2 @@
+// sitemap
+fn principal(entrada: String) -> String { entrada }

@@ -1,0 +1,2 @@
+// proporciones-imagenes
+fn principal(entrada: String) -> String { entrada }

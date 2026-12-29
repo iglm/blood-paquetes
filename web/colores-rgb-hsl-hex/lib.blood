@@ -1,0 +1,2 @@
+// colores-rgb-hsl-hex
+fn principal(entrada: String) -> String { entrada }
