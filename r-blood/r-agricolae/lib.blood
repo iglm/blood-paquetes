@@ -1,0 +1,33 @@
+// r_agricolae: estadística de ensayos reimplementada desde cero con
+// fórmulas públicas. agricolae es GPL: cero código copiado.
+namespace r_agricolae
+
+pub fn sc_total(suma_cuadrados_obs: f64, suma_total: f64, n: f64) -> f64 {
+    suma_cuadrados_obs - suma_total * suma_total / n
+}
+pub fn sc_factor(suma_cuadrados_totales_ponderada: f64, suma_total: f64, n: f64) -> f64 {
+    suma_cuadrados_totales_ponderada - suma_total * suma_total / n
+}
+pub fn sc_error_dca(sc_total_valor: f64, sc_tratamiento: f64) -> f64 { sc_total_valor - sc_tratamiento }
+pub fn sc_error_bca(sc_total_valor: f64, sc_tratamiento: f64, sc_bloques: f64) -> f64 {
+    sc_total_valor - sc_tratamiento - sc_bloques
+}
+pub fn sc_error_cuadrado_latino(sc_total_valor: f64, sc_tratamiento: f64, sc_filas: f64, sc_columnas: f64) -> f64 {
+    sc_total_valor - sc_tratamiento - sc_filas - sc_columnas
+}
+pub fn cuadrado_medio(suma_cuadrados: f64, grados_libertad: f64) -> f64 { suma_cuadrados / grados_libertad }
+pub fn valor_f(cm_factor: f64, cm_error: f64) -> f64 { cm_factor / cm_error }
+pub fn coeficiente_variacion(cm_error: f64, media_general: f64) -> f64 { std.f64.sqrt(cm_error) / media_general * 100.0 }
+pub fn error_estandar_media(cm_error: f64, repeticiones: f64) -> f64 { std.f64.sqrt(cm_error / repeticiones) }
+pub fn lsd(t_tabular: f64, cm_error: f64, repeticiones: f64) -> f64 { t_tabular * std.f64.sqrt(2.0 * cm_error / repeticiones) }
+pub fn tukey_hsd(q_tabular: f64, cm_error: f64, repeticiones: f64) -> f64 { q_tabular * std.f64.sqrt(cm_error / repeticiones) }
+pub fn duncan_rango_critico(rango_tabular: f64, cm_error: f64, repeticiones: f64) -> f64 {
+    rango_tabular * std.f64.sqrt(cm_error / repeticiones)
+}
+pub fn media_tratamiento(suma_tratamiento: f64, repeticiones: f64) -> f64 { suma_tratamiento / repeticiones }
+pub fn audpc_trapecio(severidad_inicio: f64, severidad_fin: f64, dias: f64) -> f64 {
+    (severidad_inicio + severidad_fin) / 2.0 * dias
+}
+pub fn incidencia(plantas_enfermas: f64, plantas_totales: f64) -> f64 { plantas_enfermas / plantas_totales * 100.0 }
+pub fn severidad(area_afectada: f64, area_total: f64) -> f64 { area_afectada / area_total * 100.0 }
+pub fn indice_enfermedad(incidencia_pct: f64, severidad_pct: f64) -> f64 { incidencia_pct * severidad_pct / 100.0 }
