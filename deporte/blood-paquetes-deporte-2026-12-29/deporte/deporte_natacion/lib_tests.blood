@@ -1,0 +1,20 @@
+namespace deporte_natacion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_natacion" {
+    assert close(pace_per_100m_seconds(120.0, 200.0), 60.0)
+    assert close(pace_per_100m_seconds(45.0, 50.0), 90.0)
+    assert close(pool_lengths(1500.0, 50.0), 30.0)
+    assert close(pool_lengths(400.0, 25.0), 16.0)
+    assert close(stroke_rate_per_minute(300.0, 10.0), 30.0)
+    assert close(stroke_rate_per_minute(90.0, 3.0), 30.0)
+    assert close(meters_per_stroke(100.0, 50.0), 2.0)
+    assert close(meters_per_stroke(75.0, 50.0), 1.5)
+    assert close(turn_count(30.0), 29.0)
+    assert close(turn_count(1.0), 0.0)
+    assert close(lap_split_seconds(120.0, 4.0), 30.0)
+    assert close(lap_split_seconds(60.0, 2.0), 30.0)
+}

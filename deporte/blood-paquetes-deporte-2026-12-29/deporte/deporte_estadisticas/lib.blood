@@ -1,0 +1,32 @@
+namespace deporte_estadisticas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn possession_share(team_minutes: f64, total_minutes: f64) -> f64 {
+    team_minutes / total_minutes
+}
+
+pub fn shot_accuracy(on_target: f64, shots: f64) -> f64 {
+    on_target / shots
+}
+
+pub fn shot_conversion(goals: f64, shots: f64) -> f64 {
+    goals / shots
+}
+
+pub fn pass_completion(completed: f64, attempted: f64) -> f64 {
+    completed / attempted
+}
+
+pub fn xg_difference(expected_goals: f64, goals: f64) -> f64 {
+    expected_goals - goals
+}
+
+pub fn per_ninety(value: f64, minutes: f64) -> f64 {
+    value * 90.0 / minutes
+}

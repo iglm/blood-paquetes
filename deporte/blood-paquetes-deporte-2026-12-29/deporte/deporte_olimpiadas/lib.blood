@@ -1,0 +1,32 @@
+namespace deporte_olimpiadas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn medal_total(gold: f64, silver: f64, bronze: f64) -> f64 {
+    gold + silver + bronze
+}
+
+pub fn medal_score(gold: f64, silver: f64, bronze: f64, gold_weight: f64, silver_weight: f64, bronze_weight: f64) -> f64 {
+    gold * gold_weight + silver * silver_weight + bronze * bronze_weight
+}
+
+pub fn events_per_day(events: f64, days: f64) -> f64 {
+    events / days
+}
+
+pub fn gold_share(gold: f64, total_medals: f64) -> f64 {
+    gold / total_medals
+}
+
+pub fn athletes_per_event(athletes: f64, events: f64) -> f64 {
+    athletes / events
+}
+
+pub fn cycle_years_between(later_year: f64, earlier_year: f64) -> f64 {
+    later_year - earlier_year
+}

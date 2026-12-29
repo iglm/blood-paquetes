@@ -1,0 +1,32 @@
+namespace deporte_entrenamiento
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn series_volume_load(sets: f64, reps: f64, load_kg: f64) -> f64 {
+    sets * reps * load_kg
+}
+
+pub fn total_repetitions(sets: f64, reps: f64) -> f64 {
+    sets * reps
+}
+
+pub fn rest_between_sets_seconds(sets: f64, rest_seconds: f64) -> f64 {
+    (sets - 1.0) * rest_seconds
+}
+
+pub fn session_total_minutes(work_minutes: f64, rest_minutes: f64) -> f64 {
+    work_minutes + rest_minutes
+}
+
+pub fn load_progression_percent(old_load: f64, new_load: f64) -> f64 {
+    (new_load - old_load) / old_load * 100.0
+}
+
+pub fn weekly_series_volume(session_volume: f64, sessions: f64) -> f64 {
+    session_volume * sessions
+}

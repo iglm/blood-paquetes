@@ -1,0 +1,20 @@
+namespace deporte_futbol_reglas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_futbol_reglas" {
+    assert close(regulation_minutes(45.0, 2.0), 90.0)
+    assert close(regulation_minutes(40.0, 2.0), 80.0)
+    assert close(total_match_minutes(90.0, 6.0), 96.0)
+    assert close(total_match_minutes(80.0, 3.0), 83.0)
+    assert close(players_remaining(11.0, 1.0), 10.0)
+    assert close(players_remaining(11.0, 0.0), 11.0)
+    assert is_full_side(11.0) == true
+    assert is_full_side(10.0) == false
+    assert close(goal_margin(3.0, 1.0), 2.0)
+    assert close(goal_margin(1.0, 4.0), -3.0)
+    assert close(minutes_per_goal(90.0, 3.0), 30.0)
+    assert close(minutes_per_goal(96.0, 4.0), 24.0)
+}

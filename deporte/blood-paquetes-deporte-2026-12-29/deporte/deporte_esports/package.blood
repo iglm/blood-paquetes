@@ -1,0 +1,5 @@
+Package {
+    name: "deporte_esports"
+    version: "0.1.0"
+    caps: []
+}

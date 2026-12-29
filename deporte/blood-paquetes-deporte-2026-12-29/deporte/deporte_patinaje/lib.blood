@@ -1,0 +1,32 @@
+namespace deporte_patinaje
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn lap_speed_kmh(lap_meters: f64, lap_seconds: f64) -> f64 {
+    lap_meters / lap_seconds * 3.6
+}
+
+pub fn laps_for_distance(total_meters: f64, lap_meters: f64) -> f64 {
+    total_meters / lap_meters
+}
+
+pub fn race_seconds_from_laps(laps: f64, lap_seconds: f64) -> f64 {
+    laps * lap_seconds
+}
+
+pub fn gap_meters(speed_m_per_s: f64, gap_seconds: f64) -> f64 {
+    speed_m_per_s * gap_seconds
+}
+
+pub fn average_lap_seconds(total_seconds: f64, laps: f64) -> f64 {
+    total_seconds / laps
+}
+
+pub fn finish_margin_seconds(second_time: f64, winner_time: f64) -> f64 {
+    second_time - winner_time
+}

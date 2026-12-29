@@ -1,0 +1,32 @@
+namespace deporte_ligas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn league_points(wins: f64, draws: f64) -> f64 {
+    wins * 3.0 + draws
+}
+
+pub fn points_per_match(points: f64, matches: f64) -> f64 {
+    points / matches
+}
+
+pub fn win_ratio(wins: f64, matches: f64) -> f64 {
+    wins / matches
+}
+
+pub fn unbeaten_matches(wins: f64, draws: f64) -> f64 {
+    wins + draws
+}
+
+pub fn max_points_remaining(matches_left: f64) -> f64 {
+    matches_left * 3.0
+}
+
+pub fn points_gap(leader_points: f64, team_points: f64) -> f64 {
+    leader_points - team_points
+}

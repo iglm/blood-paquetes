@@ -1,0 +1,32 @@
+namespace deporte_lesiones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn load_spike_ratio(this_week_load: f64, last_week_load: f64) -> f64 {
+    this_week_load / last_week_load
+}
+
+pub fn acute_chronic_ratio(acute_load: f64, chronic_load: f64) -> f64 {
+    acute_load / chronic_load
+}
+
+pub fn rest_day_ratio(rest_days: f64, total_days: f64) -> f64 {
+    rest_days / total_days
+}
+
+pub fn progression_percent(old_load: f64, new_load: f64) -> f64 {
+    (new_load - old_load) / old_load * 100.0
+}
+
+pub fn days_between_sessions(sessions_per_week: f64) -> f64 {
+    7.0 / sessions_per_week
+}
+
+pub fn within_load_cap(planned_load: f64, cap_load: f64) -> bool {
+    planned_load <= cap_load
+}

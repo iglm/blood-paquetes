@@ -1,0 +1,20 @@
+namespace deporte_nutricion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_nutricion" {
+    assert close(carb_grams_from_share(2000.0, 0.5), 250.0)
+    assert close(carb_grams_from_share(2400.0, 0.4), 240.0)
+    assert close(protein_grams_from_share(2000.0, 0.3), 150.0)
+    assert close(protein_grams_from_share(1600.0, 0.25), 100.0)
+    assert close(fat_grams_from_share(1800.0, 0.3), 60.0)
+    assert close(fat_grams_from_share(2000.0, 0.45), 100.0)
+    assert close(meal_kcal_from_macros(50.0, 30.0, 20.0), 500.0)
+    assert close(meal_kcal_from_macros(40.0, 25.0, 10.0), 350.0)
+    assert close(macro_share_sum(0.5, 0.3, 0.2), 1.0)
+    assert close(macro_share_sum(0.4, 0.3, 0.3), 1.0)
+    assert shares_sum_to_one(0.5, 0.25, 0.25) == true
+    assert shares_sum_to_one(0.5, 0.3, 0.3) == false
+}

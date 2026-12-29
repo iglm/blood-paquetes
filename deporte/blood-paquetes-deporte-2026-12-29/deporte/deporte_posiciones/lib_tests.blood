@@ -1,0 +1,20 @@
+namespace deporte_posiciones
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_posiciones" {
+    assert close(formation_outfield_total(4.0, 4.0, 2.0), 10.0)
+    assert close(formation_outfield_total(3.0, 5.0, 2.0), 10.0)
+    assert close(outfield_players(11.0, 1.0), 10.0)
+    assert close(outfield_players(18.0, 2.0), 16.0)
+    assert close(line_share(4.0, 10.0), 0.4)
+    assert close(line_share(2.0, 10.0), 0.2)
+    assert is_valid_formation(4.0, 3.0, 3.0) == true
+    assert is_valid_formation(4.0, 4.0, 3.0) == false
+    assert close(defensive_ratio(4.0, 2.0), 2.0)
+    assert close(defensive_ratio(3.0, 3.0), 1.0)
+    assert close(average_line_size(10.0, 3.0), 3.3333333333333335)
+    assert close(average_line_size(9.0, 3.0), 3.0)
+}

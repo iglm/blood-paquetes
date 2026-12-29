@@ -1,0 +1,32 @@
+namespace deporte_hidratacion
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn sweat_loss_kg(mass_before: f64, mass_after: f64, intake_kg: f64) -> f64 {
+    mass_before - mass_after + intake_kg
+}
+
+pub fn fluid_plan_ml(rate_ml_per_hour: f64, hours: f64) -> f64 {
+    rate_ml_per_hour * hours
+}
+
+pub fn replacement_ratio(intake: f64, loss: f64) -> f64 {
+    intake / loss
+}
+
+pub fn bottle_count(total_ml: f64, bottle_ml: f64) -> f64 {
+    total_ml / bottle_ml
+}
+
+pub fn sodium_total_mg(liters: f64, mg_per_liter: f64) -> f64 {
+    liters * mg_per_liter
+}
+
+pub fn mass_loss_percent(loss_kg: f64, mass_kg: f64) -> f64 {
+    loss_kg / mass_kg * 100.0
+}

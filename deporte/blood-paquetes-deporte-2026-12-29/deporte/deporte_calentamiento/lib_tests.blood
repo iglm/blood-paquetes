@@ -1,0 +1,20 @@
+namespace deporte_calentamiento
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_calentamiento" {
+    assert close(warmup_share(15.0, 60.0), 0.25)
+    assert close(warmup_share(10.0, 50.0), 0.2)
+    assert close(drill_minutes_total(6.0, 2.0), 12.0)
+    assert close(drill_minutes_total(5.0, 1.5), 7.5)
+    assert close(ramp_increment(40.0, 100.0, 6.0), 10.0)
+    assert close(ramp_increment(50.0, 80.0, 3.0), 10.0)
+    assert close(warmup_remaining_minutes(15.0, 9.0), 6.0)
+    assert close(warmup_remaining_minutes(10.0, 10.0), 0.0)
+    assert is_warmup_complete(15.0, 15.0) == true
+    assert is_warmup_complete(9.0, 15.0) == false
+    assert close(warmup_minutes_from_share(60.0, 0.25), 15.0)
+    assert close(warmup_minutes_from_share(80.0, 0.125), 10.0)
+}

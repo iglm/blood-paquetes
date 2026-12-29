@@ -1,0 +1,20 @@
+namespace deporte_olimpiadas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_olimpiadas" {
+    assert close(medal_total(10.0, 8.0, 7.0), 25.0)
+    assert close(medal_total(0.0, 1.0, 2.0), 3.0)
+    assert close(medal_score(2.0, 1.0, 1.0, 3.0, 2.0, 1.0), 9.0)
+    assert close(medal_score(1.0, 0.0, 0.0, 5.0, 3.0, 1.0), 5.0)
+    assert close(events_per_day(340.0, 17.0), 20.0)
+    assert close(events_per_day(100.0, 10.0), 10.0)
+    assert close(gold_share(10.0, 25.0), 0.4)
+    assert close(gold_share(5.0, 20.0), 0.25)
+    assert close(athletes_per_event(1000.0, 200.0), 5.0)
+    assert close(athletes_per_event(500.0, 100.0), 5.0)
+    assert close(cycle_years_between(2028.0, 2024.0), 4.0)
+    assert close(cycle_years_between(2032.0, 2028.0), 4.0)
+}

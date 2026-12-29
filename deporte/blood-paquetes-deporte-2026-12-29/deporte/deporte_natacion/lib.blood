@@ -1,0 +1,32 @@
+namespace deporte_natacion
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn pace_per_100m_seconds(seconds: f64, meters: f64) -> f64 {
+    seconds / meters * 100.0
+}
+
+pub fn pool_lengths(total_meters: f64, pool_meters: f64) -> f64 {
+    total_meters / pool_meters
+}
+
+pub fn stroke_rate_per_minute(strokes: f64, minutes: f64) -> f64 {
+    strokes / minutes
+}
+
+pub fn meters_per_stroke(meters: f64, strokes: f64) -> f64 {
+    meters / strokes
+}
+
+pub fn turn_count(lengths: f64) -> f64 {
+    lengths - 1.0
+}
+
+pub fn lap_split_seconds(total_seconds: f64, laps: f64) -> f64 {
+    total_seconds / laps
+}

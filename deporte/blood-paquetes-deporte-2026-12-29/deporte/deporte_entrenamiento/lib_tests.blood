@@ -1,0 +1,20 @@
+namespace deporte_entrenamiento
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_entrenamiento" {
+    assert close(series_volume_load(4.0, 8.0, 60.0), 1920.0)
+    assert close(series_volume_load(3.0, 10.0, 40.0), 1200.0)
+    assert close(total_repetitions(4.0, 8.0), 32.0)
+    assert close(total_repetitions(5.0, 5.0), 25.0)
+    assert close(rest_between_sets_seconds(4.0, 90.0), 270.0)
+    assert close(rest_between_sets_seconds(1.0, 60.0), 0.0)
+    assert close(session_total_minutes(40.0, 15.0), 55.0)
+    assert close(session_total_minutes(30.0, 10.0), 40.0)
+    assert close(load_progression_percent(100.0, 105.0), 5.0)
+    assert close(load_progression_percent(50.0, 55.0), 10.0)
+    assert close(weekly_series_volume(1920.0, 3.0), 5760.0)
+    assert close(weekly_series_volume(1200.0, 4.0), 4800.0)
+}

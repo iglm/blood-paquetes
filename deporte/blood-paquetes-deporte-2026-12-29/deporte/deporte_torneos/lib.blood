@@ -1,0 +1,32 @@
+namespace deporte_torneos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn single_elimination_matches(teams: f64) -> f64 {
+    teams - 1.0
+}
+
+pub fn bracket_byes(draw_size: f64, teams: f64) -> f64 {
+    draw_size - teams
+}
+
+pub fn two_leg_aggregate(first_leg: f64, second_leg: f64) -> f64 {
+    first_leg + second_leg
+}
+
+pub fn aggregate_margin(aggregate_a: f64, aggregate_b: f64) -> f64 {
+    aggregate_a - aggregate_b
+}
+
+pub fn needs_tiebreak(aggregate_a: f64, aggregate_b: f64) -> bool {
+    aggregate_a == aggregate_b
+}
+
+pub fn matches_per_round(teams_in_round: f64) -> f64 {
+    teams_in_round / 2.0
+}

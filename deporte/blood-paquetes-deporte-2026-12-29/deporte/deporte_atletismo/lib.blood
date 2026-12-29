@@ -1,0 +1,32 @@
+namespace deporte_atletismo
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn athletics_pace_min_per_km(minutes: f64, km: f64) -> f64 {
+    minutes / km
+}
+
+pub fn speed_m_per_s(meters: f64, seconds: f64) -> f64 {
+    meters / seconds
+}
+
+pub fn mark_improvement_seconds(old_mark: f64, new_mark: f64) -> f64 {
+    old_mark - new_mark
+}
+
+pub fn improvement_percent(old_mark: f64, new_mark: f64) -> f64 {
+    (old_mark - new_mark) / old_mark * 100.0
+}
+
+pub fn split_seconds(total_seconds: f64, splits: f64) -> f64 {
+    total_seconds / splits
+}
+
+pub fn qualifying_margin_seconds(standard: f64, mark: f64) -> f64 {
+    standard - mark
+}

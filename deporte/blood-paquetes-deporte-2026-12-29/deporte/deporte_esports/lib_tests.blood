@@ -1,0 +1,20 @@
+namespace deporte_esports
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_esports" {
+    assert close(series_wins_needed(5.0), 3.0)
+    assert close(series_wins_needed(3.0), 2.0)
+    assert close(map_win_ratio(3.0, 5.0), 0.6)
+    assert close(map_win_ratio(2.0, 2.0), 1.0)
+    assert close(round_difference(16.0, 10.0), 6.0)
+    assert close(round_difference(10.0, 16.0), -6.0)
+    assert close(kda_ratio(10.0, 5.0, 10.0), 4.0)
+    assert close(kda_ratio(8.0, 4.0, 4.0), 3.0)
+    assert close(prize_share_amount(10000.0, 0.4), 4000.0)
+    assert close(prize_share_amount(5000.0, 0.25), 1250.0)
+    assert close(win_streak_ratio(6.0, 10.0), 0.6)
+    assert close(win_streak_ratio(3.0, 12.0), 0.25)
+}

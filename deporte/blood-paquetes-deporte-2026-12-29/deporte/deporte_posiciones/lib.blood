@@ -1,0 +1,32 @@
+namespace deporte_posiciones
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn formation_outfield_total(defenders: f64, midfielders: f64, forwards: f64) -> f64 {
+    defenders + midfielders + forwards
+}
+
+pub fn outfield_players(total_players: f64, goalkeepers: f64) -> f64 {
+    total_players - goalkeepers
+}
+
+pub fn line_share(line_players: f64, outfield_total: f64) -> f64 {
+    line_players / outfield_total
+}
+
+pub fn is_valid_formation(defenders: f64, midfielders: f64, forwards: f64) -> bool {
+    defenders + midfielders + forwards == 10.0
+}
+
+pub fn defensive_ratio(defenders: f64, forwards: f64) -> f64 {
+    defenders / forwards
+}
+
+pub fn average_line_size(outfield_total: f64, lines: f64) -> f64 {
+    outfield_total / lines
+}

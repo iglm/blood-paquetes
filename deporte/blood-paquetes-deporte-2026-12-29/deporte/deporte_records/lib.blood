@@ -1,0 +1,32 @@
+namespace deporte_records
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn record_margin(old_record: f64, new_record: f64) -> f64 {
+    old_record - new_record
+}
+
+pub fn record_percent_change(old_record: f64, new_record: f64) -> f64 {
+    (new_record - old_record) / old_record * 100.0
+}
+
+pub fn record_age_years(current_year: f64, set_year: f64) -> f64 {
+    current_year - set_year
+}
+
+pub fn attempts_remaining(max_attempts: f64, used_attempts: f64) -> f64 {
+    max_attempts - used_attempts
+}
+
+pub fn beats_time_record(new_time: f64, record_time: f64) -> bool {
+    new_time < record_time
+}
+
+pub fn beats_distance_record(new_distance: f64, record_distance: f64) -> bool {
+    new_distance > record_distance
+}

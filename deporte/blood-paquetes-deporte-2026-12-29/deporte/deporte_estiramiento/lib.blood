@@ -1,0 +1,32 @@
+namespace deporte_estiramiento
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn hold_total_seconds(holds: f64, seconds_each: f64) -> f64 {
+    holds * seconds_each
+}
+
+pub fn both_sides_seconds(per_side_seconds: f64) -> f64 {
+    per_side_seconds * 2.0
+}
+
+pub fn stretch_session_minutes(total_seconds: f64) -> f64 {
+    total_seconds / 60.0
+}
+
+pub fn reach_gain_cm(new_reach: f64, old_reach: f64) -> f64 {
+    new_reach - old_reach
+}
+
+pub fn sport_weekly_stretch_minutes(session_minutes: f64, days: f64) -> f64 {
+    session_minutes * days
+}
+
+pub fn hold_share_of_session(hold_seconds: f64, session_seconds: f64) -> f64 {
+    hold_seconds / session_seconds
+}

@@ -1,0 +1,32 @@
+namespace deporte_ciclismo
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn avg_speed_kmh(distance_km: f64, hours: f64) -> f64 {
+    distance_km / hours
+}
+
+pub fn stage_hours(distance_km: f64, speed_kmh: f64) -> f64 {
+    distance_km / speed_kmh
+}
+
+pub fn gradient_percent(rise_m: f64, run_m: f64) -> f64 {
+    rise_m / run_m * 100.0
+}
+
+pub fn total_stage_km(a: f64, b: f64, c: f64) -> f64 {
+    a + b + c
+}
+
+pub fn time_gap_minutes(gap_seconds: f64) -> f64 {
+    gap_seconds / 60.0
+}
+
+pub fn elevation_per_km(elevation_m: f64, distance_km: f64) -> f64 {
+    elevation_m / distance_km
+}

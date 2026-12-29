@@ -1,0 +1,20 @@
+namespace deporte_estadisticas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_estadisticas" {
+    assert close(possession_share(54.0, 90.0), 0.6)
+    assert close(possession_share(45.0, 90.0), 0.5)
+    assert close(shot_accuracy(6.0, 15.0), 0.4)
+    assert close(shot_accuracy(4.0, 10.0), 0.4)
+    assert close(shot_conversion(3.0, 15.0), 0.2)
+    assert close(shot_conversion(1.0, 10.0), 0.1)
+    assert close(pass_completion(450.0, 500.0), 0.9)
+    assert close(pass_completion(320.0, 400.0), 0.8)
+    assert close(xg_difference(2.4, 3.0), -0.6000000000000001)
+    assert close(xg_difference(1.1, 0.0), 1.1)
+    assert close(per_ninety(2.0, 180.0), 1.0)
+    assert close(per_ninety(1.0, 45.0), 2.0)
+}

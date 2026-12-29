@@ -1,0 +1,32 @@
+namespace deporte_calentamiento
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn warmup_share(warmup_minutes: f64, total_minutes: f64) -> f64 {
+    warmup_minutes / total_minutes
+}
+
+pub fn drill_minutes_total(drills: f64, minutes_each: f64) -> f64 {
+    drills * minutes_each
+}
+
+pub fn ramp_increment(start_level: f64, end_level: f64, steps: f64) -> f64 {
+    (end_level - start_level) / steps
+}
+
+pub fn warmup_remaining_minutes(planned: f64, elapsed: f64) -> f64 {
+    planned - elapsed
+}
+
+pub fn is_warmup_complete(elapsed: f64, planned: f64) -> bool {
+    elapsed >= planned
+}
+
+pub fn warmup_minutes_from_share(total_minutes: f64, share: f64) -> f64 {
+    total_minutes * share
+}

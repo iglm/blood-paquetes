@@ -1,0 +1,20 @@
+namespace deporte_ciclismo
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_ciclismo" {
+    assert close(avg_speed_kmh(180.0, 4.5), 40.0)
+    assert close(avg_speed_kmh(100.0, 2.5), 40.0)
+    assert close(stage_hours(180.0, 40.0), 4.5)
+    assert close(stage_hours(90.0, 30.0), 3.0)
+    assert close(gradient_percent(80.0, 1000.0), 8.0)
+    assert close(gradient_percent(150.0, 2000.0), 7.5)
+    assert close(total_stage_km(60.0, 70.0, 50.0), 180.0)
+    assert close(total_stage_km(30.0, 30.0, 30.0), 90.0)
+    assert close(time_gap_minutes(90.0), 1.5)
+    assert close(time_gap_minutes(45.0), 0.75)
+    assert close(elevation_per_km(2400.0, 180.0), 13.333333333333334)
+    assert close(elevation_per_km(1000.0, 100.0), 10.0)
+}

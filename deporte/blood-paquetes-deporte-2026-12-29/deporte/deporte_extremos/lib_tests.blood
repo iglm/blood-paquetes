@@ -1,0 +1,20 @@
+namespace deporte_extremos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_extremos" {
+    assert close(safety_margin(40.0, 32.0), 8.0)
+    assert close(safety_margin(100.0, 100.0), 0.0)
+    assert close(checklist_ratio(9.0, 10.0), 0.9)
+    assert close(checklist_ratio(5.0, 5.0), 1.0)
+    assert within_wind_limit(25.0, 30.0) == true
+    assert within_wind_limit(35.0, 30.0) == false
+    assert close(descent_rate_m_per_minute(600.0, 30.0), 20.0)
+    assert close(descent_rate_m_per_minute(400.0, 20.0), 20.0)
+    assert close(reserve_ratio(20.0, 100.0), 0.2)
+    assert close(reserve_ratio(15.0, 50.0), 0.3)
+    assert close(exposure_share(30.0, 120.0), 0.25)
+    assert close(exposure_share(45.0, 90.0), 0.5)
+}

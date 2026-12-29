@@ -1,0 +1,32 @@
+namespace deporte_extremos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn safety_margin(limit_value: f64, actual_value: f64) -> f64 {
+    limit_value - actual_value
+}
+
+pub fn checklist_ratio(done_items: f64, total_items: f64) -> f64 {
+    done_items / total_items
+}
+
+pub fn within_wind_limit(wind_speed: f64, limit_speed: f64) -> bool {
+    wind_speed <= limit_speed
+}
+
+pub fn descent_rate_m_per_minute(vertical_meters: f64, minutes: f64) -> f64 {
+    vertical_meters / minutes
+}
+
+pub fn reserve_ratio(reserve_amount: f64, planned_amount: f64) -> f64 {
+    reserve_amount / planned_amount
+}
+
+pub fn exposure_share(exposed_minutes: f64, total_minutes: f64) -> f64 {
+    exposed_minutes / total_minutes
+}

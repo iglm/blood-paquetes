@@ -1,0 +1,32 @@
+namespace deporte_nutricion
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn carb_grams_from_share(kcal: f64, share: f64) -> f64 {
+    kcal * share / 4.0
+}
+
+pub fn protein_grams_from_share(kcal: f64, share: f64) -> f64 {
+    kcal * share / 4.0
+}
+
+pub fn fat_grams_from_share(kcal: f64, share: f64) -> f64 {
+    kcal * share / 9.0
+}
+
+pub fn meal_kcal_from_macros(carb_g: f64, protein_g: f64, fat_g: f64) -> f64 {
+    carb_g * 4.0 + protein_g * 4.0 + fat_g * 9.0
+}
+
+pub fn macro_share_sum(carb_share: f64, protein_share: f64, fat_share: f64) -> f64 {
+    carb_share + protein_share + fat_share
+}
+
+pub fn shares_sum_to_one(carb_share: f64, protein_share: f64, fat_share: f64) -> bool {
+    carb_share + protein_share + fat_share == 1.0
+}

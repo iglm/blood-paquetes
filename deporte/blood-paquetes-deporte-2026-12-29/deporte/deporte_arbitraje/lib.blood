@@ -1,0 +1,32 @@
+namespace deporte_arbitraje
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn fouls_per_match(fouls: f64, matches: f64) -> f64 {
+    fouls / matches
+}
+
+pub fn cards_total(yellow_cards: f64, red_cards: f64) -> f64 {
+    yellow_cards + red_cards
+}
+
+pub fn disciplinary_points(yellow_cards: f64, red_cards: f64, yellow_weight: f64, red_weight: f64) -> f64 {
+    yellow_cards * yellow_weight + red_cards * red_weight
+}
+
+pub fn decisions_per_minute(decisions: f64, minutes: f64) -> f64 {
+    decisions / minutes
+}
+
+pub fn decision_accuracy_ratio(correct: f64, total: f64) -> f64 {
+    correct / total
+}
+
+pub fn added_time_share(added_minutes: f64, total_minutes: f64) -> f64 {
+    added_minutes / total_minutes
+}

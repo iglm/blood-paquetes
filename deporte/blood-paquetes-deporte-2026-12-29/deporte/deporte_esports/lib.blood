@@ -1,0 +1,32 @@
+namespace deporte_esports
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn series_wins_needed(best_of: f64) -> f64 {
+    (best_of + 1.0) / 2.0
+}
+
+pub fn map_win_ratio(maps_won: f64, maps_played: f64) -> f64 {
+    maps_won / maps_played
+}
+
+pub fn round_difference(rounds_won: f64, rounds_lost: f64) -> f64 {
+    rounds_won - rounds_lost
+}
+
+pub fn kda_ratio(kills: f64, deaths: f64, assists: f64) -> f64 {
+    (kills + assists) / deaths
+}
+
+pub fn prize_share_amount(prize_pool: f64, share: f64) -> f64 {
+    prize_pool * share
+}
+
+pub fn win_streak_ratio(streak_wins: f64, matches: f64) -> f64 {
+    streak_wins / matches
+}

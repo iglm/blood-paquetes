@@ -1,0 +1,20 @@
+namespace deporte_torneos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "deporte_torneos" {
+    assert close(single_elimination_matches(16.0), 15.0)
+    assert close(single_elimination_matches(8.0), 7.0)
+    assert close(bracket_byes(16.0, 13.0), 3.0)
+    assert close(bracket_byes(8.0, 8.0), 0.0)
+    assert close(two_leg_aggregate(2.0, 1.0), 3.0)
+    assert close(two_leg_aggregate(0.0, 3.0), 3.0)
+    assert close(aggregate_margin(3.0, 2.0), 1.0)
+    assert close(aggregate_margin(1.0, 4.0), -3.0)
+    assert needs_tiebreak(2.0, 2.0) == true
+    assert needs_tiebreak(3.0, 2.0) == false
+    assert close(matches_per_round(16.0), 8.0)
+    assert close(matches_per_round(4.0), 2.0)
+}
