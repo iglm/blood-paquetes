@@ -1,0 +1,56 @@
+namespace mus08_transposicion_midi
+
+priv fn es_valida(nota: u64) -> bool {
+    nota <= 127
+}
+
+pub fn es_nota_valida(nota: u64) -> bool {
+    es_valida(nota)
+}
+
+pub fn transponer_arriba(nota: u64, semitonos: u64) -> u64 {
+    if es_valida(nota) && semitonos <= 127 {
+        if nota + semitonos <= 127 {
+            nota + semitonos
+        } else {
+            128
+        }
+    } else {
+        128
+    }
+}
+
+pub fn transponer_abajo(nota: u64, semitonos: u64) -> u64 {
+    if es_valida(nota) && semitonos <= 127 {
+        if semitonos <= nota {
+            nota - semitonos
+        } else {
+            128
+        }
+    } else {
+        128
+    }
+}
+
+pub fn clase_de_altura(nota: u64) -> u64 {
+    if es_valida(nota) {
+        nota % 12
+    } else {
+        128
+    }
+}
+
+test "casos" {
+    assert transponer_arriba(60, 12) == 72;
+    assert transponer_arriba(60, 0) == 60;
+    assert transponer_arriba(127, 1) == 128;
+    assert transponer_arriba(128, 0) == 128;
+    assert transponer_abajo(60, 12) == 48;
+    assert transponer_abajo(0, 1) == 128;
+    assert transponer_abajo(60, 128) == 128;
+    assert clase_de_altura(60) == 0;
+    assert clase_de_altura(61) == 1;
+    assert clase_de_altura(127) == 7;
+    assert clase_de_altura(128) == 128;
+    assert es_nota_valida(127) == true;
+}

@@ -1,0 +1,60 @@
+namespace mus03_octava_nota_midi
+
+priv fn es_nota_en_rango(nota: u64) -> bool {
+    nota <= 127
+}
+
+pub fn octava_midi(nota: u64) -> u64 {
+    if nota < 12 {
+        99
+    } else if es_nota_en_rango(nota) {
+        nota / 12 - 1
+    } else {
+        99
+    }
+}
+
+pub fn es_nota_midi_valida(nota: u64) -> bool {
+    es_nota_en_rango(nota)
+}
+
+pub fn primera_nota_octava(octava: u64) -> u64 {
+    if octava <= 9 {
+        (octava + 1) * 12
+    } else {
+        999
+    }
+}
+
+pub fn ultima_nota_octava(octava: u64) -> u64 {
+    if octava <= 8 {
+        (octava + 1) * 12 + 11
+    } else if octava == 9 {
+        127
+    } else {
+        999
+    }
+}
+
+pub fn es_do(nota: u64) -> bool {
+    if es_nota_en_rango(nota) {
+        nota % 12 == 0
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert octava_midi(60) == 4;
+    assert octava_midi(69) == 4;
+    assert octava_midi(72) == 5;
+    assert octava_midi(12) == 0;
+    assert octava_midi(127) == 9;
+    assert octava_midi(11) == 99;
+    assert octava_midi(128) == 99;
+    assert es_nota_midi_valida(127) == true;
+    assert es_nota_midi_valida(128) == false;
+    assert primera_nota_octava(4) == 60;
+    assert ultima_nota_octava(9) == 127;
+    assert es_do(60) == true;
+}

@@ -1,0 +1,52 @@
+namespace art14_luminancia_simple
+
+priv fn canal_valido(valor: u64) -> bool {
+    valor <= 255
+}
+
+pub fn luminancia(r: u64, g: u64, b: u64) -> u64 {
+    if canal_valido(r) {
+        if canal_valido(g) {
+            if canal_valido(b) {
+                (299 * r + 587 * g + 114 * b) / 1000
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn es_claro(r: u64, g: u64, b: u64) -> bool {
+    luminancia(r, g, b) >= 128
+}
+
+pub fn luminancia_porcentaje(r: u64, g: u64, b: u64) -> u64 {
+    luminancia(r, g, b) * 100 / 255
+}
+
+pub fn diferencia_luminancia(r: u64, g: u64, b: u64, r2: u64, g2: u64, b2: u64) -> u64 {
+    if luminancia(r, g, b) >= luminancia(r2, g2, b2) {
+        luminancia(r, g, b) - luminancia(r2, g2, b2)
+    } else {
+        luminancia(r2, g2, b2) - luminancia(r, g, b)
+    }
+}
+
+test "casos" {
+    assert luminancia(255, 255, 255) == 255;
+    assert luminancia(0, 0, 0) == 0;
+    assert luminancia(255, 0, 0) == 76;
+    assert luminancia(0, 255, 0) == 149;
+    assert luminancia(0, 0, 255) == 29;
+    assert luminancia(128, 128, 128) == 128;
+    assert luminancia(256, 0, 0) == 0;
+    assert es_claro(255, 255, 255) == true;
+    assert es_claro(0, 0, 0) == false;
+    assert es_claro(128, 128, 128) == true;
+    assert luminancia_porcentaje(255, 255, 255) == 100;
+    assert diferencia_luminancia(255, 255, 255, 0, 0, 0) == 255;
+}

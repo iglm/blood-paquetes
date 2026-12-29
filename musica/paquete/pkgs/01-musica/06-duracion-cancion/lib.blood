@@ -1,0 +1,44 @@
+namespace mus06_duracion_cancion
+
+priv fn en_dominio(compases: u64, pulsos_por_compas: u64, bpm: u64) -> bool {
+    compases <= 1000000 && pulsos_por_compas >= 1 && pulsos_por_compas <= 64 && bpm >= 1 && bpm <= 1000
+}
+
+pub fn duracion_segundos(compases: u64, pulsos_por_compas: u64, bpm: u64) -> u64 {
+    if en_dominio(compases, pulsos_por_compas, bpm) {
+        compases * pulsos_por_compas * 60 / bpm
+    } else {
+        0
+    }
+}
+
+pub fn duracion_milisegundos(compases: u64, pulsos_por_compas: u64, bpm: u64) -> u64 {
+    if en_dominio(compases, pulsos_por_compas, bpm) {
+        compases * pulsos_por_compas * 60000 / bpm
+    } else {
+        0
+    }
+}
+
+pub fn minutos_parte(segundos: u64) -> u64 {
+    segundos / 60
+}
+
+pub fn segundos_parte(segundos: u64) -> u64 {
+    segundos % 60
+}
+
+test "casos" {
+    assert duracion_segundos(32, 4, 120) == 64;
+    assert duracion_segundos(16, 3, 90) == 32;
+    assert duracion_segundos(0, 4, 120) == 0;
+    assert duracion_segundos(32, 4, 0) == 0;
+    assert duracion_segundos(32, 0, 120) == 0;
+    assert duracion_segundos(32, 65, 120) == 0;
+    assert duracion_segundos(1000001, 4, 120) == 0;
+    assert duracion_milisegundos(1, 4, 60) == 4000;
+    assert duracion_milisegundos(32, 4, 0) == 0;
+    assert minutos_parte(125) == 2;
+    assert segundos_parte(125) == 5;
+    assert segundos_parte(60) == 0;
+}

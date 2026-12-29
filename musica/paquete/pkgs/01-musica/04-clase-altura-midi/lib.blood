@@ -1,0 +1,64 @@
+namespace mus04_clase_altura_midi
+
+priv fn es_clase_en_rango(clase: u64) -> bool {
+    clase <= 11
+}
+
+pub fn clase_altura_midi(nota: u64) -> u64 {
+    if nota <= 127 {
+        nota % 12
+    } else {
+        99
+    }
+}
+
+pub fn es_tecla_negra(clase: u64) -> bool {
+    if clase == 1 {
+        true
+    } else if clase == 3 {
+        true
+    } else if clase == 6 {
+        true
+    } else if clase == 8 {
+        true
+    } else if clase == 10 {
+        true
+    } else {
+        false
+    }
+}
+
+pub fn es_tecla_blanca(clase: u64) -> bool {
+    if es_clase_en_rango(clase) {
+        if es_tecla_negra(clase) {
+            false
+        } else {
+            true
+        }
+    } else {
+        false
+    }
+}
+
+pub fn transponer_clase(clase: u64, semitonos: u64) -> u64 {
+    if es_clase_en_rango(clase) {
+        (clase + semitonos % 12) % 12
+    } else {
+        99
+    }
+}
+
+test "casos" {
+    assert clase_altura_midi(60) == 0;
+    assert clase_altura_midi(61) == 1;
+    assert clase_altura_midi(69) == 9;
+    assert clase_altura_midi(127) == 7;
+    assert clase_altura_midi(128) == 99;
+    assert es_tecla_negra(1) == true;
+    assert es_tecla_negra(0) == false;
+    assert es_tecla_negra(12) == false;
+    assert es_tecla_blanca(11) == true;
+    assert es_tecla_blanca(12) == false;
+    assert transponer_clase(11, 1) == 0;
+    assert transponer_clase(12, 1) == 99;
+}

@@ -1,0 +1,80 @@
+namespace art11_area_lienzo
+
+priv fn dentro_limite(valor: u64) -> bool {
+    valor <= 1000000
+}
+
+priv fn interior(lado: u64, margen: u64) -> u64 {
+    if margen <= 500000 {
+        if lado > margen * 2 {
+            lado - margen * 2
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn area_lienzo(ancho: u64, alto: u64) -> u64 {
+    if dentro_limite(ancho) {
+        if dentro_limite(alto) {
+            ancho * alto
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn area_util(ancho: u64, alto: u64, margen: u64) -> u64 {
+    if dentro_limite(ancho) {
+        if dentro_limite(alto) {
+            interior(ancho, margen) * interior(alto, margen)
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn es_cuadrado(ancho: u64, alto: u64) -> bool {
+    if ancho == 0 {
+        false
+    } else {
+        ancho == alto
+    }
+}
+
+pub fn proporcion_x100(ancho: u64, alto: u64) -> u64 {
+    if alto == 0 {
+        0
+    } else {
+        if dentro_limite(ancho) {
+            if dentro_limite(alto) {
+                ancho * 100 / alto
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    }
+}
+
+test "casos" {
+    assert area_lienzo(80, 60) == 4800;
+    assert area_lienzo(0, 60) == 0;
+    assert area_lienzo(1, 1) == 1;
+    assert area_lienzo(1000000, 1) == 1000000;
+    assert area_lienzo(1000001, 2) == 0;
+    assert area_util(100, 80, 10) == 4800;
+    assert area_util(20, 80, 10) == 0;
+    assert area_util(100, 80, 0) == 8000;
+    assert es_cuadrado(50, 50) == true;
+    assert es_cuadrado(50, 51) == false;
+    assert proporcion_x100(1920, 1080) == 177;
+    assert proporcion_x100(100, 0) == 0;
+}

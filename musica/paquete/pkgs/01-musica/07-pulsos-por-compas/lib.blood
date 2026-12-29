@@ -1,0 +1,60 @@
+namespace mus07_pulsos_por_compas
+
+priv fn denominador_valido(denominador: u64) -> bool {
+    denominador == 2 || denominador == 4 || denominador == 8 || denominador == 16
+}
+
+priv fn es_compuesto(numerador: u64, denominador: u64) -> bool {
+    if denominador == 8 {
+        numerador > 3 && numerador % 3 == 0
+    } else {
+        false
+    }
+}
+
+pub fn pulsos_por_compas(numerador: u64, denominador: u64) -> u64 {
+    if numerador >= 1 && numerador <= 32 && denominador_valido(denominador) {
+        if es_compuesto(numerador, denominador) {
+            numerador / 3
+        } else {
+            numerador
+        }
+    } else {
+        0
+    }
+}
+
+pub fn total_pulsos(compases: u64, numerador: u64, denominador: u64) -> u64 {
+    if compases <= 1000000 {
+        compases * pulsos_por_compas(numerador, denominador)
+    } else {
+        0
+    }
+}
+
+pub fn es_compas_compuesto(numerador: u64, denominador: u64) -> bool {
+    numerador >= 1 && numerador <= 32 && es_compuesto(numerador, denominador)
+}
+
+pub fn es_compas_simple(numerador: u64, denominador: u64) -> bool {
+    if numerador >= 1 && numerador <= 32 && denominador_valido(denominador) {
+        es_compuesto(numerador, denominador) == false
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert pulsos_por_compas(4, 4) == 4;
+    assert pulsos_por_compas(3, 4) == 3;
+    assert pulsos_por_compas(6, 8) == 2;
+    assert pulsos_por_compas(9, 8) == 3;
+    assert pulsos_por_compas(12, 8) == 4;
+    assert pulsos_por_compas(5, 8) == 5;
+    assert pulsos_por_compas(0, 4) == 0;
+    assert pulsos_por_compas(4, 0) == 0;
+    assert pulsos_por_compas(4, 3) == 0;
+    assert total_pulsos(8, 6, 8) == 16;
+    assert es_compas_compuesto(6, 8) == true;
+    assert es_compas_simple(3, 4) == true;
+}

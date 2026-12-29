@@ -1,0 +1,76 @@
+namespace mus01_compases_en_duracion
+
+priv fn es_bpm_valido(bpm: u64) -> bool {
+    if bpm == 0 {
+        false
+    } else {
+        bpm <= 400
+    }
+}
+
+priv fn es_pulsos_valido(pulsos_por_compas: u64) -> bool {
+    if pulsos_por_compas == 0 {
+        false
+    } else {
+        pulsos_por_compas <= 32
+    }
+}
+
+pub fn compases_en_duracion(duracion_segundos: u64, bpm: u64, pulsos_por_compas: u64) -> u64 {
+    if es_bpm_valido(bpm) {
+        if es_pulsos_valido(pulsos_por_compas) {
+            if duracion_segundos <= 86400 {
+                (duracion_segundos * bpm) / (60 * pulsos_por_compas)
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn segundos_por_compas_x100(bpm: u64, pulsos_por_compas: u64) -> u64 {
+    if es_bpm_valido(bpm) {
+        if es_pulsos_valido(pulsos_por_compas) {
+            (pulsos_por_compas * 6000) / bpm
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn duracion_compases_segundos(compases: u64, bpm: u64, pulsos_por_compas: u64) -> u64 {
+    if es_bpm_valido(bpm) {
+        if es_pulsos_valido(pulsos_por_compas) {
+            if compases <= 100000 {
+                (compases * pulsos_por_compas * 60) / bpm
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert compases_en_duracion(60, 120, 4) == 30;
+    assert compases_en_duracion(90, 120, 3) == 60;
+    assert compases_en_duracion(61, 120, 4) == 30;
+    assert compases_en_duracion(86400, 400, 32) == 18000;
+    assert compases_en_duracion(60, 0, 4) == 0;
+    assert compases_en_duracion(60, 120, 0) == 0;
+    assert compases_en_duracion(86401, 120, 4) == 0;
+    assert segundos_por_compas_x100(120, 4) == 200;
+    assert segundos_por_compas_x100(90, 4) == 266;
+    assert segundos_por_compas_x100(0, 4) == 0;
+    assert duracion_compases_segundos(30, 120, 4) == 60;
+    assert duracion_compases_segundos(10, 0, 4) == 0;
+}

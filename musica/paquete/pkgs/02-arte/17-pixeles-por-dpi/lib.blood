@@ -1,0 +1,64 @@
+namespace art17_pixeles_por_dpi
+
+priv fn en_rango(valor: u64, maximo: u64) -> bool {
+    valor <= maximo
+}
+
+pub fn pixeles_por_pulgadas(pulgadas: u64, dpi: u64) -> u64 {
+    if en_rango(pulgadas, 10000) {
+        if en_rango(dpi, 10000) {
+            pulgadas * dpi
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn pixeles_desde_mm(mm: u64, dpi: u64) -> u64 {
+    if en_rango(mm, 100000) {
+        if en_rango(dpi, 10000) {
+            (mm * dpi * 5) / 127
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn dpi_para_pixeles(pixeles: u64, pulgadas: u64) -> u64 {
+    if pulgadas > 0 {
+        pixeles / pulgadas
+    } else {
+        0
+    }
+}
+
+pub fn pulgadas_para_pixeles(pixeles: u64, dpi: u64) -> u64 {
+    if dpi > 0 {
+        if pixeles > 0 {
+            (pixeles - 1) / dpi + 1
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert pixeles_por_pulgadas(10, 300) == 3000;
+    assert pixeles_por_pulgadas(0, 300) == 0;
+    assert pixeles_por_pulgadas(10001, 300) == 0;
+    assert pixeles_desde_mm(254, 300) == 3000;
+    assert pixeles_desde_mm(25, 72) == 70;
+    assert pixeles_desde_mm(100001, 300) == 0;
+    assert dpi_para_pixeles(3000, 10) == 300;
+    assert dpi_para_pixeles(3000, 0) == 0;
+    assert pulgadas_para_pixeles(3000, 300) == 10;
+    assert pulgadas_para_pixeles(3001, 300) == 11;
+    assert pulgadas_para_pixeles(3000, 0) == 0;
+    assert pixeles_por_pulgadas(8, 72) == 576;
+}

@@ -1,0 +1,80 @@
+namespace art15_escala_imagen
+
+priv fn dentro_limite(valor: u64) -> bool {
+    valor <= 1000000
+}
+
+pub fn escalar_dimension(dimension: u64, numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        if dentro_limite(dimension) {
+            if numerador <= 1000 {
+                dimension * numerador / denominador
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    }
+}
+
+pub fn alto_proporcional(ancho_original: u64, alto_original: u64, ancho_nuevo: u64) -> u64 {
+    if ancho_original == 0 {
+        0
+    } else {
+        if dentro_limite(ancho_original) {
+            if dentro_limite(alto_original) {
+                if dentro_limite(ancho_nuevo) {
+                    alto_original * ancho_nuevo / ancho_original
+                } else {
+                    0
+                }
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    }
+}
+
+pub fn es_reduccion(original: u64, nuevo: u64) -> bool {
+    if original == 0 {
+        false
+    } else {
+        nuevo < original
+    }
+}
+
+pub fn porcentaje_escala(original: u64, nuevo: u64) -> u64 {
+    if original == 0 {
+        0
+    } else {
+        if dentro_limite(original) {
+            if dentro_limite(nuevo) {
+                nuevo * 100 / original
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    }
+}
+
+test "casos" {
+    assert escalar_dimension(1920, 1, 2) == 960;
+    assert escalar_dimension(100, 3, 2) == 150;
+    assert escalar_dimension(1920, 1, 0) == 0;
+    assert escalar_dimension(0, 1, 2) == 0;
+    assert escalar_dimension(1000001, 1, 2) == 0;
+    assert alto_proporcional(1920, 1080, 960) == 540;
+    assert alto_proporcional(0, 1080, 960) == 0;
+    assert alto_proporcional(100, 50, 33) == 16;
+    assert es_reduccion(1920, 960) == true;
+    assert es_reduccion(960, 960) == false;
+    assert porcentaje_escala(1920, 960) == 50;
+    assert porcentaje_escala(0, 960) == 0;
+}

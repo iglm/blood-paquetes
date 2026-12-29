@@ -1,0 +1,64 @@
+namespace mus10_clase_tempo
+
+priv fn bpm_valido(bpm: u64) -> bool {
+    bpm >= 1 && bpm <= 300
+}
+
+pub fn clase_tempo(bpm: u64) -> u64 {
+    if bpm_valido(bpm) {
+        if bpm < 60 {
+            1
+        } else {
+            if bpm < 76 {
+                2
+            } else {
+                if bpm < 108 {
+                    3
+                } else {
+                    if bpm < 120 {
+                        4
+                    } else {
+                        if bpm < 156 {
+                            5
+                        } else {
+                            if bpm < 176 {
+                                6
+                            } else {
+                                7
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        0
+    }
+}
+
+pub fn es_tempo_rapido(bpm: u64) -> bool {
+    bpm >= 120 && bpm <= 300
+}
+
+pub fn ms_por_pulso(bpm: u64) -> u64 {
+    if bpm >= 1 && bpm <= 1000 {
+        60000 / bpm
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert clase_tempo(0) == 0;
+    assert clase_tempo(59) == 1;
+    assert clase_tempo(60) == 2;
+    assert clase_tempo(108) == 4;
+    assert clase_tempo(120) == 5;
+    assert clase_tempo(176) == 7;
+    assert clase_tempo(301) == 0;
+    assert ms_por_pulso(60) == 1000;
+    assert ms_por_pulso(0) == 0;
+    assert es_tempo_rapido(119) == false;
+    assert es_tempo_rapido(120) == true;
+    assert es_tempo_rapido(301) == false;
+}

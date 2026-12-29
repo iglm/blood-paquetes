@@ -1,0 +1,1 @@
+Package { name: "art18_pasos_paleta" src: "." caps: [] }

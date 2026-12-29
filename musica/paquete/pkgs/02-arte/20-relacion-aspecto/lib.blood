@@ -1,0 +1,88 @@
+namespace art20_relacion_aspecto
+
+priv fn mcd(a: u64, b: u64) -> u64 {
+    if b > 0 {
+        mcd(b, a % b)
+    } else {
+        a
+    }
+}
+
+priv fn en_dominio(valor: u64) -> bool {
+    valor <= 1000000
+}
+
+pub fn ancho_reducido(ancho: u64, alto: u64) -> u64 {
+    if ancho > 0 {
+        if alto > 0 {
+            ancho / mcd(ancho, alto)
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn alto_reducido(ancho: u64, alto: u64) -> u64 {
+    if ancho > 0 {
+        if alto > 0 {
+            alto / mcd(ancho, alto)
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn es_16_9(ancho: u64, alto: u64) -> bool {
+    if ancho > 0 {
+        if alto > 0 {
+            if en_dominio(ancho) {
+                if en_dominio(alto) {
+                    ancho * 9 == alto * 16
+                } else {
+                    false
+                }
+            } else {
+                false
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+pub fn alto_para_ancho(ancho: u64, ref_ancho: u64, ref_alto: u64) -> u64 {
+    if ref_ancho > 0 {
+        if en_dominio(ancho) {
+            if en_dominio(ref_alto) {
+                (ancho * ref_alto) / ref_ancho
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert ancho_reducido(1920, 1080) == 16;
+    assert alto_reducido(1920, 1080) == 9;
+    assert ancho_reducido(0, 1080) == 0;
+    assert alto_reducido(1920, 0) == 0;
+    assert ancho_reducido(800, 600) == 4;
+    assert alto_reducido(800, 600) == 3;
+    assert es_16_9(1920, 1080) == true;
+    assert es_16_9(800, 600) == false;
+    assert alto_para_ancho(1280, 16, 9) == 720;
+    assert alto_para_ancho(1280, 0, 9) == 0;
+    assert alto_para_ancho(100, 4, 3) == 75;
+    assert es_16_9(0, 0) == false;
+}

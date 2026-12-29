@@ -1,0 +1,96 @@
+namespace art18_pasos_paleta
+
+priv fn es_canal(valor: u64) -> bool {
+    valor <= 255
+}
+
+pub fn es_canal_valido(valor: u64) -> bool {
+    es_canal(valor)
+}
+
+pub fn paso_canal(inicio: u64, fin: u64, paso: u64, pasos: u64) -> u64 {
+    if es_canal(inicio) {
+        if es_canal(fin) {
+            if pasos > 0 {
+                if pasos <= 1000000 {
+                    if paso < pasos {
+                        if fin >= inicio {
+                            inicio + ((fin - inicio) * paso) / pasos
+                        } else {
+                            inicio - ((inicio - fin) * paso) / pasos
+                        }
+                    } else {
+                        fin
+                    }
+                } else {
+                    inicio
+                }
+            } else {
+                inicio
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn niveles_por_canal(bits: u64) -> u64 {
+    if bits == 1 {
+        2
+    } else {
+        if bits == 2 {
+            4
+        } else {
+            if bits == 3 {
+                8
+            } else {
+                if bits == 4 {
+                    16
+                } else {
+                    if bits == 5 {
+                        32
+                    } else {
+                        if bits == 6 {
+                            64
+                        } else {
+                            if bits == 7 {
+                                128
+                            } else {
+                                if bits == 8 {
+                                    256
+                                } else {
+                                    0
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+pub fn colores_totales(bits_por_canal: u64) -> u64 {
+    if niveles_por_canal(bits_por_canal) > 0 {
+        niveles_por_canal(bits_por_canal) * niveles_por_canal(bits_por_canal) * niveles_por_canal(bits_por_canal)
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert paso_canal(0, 255, 0, 4) == 0;
+    assert paso_canal(0, 255, 2, 4) == 127;
+    assert paso_canal(0, 255, 4, 4) == 255;
+    assert paso_canal(255, 0, 1, 4) == 192;
+    assert paso_canal(10, 20, 1, 0) == 10;
+    assert paso_canal(0, 255, 5, 4) == 255;
+    assert paso_canal(256, 0, 1, 4) == 0;
+    assert niveles_por_canal(8) == 256;
+    assert niveles_por_canal(0) == 0;
+    assert niveles_por_canal(9) == 0;
+    assert colores_totales(8) == 16777216;
+    assert colores_totales(1) == 8;
+}

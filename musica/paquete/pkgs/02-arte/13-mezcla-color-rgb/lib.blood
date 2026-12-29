@@ -1,0 +1,84 @@
+namespace art13_mezcla_color_rgb
+
+priv fn canal_valido(valor: u64) -> bool {
+    valor <= 255
+}
+
+pub fn mezclar_canal(a: u64, b: u64) -> u64 {
+    if canal_valido(a) {
+        if canal_valido(b) {
+            (a + b) / 2
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn mezclar_canal_ponderado(a: u64, b: u64, peso_a_porcentaje: u64) -> u64 {
+    if canal_valido(a) {
+        if canal_valido(b) {
+            if peso_a_porcentaje <= 100 {
+                (a * peso_a_porcentaje + b * (100 - peso_a_porcentaje)) / 100
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn empaquetar_rgb(r: u64, g: u64, b: u64) -> u64 {
+    if canal_valido(r) {
+        if canal_valido(g) {
+            if canal_valido(b) {
+                r * 65536 + g * 256 + b
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn es_gris(r: u64, g: u64, b: u64) -> bool {
+    if canal_valido(r) {
+        if canal_valido(g) {
+            if canal_valido(b) {
+                if r == g {
+                    g == b
+                } else {
+                    false
+                }
+            } else {
+                false
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert mezclar_canal(0, 255) == 127;
+    assert mezclar_canal(255, 255) == 255;
+    assert mezclar_canal(100, 200) == 150;
+    assert mezclar_canal(256, 0) == 0;
+    assert mezclar_canal_ponderado(255, 0, 50) == 127;
+    assert mezclar_canal_ponderado(255, 0, 100) == 255;
+    assert mezclar_canal_ponderado(255, 0, 0) == 0;
+    assert mezclar_canal_ponderado(255, 0, 101) == 0;
+    assert empaquetar_rgb(255, 0, 0) == 16711680;
+    assert empaquetar_rgb(0, 128, 255) == 33023;
+    assert empaquetar_rgb(256, 0, 0) == 0;
+    assert es_gris(128, 128, 128) == true;
+}

@@ -1,0 +1,80 @@
+namespace mus05_intervalo_semitonos
+
+priv fn es_nota_en_rango(nota: u64) -> bool {
+    nota <= 127
+}
+
+priv fn diferencia_absoluta(a: u64, b: u64) -> u64 {
+    if a >= b {
+        a - b
+    } else {
+        b - a
+    }
+}
+
+pub fn intervalo_semitonos(a: u64, b: u64) -> u64 {
+    if es_nota_en_rango(a) {
+        if es_nota_en_rango(b) {
+            diferencia_absoluta(a, b)
+        } else {
+            999
+        }
+    } else {
+        999
+    }
+}
+
+pub fn intervalo_simple_semitonos(a: u64, b: u64) -> u64 {
+    if es_nota_en_rango(a) {
+        if es_nota_en_rango(b) {
+            diferencia_absoluta(a, b) % 12
+        } else {
+            999
+        }
+    } else {
+        999
+    }
+}
+
+pub fn es_intervalo_ascendente(a: u64, b: u64) -> bool {
+    if es_nota_en_rango(a) {
+        if es_nota_en_rango(b) {
+            b > a
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+pub fn es_octava_exacta(a: u64, b: u64) -> bool {
+    if es_nota_en_rango(a) {
+        if es_nota_en_rango(b) {
+            if diferencia_absoluta(a, b) == 0 {
+                false
+            } else {
+                diferencia_absoluta(a, b) % 12 == 0
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert intervalo_semitonos(60, 72) == 12;
+    assert intervalo_semitonos(72, 60) == 12;
+    assert intervalo_semitonos(60, 60) == 0;
+    assert intervalo_semitonos(0, 127) == 127;
+    assert intervalo_semitonos(60, 128) == 999;
+    assert intervalo_simple_semitonos(60, 79) == 7;
+    assert intervalo_simple_semitonos(60, 72) == 0;
+    assert es_intervalo_ascendente(60, 72) == true;
+    assert es_intervalo_ascendente(72, 60) == false;
+    assert es_intervalo_ascendente(60, 128) == false;
+    assert es_octava_exacta(60, 84) == true;
+    assert es_octava_exacta(60, 60) == false;
+}

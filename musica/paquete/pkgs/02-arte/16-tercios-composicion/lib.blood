@@ -1,0 +1,76 @@
+namespace art16_tercios_composicion
+
+priv fn es_positivo(valor: u64) -> bool {
+    valor > 0
+}
+
+pub fn primera_linea(total: u64) -> u64 {
+    total / 3
+}
+
+pub fn segunda_linea(total: u64) -> u64 {
+    (total / 3) * 2 + ((total % 3) * 2) / 3
+}
+
+pub fn celda_tercio(posicion: u64, total: u64) -> u64 {
+    if es_positivo(total) {
+        if posicion < total {
+            if posicion < primera_linea(total) {
+                0
+            } else {
+                if posicion < segunda_linea(total) {
+                    1
+                } else {
+                    2
+                }
+            }
+        } else {
+            3
+        }
+    } else {
+        3
+    }
+}
+
+pub fn es_punto_fuerte(x: u64, y: u64, ancho: u64, alto: u64) -> bool {
+    if es_positivo(ancho) {
+        if es_positivo(alto) {
+            if x == primera_linea(ancho) {
+                if y == primera_linea(alto) {
+                    true
+                } else {
+                    y == segunda_linea(alto)
+                }
+            } else {
+                if x == segunda_linea(ancho) {
+                    if y == primera_linea(alto) {
+                        true
+                    } else {
+                        y == segunda_linea(alto)
+                    }
+                } else {
+                    false
+                }
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert primera_linea(900) == 300;
+    assert segunda_linea(900) == 600;
+    assert primera_linea(100) == 33;
+    assert segunda_linea(100) == 66;
+    assert primera_linea(0) == 0;
+    assert segunda_linea(2) == 1;
+    assert celda_tercio(0, 900) == 0;
+    assert celda_tercio(300, 900) == 1;
+    assert celda_tercio(899, 900) == 2;
+    assert celda_tercio(900, 900) == 3;
+    assert celda_tercio(0, 0) == 3;
+    assert es_punto_fuerte(300, 200, 900, 600) == true;
+}

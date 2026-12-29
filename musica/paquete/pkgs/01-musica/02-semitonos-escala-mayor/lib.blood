@@ -1,0 +1,88 @@
+namespace mus02_semitonos_escala_mayor
+
+priv fn es_grado_en_rango(grado: u64) -> bool {
+    if grado == 0 {
+        false
+    } else {
+        grado <= 8
+    }
+}
+
+pub fn semitonos_grado_mayor(grado: u64) -> u64 {
+    if grado == 1 {
+        0
+    } else if grado == 2 {
+        2
+    } else if grado == 3 {
+        4
+    } else if grado == 4 {
+        5
+    } else if grado == 5 {
+        7
+    } else if grado == 6 {
+        9
+    } else if grado == 7 {
+        11
+    } else if grado == 8 {
+        12
+    } else {
+        99
+    }
+}
+
+pub fn grado_desde_semitonos(semitonos: u64) -> u64 {
+    if semitonos == 0 {
+        1
+    } else if semitonos == 2 {
+        2
+    } else if semitonos == 4 {
+        3
+    } else if semitonos == 5 {
+        4
+    } else if semitonos == 7 {
+        5
+    } else if semitonos == 9 {
+        6
+    } else if semitonos == 11 {
+        7
+    } else if semitonos == 12 {
+        8
+    } else {
+        0
+    }
+}
+
+pub fn semitonos_entre_grados(desde: u64, hasta: u64) -> u64 {
+    if es_grado_en_rango(desde) {
+        if es_grado_en_rango(hasta) {
+            if semitonos_grado_mayor(hasta) >= semitonos_grado_mayor(desde) {
+                semitonos_grado_mayor(hasta) - semitonos_grado_mayor(desde)
+            } else {
+                semitonos_grado_mayor(desde) - semitonos_grado_mayor(hasta)
+            }
+        } else {
+            99
+        }
+    } else {
+        99
+    }
+}
+
+pub fn es_grado_valido(grado: u64) -> bool {
+    es_grado_en_rango(grado)
+}
+
+test "casos" {
+    assert semitonos_grado_mayor(1) == 0;
+    assert semitonos_grado_mayor(4) == 5;
+    assert semitonos_grado_mayor(7) == 11;
+    assert semitonos_grado_mayor(8) == 12;
+    assert semitonos_grado_mayor(0) == 99;
+    assert semitonos_grado_mayor(9) == 99;
+    assert grado_desde_semitonos(5) == 4;
+    assert grado_desde_semitonos(1) == 0;
+    assert semitonos_entre_grados(1, 5) == 7;
+    assert semitonos_entre_grados(5, 1) == 7;
+    assert es_grado_valido(8) == true;
+    assert es_grado_valido(9) == false;
+}
