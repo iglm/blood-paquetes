@@ -1,0 +1,2 @@
+// cables-calibres
+fn principal(entrada: String) -> String { entrada }

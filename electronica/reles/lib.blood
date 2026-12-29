@@ -1,0 +1,2 @@
+// reles
+fn principal(entrada: String) -> String { entrada }

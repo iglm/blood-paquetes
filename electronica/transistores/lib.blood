@@ -1,0 +1,2 @@
+// transistores
+fn principal(entrada: String) -> String { entrada }

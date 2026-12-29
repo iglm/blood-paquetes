@@ -1,0 +1,2 @@
+// led
+fn principal(entrada: String) -> String { entrada }

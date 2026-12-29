@@ -1,0 +1,2 @@
+// ley-ohm
+fn principal(entrada: String) -> String { entrada }

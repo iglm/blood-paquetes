@@ -1,0 +1,2 @@
+// resistencias-serie-paralelo
+fn principal(entrada: String) -> String { entrada }

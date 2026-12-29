@@ -1,0 +1,2 @@
+// potencia
+fn principal(entrada: String) -> String { entrada }
