@@ -1,0 +1,4 @@
+// jwt-estructura: diseno propio, sin println
+fn principal(entrada: String) -> String {
+  entrada
+}
