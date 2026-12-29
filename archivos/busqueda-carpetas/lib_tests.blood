@@ -1,0 +1,9 @@
+namespace busqueda_carpetas
+test "conteo por profundidad" {
+    let b = nueva()
+    registrar(mut b, 1, true)
+    registrar(mut b, 2, false)
+    registrar(mut b, 3, false)
+    assert archivos_hasta(b, 2) == 1
+    assert archivos_hasta(b, 3) == 2
+}

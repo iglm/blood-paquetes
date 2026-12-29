@@ -1,0 +1,11 @@
+// Permisos: Bits rwx de dueño, grupo y otros, y chequeo de escritura ajena.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace permisos
+pub fn puede(modo: u64, quien: u64, que: u64) -> bool {
+    let bits = if quien == 0 { modo / 64 } else if quien == 1 { (modo / 8) % 8 } else { modo % 8 }
+    (bits / que) % 2 == 1
+}
+pub fn lectura() -> u64 { 4 }
+pub fn escritura() -> u64 { 2 }
+pub fn ejecucion() -> u64 { 1 }
+pub fn seguro(modo: u64) -> bool { puede(modo, 2, escritura()) == false }

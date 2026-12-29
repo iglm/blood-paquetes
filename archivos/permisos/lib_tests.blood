@@ -1,0 +1,7 @@
+namespace permisos
+test "600 es seguro, 666 no" {
+    assert puede(384, 0, lectura()) == true
+    assert puede(384, 2, lectura()) == false
+    assert seguro(384) == true
+    assert seguro(438) == false
+}

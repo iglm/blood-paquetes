@@ -1,0 +1,16 @@
+// Argumentos CLI: Banderas y valores de línea de comandos.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace argumentos_cli
+pub struct Args { items: Vec<str> }
+pub fn nuevos() -> Args { Args { items: [] } }
+pub fn agregar(mut a: Args, v: str) { a.items.push(v) }
+pub fn tiene(a: Args, bandera: str) -> bool {
+    let i: u64 = 0
+    while i < a.items.len { if a.items[i] == bandera { return true }; i += 1 }
+    false
+}
+pub fn valor(a: Args, bandera: str, defecto: str) -> str {
+    let i: u64 = 0
+    while i + 1 < a.items.len { if a.items[i] == bandera { return a.items[i + 1] }; i += 1 }
+    defecto
+}

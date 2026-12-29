@@ -1,0 +1,7 @@
+// Fechas de archivo: Edad y vencimiento de archivo por marcas de tiempo.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace fechas_archivo
+pub fn edad(ahora: u64, marca: u64) -> u64 { if ahora >= marca { ahora - marca } else { 0 } }
+pub fn vencido(ahora: u64, marca: u64, limite: u64) -> bool { edad(ahora, marca) > limite }
+pub fn mas_nuevo(a: u64, b: u64) -> bool { a > b }
+pub fn dias(segundos: u64) -> u64 { segundos / 86400 }

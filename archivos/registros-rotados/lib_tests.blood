@@ -1,0 +1,7 @@
+namespace registros_rotados
+test "rotacion con retencion" {
+    assert debe_rotar(1048576, 1048576) == true
+    assert debe_rotar(10, 1048576) == false
+    assert siguiente(3, 3) == 1
+    assert borrar_viejo(4, 3) == true
+}

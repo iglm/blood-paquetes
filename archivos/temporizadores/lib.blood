@@ -1,0 +1,8 @@
+// Temporizadores: Vencimientos y tiempo restante.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace temporizadores
+pub struct Temporizador { vence: u64, activo: bool }
+pub fn nuevo(ahora: u64, espera: u64) -> Temporizador { Temporizador { vence: ahora + espera, activo: true } }
+pub fn vencido(t: Temporizador, ahora: u64) -> bool { t.activo && ahora >= t.vence }
+pub fn restante(t: Temporizador, ahora: u64) -> u64 { if ahora >= t.vence { 0 } else { t.vence - ahora } }
+pub fn cancelar(mut t: Temporizador) { t.activo = false }

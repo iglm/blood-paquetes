@@ -1,0 +1,7 @@
+namespace fechas_archivo
+test "manifiesto viejo" {
+    assert edad(1000, 400) == 600
+    assert vencido(1000, 400, 500) == true
+    assert vencido(1000, 900, 500) == false
+    assert dias(172800) == 2
+}

@@ -1,0 +1,8 @@
+// Procesos: Registro de procesos con estado y latido.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace procesos
+pub struct Proceso { pid: u64, estado: u64, ultimo_latido: u64 }
+pub fn nuevo(pid: u64, ahora: u64) -> Proceso { Proceso { pid: pid, estado: 1, ultimo_latido: ahora } }
+pub fn latir(mut p: Proceso, ahora: u64) { p.ultimo_latido = ahora; p.estado = 1 }
+pub fn terminar(mut p: Proceso) { p.estado = 0 }
+pub fn colgado(p: Proceso, ahora: u64, limite: u64) -> bool { p.estado == 1 && ahora - p.ultimo_latido > limite }

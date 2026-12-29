@@ -1,0 +1,8 @@
+namespace tamanos_legibles
+test "paquete de la ola 1" {
+    let l = legible(11326)
+    assert l.unidad == 1
+    assert l.valor == 11
+    assert legible(512).unidad == 0
+    assert cabe(11326, 100000) == true
+}

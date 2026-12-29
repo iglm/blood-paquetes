@@ -1,0 +1,11 @@
+namespace rutas
+test "ruta de paquete" {
+    let r = nueva()
+    unir(mut r, "paquetes")
+    unir(mut r, ".")
+    unir(mut r, "cola-fifo")
+    assert profundidad(r) == 2
+    assert ultimo(r) == .Some("cola-fifo")
+    assert subir(mut r) == true
+    assert profundidad(r) == 1
+}

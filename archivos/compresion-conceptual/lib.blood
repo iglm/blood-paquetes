@@ -1,0 +1,16 @@
+// Compresión conceptual: Codificación por corridas (RLE) sobre códigos.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace compresion_conceptual
+pub struct Corrida { valor: u64, veces: u64 }
+pub fn comprimir(datos: Vec<u64>) -> Vec<Corrida> {
+    let salida: Vec<Corrida> = []
+    let i: u64 = 0
+    while i < datos.len {
+        let v = datos[i]
+        let n: u64 = 0
+        while i < datos.len && datos[i] == v { n += 1; i += 1 }
+        salida.push(Corrida { valor: v, veces: n })
+    }
+    salida
+}
+pub fn tamano(corridas: Vec<Corrida>) -> u64 { corridas.len * 2 }

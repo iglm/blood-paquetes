@@ -1,0 +1,9 @@
+// Cron básico: Coincidencia simple minuto/hora con comodín.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cron_basico
+pub struct Cron { minuto: i64, hora: i64 }
+pub fn coincide(c: Cron, minuto: u64, hora: u64) -> bool {
+    (c.minuto < 0 || c.minuto == minuto) && (c.hora < 0 || c.hora == hora)
+}
+pub fn diario(hora: u64, minuto: u64) -> Cron { Cron { minuto: minuto, hora: hora } }
+pub fn cada_hora() -> Cron { Cron { minuto: 1, hora: -1 } }

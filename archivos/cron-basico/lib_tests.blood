@@ -1,0 +1,7 @@
+namespace cron_basico
+test "ciclo 07:01" {
+    let c = diario(7, 1)
+    assert coincide(c, 1, 7) == true
+    assert coincide(c, 1, 8) == false
+    assert coincide(cada_hora(), 1, 23) == true
+}

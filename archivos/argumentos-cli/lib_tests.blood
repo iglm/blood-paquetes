@@ -1,0 +1,10 @@
+namespace argumentos_cli
+test "bandera con valor" {
+    let a = nuevos()
+    agregar(mut a, "--ola")
+    agregar(mut a, "2")
+    agregar(mut a, "--verificar")
+    assert tiene(a, "--verificar") == true
+    assert valor(a, "--ola", "1") == "2"
+    assert valor(a, "--ausente", "1") == "1"
+}

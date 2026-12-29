@@ -1,0 +1,16 @@
+// Papelera segura: Borrado reversible con retención y restauración.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace papelera_segura
+pub struct Item { id: u64, borrado_en: u64, restaurado: bool }
+pub struct Papelera { items: Vec<Item> }
+pub fn nueva() -> Papelera { Papelera { items: [] } }
+pub fn tirar(mut p: Papelera, id: u64, ahora: u64) { p.items.push(Item { id: id, borrado_en: ahora, restaurado: false }) }
+pub fn restaurar(mut p: Papelera, id: u64) -> bool {
+    let i: u64 = 0
+    while i < p.items.len {
+        if p.items[i].id == id && p.items[i].restaurado == false { p.items[i].restaurado = true; return true }
+        i += 1
+    }
+    false
+}
+pub fn purgable(item: Item, ahora: u64, retencion: u64) -> bool { item.restaurado == false && ahora - item.borrado_en > retencion }

@@ -1,0 +1,14 @@
+// Bitácoras: Entradas con nivel y conteo de errores.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace bitacoras
+pub struct Entrada { nivel: u64, marca: u64 }
+pub struct Bitacora { entradas: Vec<Entrada> }
+pub fn nueva() -> Bitacora { Bitacora { entradas: [] } }
+pub fn registrar(mut b: Bitacora, nivel: u64, marca: u64) { b.entradas.push(Entrada { nivel: nivel, marca: marca }) }
+pub fn errores(b: Bitacora) -> u64 {
+    let n: u64 = 0
+    let i: u64 = 0
+    while i < b.entradas.len { if b.entradas[i].nivel >= 3 { n += 1 }; i += 1 }
+    n
+}
+pub fn ultima_marca(b: Bitacora) -> u64 { if b.entradas.len == 0 { 0 } else { b.entradas[b.entradas.len - 1].marca } }

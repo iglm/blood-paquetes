@@ -1,0 +1,8 @@
+// Copias de seguridad: Plan de copia: qué copiar según huella y antigüedad.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace copias_seguridad
+pub fn debe_copiar(huella_actual: u64, huella_copia: u64, existe_copia: bool) -> bool {
+    existe_copia == false || huella_actual != huella_copia
+}
+pub fn retener(edad_dias: u64, copias: u64) -> bool { edad_dias <= 30 || copias <= 3 }
+pub fn verificar(huella_origen: u64, huella_destino: u64) -> bool { huella_origen == huella_destino && huella_origen != 0 }

@@ -1,0 +1,8 @@
+namespace variables_entorno
+test "defecto y secreto" {
+    let e = nuevo()
+    definir(mut e, "ZONA", "Bogota")
+    assert leer(e, "ZONA", "UTC") == "Bogota"
+    assert leer(e, "OTRA", "UTC") == "UTC"
+    assert es_secreta("TOKEN") == true
+}

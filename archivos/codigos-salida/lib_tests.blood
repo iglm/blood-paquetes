@@ -1,0 +1,8 @@
+namespace codigos_salida
+test "clases conocidas" {
+    assert es_exito(0) == true
+    assert clase(2) == 1
+    assert clase(75) == 2
+    assert reintentable(75) == true
+    assert clase(1) == 3
+}

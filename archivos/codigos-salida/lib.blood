@@ -1,0 +1,8 @@
+// Códigos de salida: Clasificación de códigos: éxito, uso, fallo, bloqueador.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace codigos_salida
+pub fn clase(codigo: u64) -> u64 {
+    if codigo == 0 { 0 } else if codigo == 2 { 1 } else if codigo >= 64 && codigo <= 78 { 2 } else { 3 }
+}
+pub fn es_exito(codigo: u64) -> bool { codigo == 0 }
+pub fn reintentable(codigo: u64) -> bool { codigo == 75 }

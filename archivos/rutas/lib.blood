@@ -1,0 +1,9 @@
+// Rutas: Unión y limpieza de rutas por segmentos, sin tocar disco.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace rutas
+pub struct Ruta { segmentos: Vec<str> }
+pub fn nueva() -> Ruta { Ruta { segmentos: [] } }
+pub fn unir(mut r: Ruta, seg: str) { if seg != "" && seg != "." { r.segmentos.push(seg) } }
+pub fn subir(mut r: Ruta) -> bool { if r.segmentos.len == 0 { false } else { r.segmentos.truncate(r.segmentos.len - 1); true } }
+pub fn profundidad(r: Ruta) -> u64 { r.segmentos.len }
+pub fn ultimo(r: Ruta) -> Option<str> { if r.segmentos.len == 0 { .None } else { .Some(r.segmentos[r.segmentos.len - 1]) } }

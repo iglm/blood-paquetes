@@ -1,0 +1,8 @@
+namespace duplicados_huella
+test "segunda copia se rechaza" {
+    let r = nuevo()
+    assert agregar(mut r, 12345) == true
+    assert agregar(mut r, 12345) == false
+    assert agregar(mut r, 678) == true
+    assert unicas(r) == 2
+}

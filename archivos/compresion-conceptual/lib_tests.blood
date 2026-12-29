@@ -1,0 +1,7 @@
+namespace compresion_conceptual
+test "corridas simples" {
+    let c = comprimir([7, 7, 7, 1, 2, 2])
+    assert c.len == 3
+    assert c[0].veces == 3
+    assert tamano(c) == 6
+}

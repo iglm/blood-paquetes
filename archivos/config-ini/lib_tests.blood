@@ -1,0 +1,8 @@
+namespace config_ini
+test "ultimo valor gana" {
+    let c = nueva()
+    poner(mut c, "cuota", 18)
+    poner(mut c, "cuota", 1)
+    assert obtener(c, "cuota", 0) == 1
+    assert obtener(c, "ausente", 99) == 99
+}

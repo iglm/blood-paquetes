@@ -1,0 +1,7 @@
+namespace senales
+test "TERM suave, KILL no atrapable" {
+    assert numero("TERM") == 15
+    assert suave(15) == true
+    assert atrapable(9) == false
+    assert atrapable(15) == true
+}

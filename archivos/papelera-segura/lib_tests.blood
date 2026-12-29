@@ -1,0 +1,8 @@
+namespace papelera_segura
+test "restaurar antes de purgar" {
+    let p = nueva()
+    tirar(mut p, 7, 100)
+    assert restaurar(mut p, 7) == true
+    assert restaurar(mut p, 7) == false
+    assert purgable(p.items[0], 9999, 30) == false
+}

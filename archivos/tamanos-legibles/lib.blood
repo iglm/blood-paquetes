@@ -1,0 +1,11 @@
+// Tamaños legibles: Escala de bytes a unidad legible con valor entero.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace tamanos_legibles
+pub struct Legible { valor: u64, unidad: u64 }
+pub fn legible(bytes: u64) -> Legible {
+    if bytes < 1024 { Legible { valor: bytes, unidad: 0 } }
+    else if bytes < 1048576 { Legible { valor: bytes / 1024, unidad: 1 } }
+    else if bytes < 1073741824 { Legible { valor: bytes / 1048576, unidad: 2 } }
+    else { Legible { valor: bytes / 1073741824, unidad: 3 } }
+}
+pub fn cabe(bytes: u64, limite: u64) -> bool { bytes <= limite }

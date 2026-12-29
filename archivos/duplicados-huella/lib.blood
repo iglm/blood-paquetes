@@ -1,0 +1,12 @@
+// Duplicados por huella: Detección de huellas repetidas en una lista.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace duplicados_huella
+pub struct Registro { huellas: Vec<u64> }
+pub fn nuevo() -> Registro { Registro { huellas: [] } }
+pub fn agregar(mut r: Registro, h: u64) -> bool {
+    let i: u64 = 0
+    while i < r.huellas.len { if r.huellas[i] == h { return false }; i += 1 }
+    r.huellas.push(h)
+    true
+}
+pub fn unicas(r: Registro) -> u64 { r.huellas.len }

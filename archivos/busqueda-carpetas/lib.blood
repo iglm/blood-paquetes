@@ -1,0 +1,16 @@
+// Búsqueda en carpetas: Recorrido por niveles con límite de profundidad y conteo.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace busqueda_carpetas
+pub struct Entrada { profundidad: u64, es_carpeta: bool }
+pub struct Busqueda { entradas: Vec<Entrada> }
+pub fn nueva() -> Busqueda { Busqueda { entradas: [] } }
+pub fn registrar(mut b: Busqueda, profundidad: u64, es_carpeta: bool) { b.entradas.push(Entrada { profundidad: profundidad, es_carpeta: es_carpeta }) }
+pub fn archivos_hasta(b: Busqueda, max: u64) -> u64 {
+    let n: u64 = 0
+    let i: u64 = 0
+    while i < b.entradas.len {
+        if b.entradas[i].es_carpeta == false && b.entradas[i].profundidad <= max { n += 1 }
+        i += 1
+    }
+    n
+}

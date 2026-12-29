@@ -1,0 +1,9 @@
+namespace extensiones
+test "clases de la casa" {
+    assert clase("blood") == 1
+    assert clase("md") == 2
+    assert clase("gz") == 3
+    assert es_texto("json") == true
+    assert es_oculto(".env") == true
+    assert es_oculto("lib.blood") == false
+}

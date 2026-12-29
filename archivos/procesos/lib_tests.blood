@@ -1,0 +1,9 @@
+namespace procesos
+test "proceso colgado" {
+    let p = nuevo(42, 100)
+    assert colgado(p, 200, 50) == true
+    latir(mut p, 200)
+    assert colgado(p, 220, 50) == false
+    terminar(mut p)
+    assert colgado(p, 9999, 50) == false
+}

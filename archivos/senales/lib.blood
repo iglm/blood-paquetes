@@ -1,0 +1,8 @@
+// Señales: Señales nombradas y acción segura por defecto.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace senales
+pub fn numero(nombre: str) -> u64 {
+    if nombre == "INT" { 2 } else if nombre == "TERM" { 15 } else if nombre == "KILL" { 9 } else if nombre == "HUP" { 1 } else { 0 }
+}
+pub fn atrapable(n: u64) -> bool { n != 9 && n != 0 }
+pub fn suave(n: u64) -> bool { n == 15 || n == 2 }

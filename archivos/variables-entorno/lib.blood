@@ -1,0 +1,12 @@
+// Variables de entorno: Lectura segura de entorno con defecto y lista permitida.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace variables_entorno
+pub struct Entorno { claves: Vec<str>, valores: Vec<str> }
+pub fn nuevo() -> Entorno { Entorno { claves: [], valores: [] } }
+pub fn definir(mut e: Entorno, clave: str, valor: str) { e.claves.push(clave); e.valores.push(valor) }
+pub fn leer(e: Entorno, clave: str, defecto: str) -> str {
+    let i: u64 = 0
+    while i < e.claves.len { if e.claves[i] == clave { return e.valores[i] }; i += 1 }
+    defecto
+}
+pub fn es_secreta(clave: str) -> bool { clave == "TOKEN" || clave == "CLAVE" || clave == "SECRETO" }

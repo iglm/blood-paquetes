@@ -1,0 +1,7 @@
+// Registros rotados: Rotación de bitácora por tamaño y retención.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace registros_rotados
+pub fn debe_rotar(tamano: u64, limite: u64) -> bool { limite > 0 && tamano >= limite }
+pub fn nombre_indice(base: u64, rotacion: u64) -> u64 { base * 1000 + rotacion }
+pub fn borrar_viejo(rotacion: u64, retener: u64) -> bool { rotacion > retener }
+pub fn siguiente(rotacion: u64, retener: u64) -> u64 { if rotacion >= retener { 1 } else { rotacion + 1 } }

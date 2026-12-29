@@ -1,0 +1,13 @@
+// Configuración INI: Pares clave-valor con valor por defecto.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace config_ini
+pub struct Par { clave: str, valor: u64 }
+pub struct Config { pares: Vec<Par> }
+pub fn nueva() -> Config { Config { pares: [] } }
+pub fn poner(mut c: Config, clave: str, valor: u64) { c.pares.push(Par { clave: clave, valor: valor }) }
+pub fn obtener(c: Config, clave: str, defecto: u64) -> u64 {
+    let i: u64 = 0
+    let hallado = defecto
+    while i < c.pares.len { if c.pares[i].clave == clave { hallado = c.pares[i].valor }; i += 1 }
+    hallado
+}

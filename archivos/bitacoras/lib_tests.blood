@@ -1,0 +1,9 @@
+namespace bitacoras
+test "conteo de errores" {
+    let b = nueva()
+    registrar(mut b, 1, 100)
+    registrar(mut b, 3, 200)
+    registrar(mut b, 4, 300)
+    assert errores(b) == 2
+    assert ultima_marca(b) == 300
+}

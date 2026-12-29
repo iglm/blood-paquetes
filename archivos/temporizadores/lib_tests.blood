@@ -1,0 +1,8 @@
+namespace temporizadores
+test "espera de cuota" {
+    let t = nuevo(100, 60)
+    assert restante(t, 130) == 30
+    assert vencido(t, 160) == true
+    cancelar(mut t)
+    assert vencido(t, 999) == false
+}
