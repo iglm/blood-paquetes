@@ -1,0 +1,5 @@
+// secretos-enmascarados: Enmascarado de secretos
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de secretos-enmascarados, devolver resultado o error exacto
+}

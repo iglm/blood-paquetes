@@ -1,0 +1,5 @@
+// contrasenas-hash: Hash de contraseñas con sal
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de contrasenas-hash, devolver resultado o error exacto
+}

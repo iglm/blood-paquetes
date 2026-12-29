@@ -1,0 +1,5 @@
+// comparacion-constante: Comparación en tiempo constante
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de comparacion-constante, devolver resultado o error exacto
+}

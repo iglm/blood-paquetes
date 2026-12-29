@@ -1,0 +1,5 @@
+// lista-blanca: Listas blancas de valores
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de lista-blanca, devolver resultado o error exacto
+}

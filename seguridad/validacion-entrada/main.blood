@@ -1,0 +1,5 @@
+// validacion-entrada: Validación de entradas con tipos y rangos
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de validacion-entrada, devolver resultado o error exacto
+}

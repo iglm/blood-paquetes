@@ -1,0 +1,5 @@
+// compuerta-aprobacion: Compuerta de aprobación humana
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de compuerta-aprobacion, devolver resultado o error exacto
+}

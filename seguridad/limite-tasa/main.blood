@@ -1,0 +1,5 @@
+// limite-tasa: Límite de tasa ventana deslizante
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de limite-tasa, devolver resultado o error exacto
+}

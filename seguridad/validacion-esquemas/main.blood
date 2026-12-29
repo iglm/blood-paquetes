@@ -1,0 +1,5 @@
+// validacion-esquemas: Validación de esquemas JSON
+// PSEUDOCODIGO BLOOD, NO COMPILADO: sin binario Blood en esta cuenta.
+fn principal(entrada) -> resultado {
+  // validar, aplicar la regla de validacion-esquemas, devolver resultado o error exacto
+}
