@@ -1,0 +1,34 @@
+namespace datos_csv
+
+test "parse plain and quoted fields" {
+    let rows: Vec<Vec<str>> = parse("nombre,kg\ncafe,12.5\n")?
+    assert rows.len() == 2
+    assert rows[1][0] == "cafe"
+    assert rows[1][1] == "12.5"
+    let quoted: Vec<Vec<str>> = parse("a,\"b,c\",\"d\"\"e\"\r\nf,g,h")?
+    assert quoted[0][1] == "b,c"
+    assert quoted[0][2] == "d\"e"
+    assert quoted[1][2] == "h"
+}
+
+test "write quotes only when needed and round-trips" {
+    let text: str = write([["a", "b,c"], ["d\"e", "f"]])
+    assert text == "a,\"b,c\"\n\"d\"\"e\",f\n"
+    let rows: Vec<Vec<str>> = parse(text)?
+    assert rows[0][1] == "b,c"
+    assert rows[1][0] == "d\"e"
+}
+
+test "unterminated quote fails" {
+    let bad: bool = false
+    try {
+        let rows: Vec<Vec<str>> = parse("a,\"b")?
+        assert rows.len() == 99
+    } catch {
+        Error.UnterminatedQuote { .. } => {
+            bad = true
+        }
+        _ => ?
+    }
+    assert bad
+}

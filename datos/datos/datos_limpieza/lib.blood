@@ -1,0 +1,100 @@
+namespace datos_limpieza
+
+pub fn trim_cells(rows: [Vec<str>]) -> Vec<Vec<str>> {
+    let out: Vec<Vec<str>> = []
+    for r in 0..rows.len() {
+        let row: Vec<str> = []
+        for c in 0..rows[r].len() {
+            row.push(rows[r][c].trim())
+        }
+        out.push(row)
+    }
+    out
+}
+
+/// Drops rows where every cell is empty after trimming.
+pub fn drop_empty_rows(rows: [Vec<str>]) -> Vec<Vec<str>> {
+    let out: Vec<Vec<str>> = []
+    for r in 0..rows.len() {
+        let has_value: bool = false
+        for c in 0..rows[r].len() {
+            if rows[r][c].trim().len() > 0 {
+                has_value = true
+            }
+        }
+        if has_value {
+            out.push(rows[r].clone())
+        }
+    }
+    out
+}
+
+pub fn dedupe_numbers(xs: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        if !out.contains(xs[i]) {
+            out.push(xs[i])
+        }
+    }
+    out
+}
+
+/// Replaces missing entries with the mean of the present ones;
+/// an all-missing input becomes zeros.
+pub fn fill_missing_mean(xs: [Option<f64>]) -> Vec<f64> {
+    let total: f64 = 0.0
+    let present: u64 = 0
+    for i in 0..xs.len() {
+        if xs[i] is .Some(value) {
+            total += value
+            present += 1
+        }
+    }
+    let fill: f64 = if present == 0 { 0.0 } else { total / present.to_f64() }
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        out.push(xs[i] ?? fill)
+    }
+    out
+}
+
+pub fn clamp_values(xs: [f64], lo: f64, hi: f64) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        out.push(std.f64.clamp(xs[i], lo, hi))
+    }
+    out
+}
+
+priv fn percentile_sorted(sorted: [f64], p: f64) -> f64 {
+    if sorted.len() == 1 {
+        return sorted[0]
+    }
+    let rank: f64 = p / 100.0 * (sorted.len() - 1).to_f64()
+    let low: u64 = std.f64.floor(rank).to_u64()
+    let high: u64 = std.f64.ceil(rank).to_u64()
+    if low == high {
+        return sorted[low]
+    }
+    let fraction: f64 = rank - low.to_f64()
+    sorted[low] + fraction * (sorted[high] - sorted[low])
+}
+
+/// Keeps values inside [Q1 - 1.5 IQR, Q3 + 1.5 IQR], in order.
+pub fn remove_outliers_iqr(xs: [f64]) -> Vec<f64> {
+    if xs.len() == 0 {
+        return []
+    }
+    let sorted: Vec<f64> = xs.to_vec()
+    sorted.sort()
+    let q1: f64 = percentile_sorted(sorted, 25.0)
+    let q3: f64 = percentile_sorted(sorted, 75.0)
+    let margin: f64 = 1.5 * (q3 - q1)
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        if xs[i] >= q1 - margin && xs[i] <= q3 + margin {
+            out.push(xs[i])
+        }
+    }
+    out
+}

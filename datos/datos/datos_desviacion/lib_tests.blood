@@ -1,0 +1,15 @@
+namespace datos_desviacion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "classic population example" {
+    let xs: Vec<f64> = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]
+    assert variance_population(xs)? == 4.0
+    assert stddev_population(xs)? == 2.0
+    assert close(variance_sample(xs)?, 4.571428571428571)
+    assert close(mean_absolute_deviation(xs)?, 1.5)
+    assert range(xs)? == 7.0
+    assert close(coefficient_of_variation(xs)?, 0.4)
+}

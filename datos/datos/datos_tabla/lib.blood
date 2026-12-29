@@ -1,0 +1,82 @@
+namespace datos_tabla
+
+@derive(Copy)
+pub enum Error {
+    MissingColumn
+    RaggedRow { at: u64 }
+}
+
+pub fn column_index(headers: [str], name: str) -> Option<u64> {
+    for i in 0..headers.len() {
+        if headers[i] == name {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+/// Extracts one column by header name, in row order.
+pub fn column(headers: [str], rows: [Vec<str>], name: str) -> Vec<str> fails { Error } {
+    let index: u64 = column_index(headers, name) ?? fail .MissingColumn
+    let out: Vec<str> = []
+    for r in 0..rows.len() {
+        if index >= rows[r].len() {
+            fail .RaggedRow { at: r }
+        }
+        out.push(rows[r][index].clone())
+    }
+    out
+}
+
+/// Keeps only the named columns, in the order requested.
+pub fn select_columns(headers: [str], rows: [Vec<str>], names: [str]) -> Vec<Vec<str>> fails { Error } {
+    let indexes: Vec<u64> = []
+    for i in 0..names.len() {
+        indexes.push(column_index(headers, names[i]) ?? fail .MissingColumn)
+    }
+    let out: Vec<Vec<str>> = []
+    out.push(names.to_vec())
+    for r in 0..rows.len() {
+        let row: Vec<str> = []
+        for c in 0..indexes.len() {
+            if indexes[c] >= rows[r].len() {
+                fail .RaggedRow { at: r }
+            }
+            row.push(rows[r][indexes[c]].clone())
+        }
+        out.push(row)
+    }
+    out
+}
+
+/// Transposes a rectangular grid; ragged rows are padded with "".
+pub fn transpose(rows: [Vec<str>]) -> Vec<Vec<str>> {
+    let width: u64 = 0
+    for r in 0..rows.len() {
+        if rows[r].len() > width {
+            width = rows[r].len()
+        }
+    }
+    let out: Vec<Vec<str>> = []
+    for c in 0..width {
+        let column_out: Vec<str> = []
+        for r in 0..rows.len() {
+            if c < rows[r].len() {
+                column_out.push(rows[r][c].clone())
+            } else {
+                column_out.push("")
+            }
+        }
+        out.push(column_out)
+    }
+    out
+}
+
+pub fn head(rows: [Vec<str>], n: u64) -> Vec<Vec<str>> {
+    let limit: u64 = if n < rows.len() { n } else { rows.len() }
+    let out: Vec<Vec<str>> = []
+    for r in 0..limit {
+        out.push(rows[r].clone())
+    }
+    out
+}

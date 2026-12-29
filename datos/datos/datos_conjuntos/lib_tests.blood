@@ -1,0 +1,23 @@
+namespace datos_conjuntos
+
+test "set operations preserve order" {
+    assert union(["a", "b"], ["b", "c"]) == ["a", "b", "c"]
+    assert intersection(["a", "b", "c"], ["b", "d"]) == ["b"]
+    assert difference(["a", "b", "c"], ["b"]) == ["a", "c"]
+    assert symmetric_difference(["a", "b"], ["b", "c"]) == ["a", "c"]
+    assert is_subset(["a", "b"], ["a", "b", "c"])
+    assert !is_subset(["a", "z"], ["a", "b"])
+}
+
+test "ordered dict keeps insertion order on update" {
+    let dict: OrderedDict = OrderedDict.new()
+    set(mut dict, "cafe", 12.5)
+    set(mut dict, "platano", 30.0)
+    set(mut dict, "cafe", 13.0)
+    assert keys(dict) == ["cafe", "platano"]
+    assert get(dict, "cafe") == .Some(13.0)
+    assert len(dict) == 2
+    assert remove(mut dict, "cafe")
+    assert keys(dict) == ["platano"]
+    assert get(dict, "cafe") == .None
+}

@@ -1,0 +1,90 @@
+namespace datos_desviacion
+
+@derive(Copy)
+pub enum Error {
+    Empty
+    TooFew
+    ZeroMean
+}
+
+priv fn mean(xs: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+    }
+    total / xs.len().to_f64()
+}
+
+priv fn squared_deviation_sum(xs: [f64]) -> f64 {
+    let center: f64 = mean(xs)
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        let delta: f64 = xs[i] - center
+        total += delta * delta
+    }
+    total
+}
+
+pub fn variance_population(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    squared_deviation_sum(xs) / xs.len().to_f64()
+}
+
+/// Sample variance with the n-1 denominator.
+pub fn variance_sample(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() < 2 {
+        fail .TooFew
+    }
+    squared_deviation_sum(xs) / (xs.len() - 1).to_f64()
+}
+
+pub fn stddev_population(xs: [f64]) -> f64 fails { Error } {
+    std.f64.sqrt(variance_population(xs)?)
+}
+
+pub fn stddev_sample(xs: [f64]) -> f64 fails { Error } {
+    std.f64.sqrt(variance_sample(xs)?)
+}
+
+pub fn mean_absolute_deviation(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let center: f64 = mean(xs)
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += std.f64.abs(xs[i] - center)
+    }
+    total / xs.len().to_f64()
+}
+
+pub fn range(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let lo: f64 = xs[0]
+    let hi: f64 = xs[0]
+    for i in 1..xs.len() {
+        if xs[i] < lo {
+            lo = xs[i]
+        }
+        if xs[i] > hi {
+            hi = xs[i]
+        }
+    }
+    hi - lo
+}
+
+/// Population stddev divided by the mean.
+pub fn coefficient_of_variation(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let center: f64 = mean(xs)
+    if center == 0.0 {
+        fail .ZeroMean
+    }
+    stddev_population(xs)? / center
+}

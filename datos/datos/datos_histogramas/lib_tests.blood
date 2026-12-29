@@ -1,0 +1,11 @@
+namespace datos_histogramas
+
+test "equal width bins include the maximum" {
+    let h: Histogram = histogram([0.0, 1.0, 2.0, 3.0], 2)?
+    assert h.edges == [0.0, 1.5, 3.0]
+    assert h.counts == [2, 2]
+    assert h.bin_width == 1.5
+    assert relative_frequencies(h) == [0.5, 0.5]
+    let flat: Histogram = histogram([5.0, 5.0], 1)?
+    assert flat.counts == [2]
+}

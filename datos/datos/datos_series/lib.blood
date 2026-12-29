@@ -1,0 +1,76 @@
+namespace datos_series
+
+@derive(Copy)
+pub enum Error {
+    ZeroWindow
+    WindowTooLarge
+    ZeroPrevious
+    BadAlpha
+}
+
+/// Trailing moving average; output length is n - window + 1.
+pub fn moving_average(xs: [f64], window: u64) -> Vec<f64> fails { Error } {
+    if window == 0 {
+        fail .ZeroWindow
+    }
+    if window > xs.len() {
+        fail .WindowTooLarge
+    }
+    let out: Vec<f64> = []
+    for start in 0..xs.len() - window + 1 {
+        let total: f64 = 0.0
+        for i in 0..window {
+            total += xs[start + i]
+        }
+        out.push(total / window.to_f64())
+    }
+    out
+}
+
+pub fn differences(xs: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 1..xs.len() {
+        out.push(xs[i] - xs[i - 1])
+    }
+    out
+}
+
+/// Fractional change from the previous value (0.1 means +10%).
+pub fn percent_changes(xs: [f64]) -> Vec<f64> fails { Error } {
+    let out: Vec<f64> = []
+    for i in 1..xs.len() {
+        if xs[i - 1] == 0.0 {
+            fail .ZeroPrevious
+        }
+        out.push((xs[i] - xs[i - 1]) / xs[i - 1])
+    }
+    out
+}
+
+pub fn cumulative_sum(xs: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+        out.push(total)
+    }
+    out
+}
+
+/// Simple exponential smoothing seeded with the first value.
+pub fn exponential_smoothing(xs: [f64], alpha: f64) -> Vec<f64> fails { Error } {
+    if alpha <= 0.0 || alpha > 1.0 {
+        fail .BadAlpha
+    }
+    let out: Vec<f64> = []
+    if xs.len() == 0 {
+        return out
+    }
+    let level: f64 = xs[0]
+    out.push(level)
+    for i in 1..xs.len() {
+        level = alpha * xs[i] + (1.0 - alpha) * level
+        out.push(level)
+    }
+    out
+}

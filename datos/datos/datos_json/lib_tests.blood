@@ -1,0 +1,29 @@
+namespace datos_json
+
+test "parse object list and scalars" {
+    let value: Value = parse("{\"kg\": 12.5, \"ok\": true, \"tags\": [\"a\", null]}")?
+    assert len(value) == 3
+    let list: Value = parse("[1.5, -2.25, \"x\\ny\"]")?
+    assert len(list) == 3
+    assert as_number(parse("3.5")?) == .Some(3.5)
+    assert as_text(parse("\"cafe\"")?) == .Some("cafe")
+}
+
+test "encode round-trips compactly" {
+    let value: Value = parse("{\"a\":[1.5,true,null],\"b\":\"x\"}")?
+    assert encode(value) == "{\"a\":[1.5,true,null],\"b\":\"x\"}"
+}
+
+test "trailing text and bad input fail" {
+    let trailing: bool = false
+    try {
+        let value: Value = parse("{} extra")?
+        assert len(value) == 99
+    } catch {
+        Error.Trailing { .. } => {
+            trailing = true
+        }
+        _ => ?
+    }
+    assert trailing
+}

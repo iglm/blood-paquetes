@@ -1,0 +1,73 @@
+namespace datos_promedios
+
+@derive(Copy)
+pub enum Error {
+    Empty
+    LengthMismatch
+    NonPositive
+    ZeroWeight
+}
+
+pub fn sum(xs: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+    }
+    total
+}
+
+pub fn mean(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    sum(xs) / xs.len().to_f64()
+}
+
+pub fn weighted_mean(xs: [f64], weights: [f64]) -> f64 fails { Error } {
+    if xs.len() != weights.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let weighted: f64 = 0.0
+    let weight_total: f64 = 0.0
+    for i in 0..xs.len() {
+        weighted += xs[i] * weights[i]
+        weight_total += weights[i]
+    }
+    if weight_total == 0.0 {
+        fail .ZeroWeight
+    }
+    weighted / weight_total
+}
+
+/// Harmonic mean; every value must be positive.
+pub fn harmonic_mean(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let reciprocal_sum: f64 = 0.0
+    for i in 0..xs.len() {
+        if xs[i] <= 0.0 {
+            fail .NonPositive
+        }
+        reciprocal_sum += 1.0 / xs[i]
+    }
+    xs.len().to_f64() / reciprocal_sum
+}
+
+/// Geometric mean via the mean of logarithms; values must be positive.
+pub fn geometric_mean(xs: [f64]) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    let log_sum: f64 = 0.0
+    for i in 0..xs.len() {
+        if xs[i] <= 0.0 {
+            fail .NonPositive
+        }
+        log_sum += std.f64.ln(xs[i])
+    }
+    std.f64.exp(log_sum / xs.len().to_f64())
+}

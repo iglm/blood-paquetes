@@ -1,0 +1,47 @@
+namespace datos_agrupaciones
+
+@derive(Copy)
+pub enum Error {
+    LengthMismatch
+}
+
+pub struct Group {
+    pub key: str
+    pub count: u64
+    pub total: f64
+    pub mean: f64
+}
+
+/// Groups values by key in first-appearance order.
+pub fn group_values(keys: [str], values: [f64]) -> Vec<Group> fails { Error } {
+    if keys.len() != values.len() {
+        fail .LengthMismatch
+    }
+    let groups: Vec<Group> = []
+    for i in 0..keys.len() {
+        let found: u64 = groups.len()
+        for g in 0..groups.len() {
+            if groups[g].key == keys[i] {
+                found = g
+            }
+        }
+        if found == groups.len() {
+            groups.push(Group { key: keys[i].clone(), count: 1, total: values[i], mean: values[i] })
+        } else {
+            groups[found].count += 1
+            groups[found].total += values[i]
+            groups[found].mean = groups[found].total / groups[found].count.to_f64()
+        }
+    }
+    groups
+}
+
+pub fn group_count(keys: [str]) -> Vec<Group> {
+    let ones: Vec<f64> = []
+    for i in 0..keys.len() {
+        ones.push(1.0)
+    }
+    group_values(keys, ones) catch {
+        Error.LengthMismatch => []
+    }
+}

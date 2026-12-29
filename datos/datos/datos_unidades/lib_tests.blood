@@ -1,0 +1,16 @@
+namespace datos_unidades
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "exact conversion factors" {
+    assert convert_length(1.0, .Kilometer, .Meter) == 1000.0
+    assert close(convert_length(1.0, .Inch, .Millimeter), 25.4)
+    assert close(convert_length(1.0, .Mile, .Kilometer), 1.609344)
+    assert close(convert_mass(1.0, .Pound, .Kilogram), 0.45359237)
+    assert close(convert_area(1.0, .Hectare, .Acre), 2.471053814671653)
+    assert celsius_to_fahrenheit(100.0) == 212.0
+    assert fahrenheit_to_celsius(32.0) == 0.0
+    assert close(celsius_to_kelvin(0.0), 273.15)
+}

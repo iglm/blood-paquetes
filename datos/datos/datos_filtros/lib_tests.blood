@@ -1,0 +1,14 @@
+namespace datos_filtros
+
+test "row conditions numeric and text" {
+    let rows: Vec<Vec<str>> = [["cafe", "12.5"], ["platano", "30"], ["cafe", "x"]]
+    assert count_rows(rows, 1, .GreaterThan(20.0)) == 1
+    assert count_rows(rows, 0, .EqualText("cafe")) == 2
+    assert count_rows(rows, 0, .ContainsText("lat")) == 1
+    assert filter_rows(rows, 1, .LessThan(20.0))[0][0] == "cafe"
+}
+
+test "number filters keep order" {
+    assert above([1.0, 5.0, 3.0], 2.0) == [5.0, 3.0]
+    assert between([1.0, 2.0, 3.0, 4.0], 2.0, 3.0) == [2.0, 3.0]
+}

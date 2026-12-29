@@ -1,0 +1,75 @@
+namespace datos_vectores
+
+@derive(Copy)
+pub enum Error {
+    LengthMismatch
+    ZeroVector
+}
+
+priv fn check_pair(a: [f64], b: [f64]) fails { Error } {
+    if a.len() != b.len() {
+        fail .LengthMismatch
+    }
+}
+
+pub fn add(a: [f64], b: [f64]) -> Vec<f64> fails { Error } {
+    check_pair(a, b)?
+    let out: Vec<f64> = []
+    for i in 0..a.len() {
+        out.push(a[i] + b[i])
+    }
+    out
+}
+
+pub fn subtract(a: [f64], b: [f64]) -> Vec<f64> fails { Error } {
+    check_pair(a, b)?
+    let out: Vec<f64> = []
+    for i in 0..a.len() {
+        out.push(a[i] - b[i])
+    }
+    out
+}
+
+pub fn scale(a: [f64], factor: f64) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..a.len() {
+        out.push(a[i] * factor)
+    }
+    out
+}
+
+pub fn dot(a: [f64], b: [f64]) -> f64 fails { Error } {
+    check_pair(a, b)?
+    let total: f64 = 0.0
+    for i in 0..a.len() {
+        total += a[i] * b[i]
+    }
+    total
+}
+
+pub fn norm(a: [f64]) -> f64 {
+    std.f64.sqrt(dot(a, a) catch {
+        Error.LengthMismatch => 0.0
+        Error.ZeroVector => 0.0
+    })
+}
+
+pub fn normalize(a: [f64]) -> Vec<f64> fails { Error } {
+    let length: f64 = norm(a)
+    if length == 0.0 {
+        fail .ZeroVector
+    }
+    scale(a, 1.0 / length)
+}
+
+pub fn distance(a: [f64], b: [f64]) -> f64 fails { Error } {
+    norm(subtract(a, b)?)
+}
+
+pub fn cosine_similarity(a: [f64], b: [f64]) -> f64 fails { Error } {
+    let denominator: f64 = norm(a) * norm(b)
+    if denominator == 0.0 {
+        fail .ZeroVector
+    }
+    dot(a, b)? / denominator
+}

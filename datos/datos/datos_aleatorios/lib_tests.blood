@@ -1,0 +1,29 @@
+namespace datos_aleatorios
+
+test "same seed same sequence" {
+    let first: Rng = Rng.new(42)
+    let second: Rng = Rng.new(42)
+    assert next_u64(mut first) == next_u64(mut second)
+    assert next_u64(mut first) == next_u64(mut second)
+    let rng: Rng = Rng.new(7)
+    for i in 0..20 {
+        let value: f64 = next_f64(mut rng)
+        assert value >= 0.0 && value < 1.0
+    }
+    let ranged: Rng = Rng.new(9)
+    for i in 0..20 {
+        let value: i64 = next_range(mut ranged, 1, 6)?
+        assert value >= 1 && value <= 6
+    }
+}
+
+test "shuffle sample and systematic sample" {
+    let shuffled: Vec<f64> = shuffle_numbers([1.0, 2.0, 3.0, 4.0, 5.0], 42)
+    assert shuffled.len() == 5
+    let sorted: Vec<f64> = shuffled.clone()
+    sorted.sort()
+    assert sorted == [1.0, 2.0, 3.0, 4.0, 5.0]
+    assert shuffle_numbers([1.0, 2.0, 3.0], 42) == shuffle_numbers([1.0, 2.0, 3.0], 42)
+    assert sample_numbers([1.0, 2.0, 3.0, 4.0], 2, 42)?.len() == 2
+    assert systematic_sample([10.0, 20.0, 30.0, 40.0, 50.0], 2, 1)? == [20.0, 40.0]
+}

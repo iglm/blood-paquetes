@@ -1,0 +1,50 @@
+namespace datos_percentiles
+
+@derive(Copy)
+pub enum Error {
+    Empty
+    OutOfRange
+}
+
+@derive(Copy)
+pub struct Quartiles {
+    pub q1: f64
+    pub median: f64
+    pub q3: f64
+}
+
+/// Percentile p in [0, 100] with linear interpolation between
+/// closest ranks: rank = p/100 * (n - 1).
+pub fn percentile(xs: [f64], p: f64) -> f64 fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    if p < 0.0 || p > 100.0 {
+        fail .OutOfRange
+    }
+    let sorted: Vec<f64> = xs.to_vec()
+    sorted.sort()
+    if sorted.len() == 1 {
+        return sorted[0]
+    }
+    let rank: f64 = p / 100.0 * (sorted.len() - 1).to_f64()
+    let low: u64 = std.f64.floor(rank).to_u64()
+    let high: u64 = std.f64.ceil(rank).to_u64()
+    if low == high {
+        return sorted[low]
+    }
+    let fraction: f64 = rank - low.to_f64()
+    sorted[low] + fraction * (sorted[high] - sorted[low])
+}
+
+pub fn quartiles(xs: [f64]) -> Quartiles fails { Error } {
+    Quartiles {
+        q1: percentile(xs, 25.0)?
+        median: percentile(xs, 50.0)?
+        q3: percentile(xs, 75.0)?
+    }
+}
+
+pub fn iqr(xs: [f64]) -> f64 fails { Error } {
+    percentile(xs, 75.0)? - percentile(xs, 25.0)?
+}

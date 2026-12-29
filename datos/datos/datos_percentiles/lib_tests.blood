@@ -1,0 +1,18 @@
+namespace datos_percentiles
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000000001
+}
+
+test "percentile linear interpolation" {
+    let xs: Vec<f64> = [1.0, 2.0, 3.0, 4.0]
+    assert percentile(xs, 0.0)? == 1.0
+    assert percentile(xs, 50.0)? == 2.5
+    assert percentile(xs, 100.0)? == 4.0
+    assert close(percentile(xs, 25.0)?, 1.75)
+    assert close(iqr(xs)?, 1.5)
+    let q: Quartiles = quartiles([1.0, 2.0, 3.0, 4.0, 5.0])?
+    assert q.q1 == 2.0
+    assert q.median == 3.0
+    assert q.q3 == 4.0
+}

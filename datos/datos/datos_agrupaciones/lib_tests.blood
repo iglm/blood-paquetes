@@ -1,0 +1,17 @@
+namespace datos_agrupaciones
+
+test "groups keep first appearance order with mean" {
+    let groups: Vec<Group> = group_values(["cafe", "platano", "cafe"], [10.0, 30.0, 20.0])?
+    assert groups.len() == 2
+    assert groups[0].key == "cafe"
+    assert groups[0].count == 2
+    assert groups[0].total == 30.0
+    assert groups[0].mean == 15.0
+    assert groups[1].mean == 30.0
+}
+
+test "group count" {
+    let groups: Vec<Group> = group_count(["a", "a", "b"])
+    assert groups[0].count == 2
+    assert groups[1].count == 1
+}

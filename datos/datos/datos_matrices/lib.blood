@@ -1,0 +1,114 @@
+namespace datos_matrices
+
+@derive(Copy)
+pub enum Error {
+    Empty
+    Ragged
+    ShapeMismatch
+}
+
+@derive(Copy)
+pub struct Shape {
+    pub rows: u64
+    pub columns: u64
+}
+
+pub fn shape(matrix: [Vec<f64>]) -> Shape fails { Error } {
+    if matrix.len() == 0 {
+        fail .Empty
+    }
+    let columns: u64 = matrix[0].len()
+    if columns == 0 {
+        fail .Empty
+    }
+    for r in 1..matrix.len() {
+        if matrix[r].len() != columns {
+            fail .Ragged
+        }
+    }
+    Shape { rows: matrix.len(), columns: columns }
+}
+
+pub fn add(a: [Vec<f64>], b: [Vec<f64>]) -> Vec<Vec<f64>> fails { Error } {
+    let shape_a: Shape = shape(a)?
+    let shape_b: Shape = shape(b)?
+    if shape_a.rows != shape_b.rows || shape_a.columns != shape_b.columns {
+        fail .ShapeMismatch
+    }
+    let out: Vec<Vec<f64>> = []
+    for r in 0..shape_a.rows {
+        let row: Vec<f64> = []
+        for c in 0..shape_a.columns {
+            row.push(a[r][c] + b[r][c])
+        }
+        out.push(row)
+    }
+    out
+}
+
+pub fn scale(matrix: [Vec<f64>], factor: f64) -> Vec<Vec<f64>> fails { Error } {
+    let checked: Shape = shape(matrix)?
+    let out: Vec<Vec<f64>> = []
+    for r in 0..checked.rows {
+        let row: Vec<f64> = []
+        for c in 0..checked.columns {
+            row.push(matrix[r][c] * factor)
+        }
+        out.push(row)
+    }
+    out
+}
+
+pub fn transpose(matrix: [Vec<f64>]) -> Vec<Vec<f64>> fails { Error } {
+    let checked: Shape = shape(matrix)?
+    let out: Vec<Vec<f64>> = []
+    for c in 0..checked.columns {
+        let row: Vec<f64> = []
+        for r in 0..checked.rows {
+            row.push(matrix[r][c])
+        }
+        out.push(row)
+    }
+    out
+}
+
+pub fn multiply(a: [Vec<f64>], b: [Vec<f64>]) -> Vec<Vec<f64>> fails { Error } {
+    let shape_a: Shape = shape(a)?
+    let shape_b: Shape = shape(b)?
+    if shape_a.columns != shape_b.rows {
+        fail .ShapeMismatch
+    }
+    let out: Vec<Vec<f64>> = []
+    for r in 0..shape_a.rows {
+        let row: Vec<f64> = []
+        for c in 0..shape_b.columns {
+            let total: f64 = 0.0
+            for k in 0..shape_a.columns {
+                total += a[r][k] * b[k][c]
+            }
+            row.push(total)
+        }
+        out.push(row)
+    }
+    out
+}
+
+pub fn identity(n: u64) -> Vec<Vec<f64>> {
+    let out: Vec<Vec<f64>> = []
+    for r in 0..n {
+        let row: Vec<f64> = []
+        for c in 0..n {
+            row.push(if r == c { 1.0 } else { 0.0 })
+        }
+        out.push(row)
+    }
+    out
+}
+
+pub fn determinant_2x2(matrix: [Vec<f64>]) -> f64 fails { Error } {
+    let checked: Shape = shape(matrix)?
+    if checked.rows != 2 || checked.columns != 2 {
+        fail .ShapeMismatch
+    }
+    matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+}

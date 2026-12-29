@@ -1,0 +1,65 @@
+namespace datos_histogramas
+
+@derive(Copy)
+pub enum Error {
+    Empty
+    ZeroBins
+}
+
+pub struct Histogram {
+    pub edges: Vec<f64>
+    pub counts: Vec<u64>
+    pub bin_width: f64
+}
+
+/// Equal-width bins from min to max; the maximum falls in the
+/// last bin. Constant data gets width 1 centred on the value.
+pub fn histogram(xs: [f64], bins: u64) -> Histogram fails { Error } {
+    if xs.len() == 0 {
+        fail .Empty
+    }
+    if bins == 0 {
+        fail .ZeroBins
+    }
+    let lo: f64 = xs[0]
+    let hi: f64 = xs[0]
+    for i in 1..xs.len() {
+        if xs[i] < lo {
+            lo = xs[i]
+        }
+        if xs[i] > hi {
+            hi = xs[i]
+        }
+    }
+    let width: f64 = if hi == lo { 1.0 } else { (hi - lo) / bins.to_f64() }
+    let start: f64 = if hi == lo { lo - 0.5 } else { lo }
+    let edges: Vec<f64> = []
+    for b in 0..bins + 1 {
+        edges.push(start + width * b.to_f64())
+    }
+    let counts: Vec<u64> = Vec.filled(bins, 0)
+    for i in 0..xs.len() {
+        let index: u64 = std.f64.floor((xs[i] - start) / width).to_u64()
+        if index >= bins {
+            index = bins - 1
+        }
+        counts[index] += 1
+    }
+    Histogram { edges: edges, counts: counts, bin_width: width }
+}
+
+pub fn relative_frequencies(histogram_value: Histogram) -> Vec<f64> {
+    let total: u64 = 0
+    for i in 0..histogram_value.counts.len() {
+        total += histogram_value.counts[i]
+    }
+    let out: Vec<f64> = []
+    for i in 0..histogram_value.counts.len() {
+        if total == 0 {
+            out.push(0.0)
+        } else {
+            out.push(histogram_value.counts[i].to_f64() / total.to_f64())
+        }
+    }
+    out
+}

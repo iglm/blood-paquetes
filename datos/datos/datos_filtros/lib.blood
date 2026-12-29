@@ -1,0 +1,70 @@
+namespace datos_filtros
+
+pub enum Condition {
+    GreaterThan(f64)
+    LessThan(f64)
+    EqualNumber(f64)
+    EqualText(str)
+    ContainsText(str)
+}
+
+priv fn cell_matches(cell: str, condition: Condition) -> bool {
+    match condition {
+        .EqualText(want) => cell == want
+        .ContainsText(want) => cell.contains(want)
+        .GreaterThan(limit) => {
+            let value: f64 = std.num.parse_f64(cell.trim()) catch {
+                std.Malformed { .. } => return false
+            }
+            value > limit
+        }
+        .LessThan(limit) => {
+            let value: f64 = std.num.parse_f64(cell.trim()) catch {
+                std.Malformed { .. } => return false
+            }
+            value < limit
+        }
+        .EqualNumber(want) => {
+            let value: f64 = std.num.parse_f64(cell.trim()) catch {
+                std.Malformed { .. } => return false
+            }
+            value == want
+        }
+    }
+}
+
+/// Keeps rows whose cell at `column` matches; short rows are dropped.
+pub fn filter_rows(rows: [Vec<str>], column: u64, condition: Condition) -> Vec<Vec<str>> {
+    let out: Vec<Vec<str>> = []
+    for r in 0..rows.len() {
+        if column < rows[r].len() && cell_matches(rows[r][column], condition) {
+            out.push(rows[r].clone())
+        }
+    }
+    out
+}
+
+pub fn count_rows(rows: [Vec<str>], column: u64, condition: Condition) -> u64 {
+    filter_rows(rows, column, condition).len()
+}
+
+pub fn above(xs: [f64], threshold: f64) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        if xs[i] > threshold {
+            out.push(xs[i])
+        }
+    }
+    out
+}
+
+/// Inclusive range filter.
+pub fn between(xs: [f64], lo: f64, hi: f64) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        if xs[i] >= lo && xs[i] <= hi {
+            out.push(xs[i])
+        }
+    }
+    out
+}

@@ -1,0 +1,12 @@
+namespace datos_mediana
+
+test "median odd and even" {
+    assert median([3.0, 1.0, 2.0])? == 2.0
+    assert median([1.0, 2.0, 3.0, 4.0])? == 2.5
+}
+
+test "mode tie breaks to smallest and midrange" {
+    assert mode([2.0, 1.0, 2.0, 1.0, 3.0])? == 1.0
+    assert mode([5.0, 5.0, 1.0])? == 5.0
+    assert midrange([2.0, 10.0, 4.0])? == 6.0
+}

@@ -1,0 +1,83 @@
+namespace datos_aleatorios
+
+@derive(Copy)
+pub enum Error {
+    BadRange
+    SampleTooLarge
+}
+
+/// Deterministic xorshift64 generator. Same seed, same sequence.
+/// Not suitable for cryptography or gambling.
+@derive(Copy)
+pub struct Rng {
+    priv state: u64
+}
+
+pub fn Rng.new(seed: u64) -> Rng {
+    Rng { state: if seed == 0 { 88172645463325252 } else { seed } }
+}
+
+pub fn next_u64(mut rng: Rng) -> u64 {
+    let x: u64 = rng.state
+    x ^= x << 13
+    x ^= x >> 7
+    x ^= x << 17
+    rng.state = x
+    x
+}
+
+/// Uniform float in [0, 1) with 53 random bits.
+pub fn next_f64(mut rng: Rng) -> f64 {
+    (next_u64(mut rng) >> 11).to_f64() / 9007199254740992.0
+}
+
+/// Uniform integer in [lo, hi], both ends included.
+pub fn next_range(mut rng: Rng, lo: i64, hi: i64) -> i64 fails { Error } {
+    if hi < lo {
+        fail .BadRange
+    }
+    let span: u64 = (hi - lo).to_u64() + 1
+    lo + (next_u64(mut rng) % span).to_i64()
+}
+
+/// Fisher-Yates shuffle driven by the seeded generator.
+pub fn shuffle_numbers(xs: [f64], seed: u64) -> Vec<f64> {
+    let out: Vec<f64> = xs.to_vec()
+    let rng: Rng = Rng.new(seed)
+    let i: u64 = out.len()
+    while i > 1 {
+        i -= 1
+        let j: u64 = next_u64(mut rng) % (i + 1)
+        let held: f64 = out[i]
+        out[i] = out[j]
+        out[j] = held
+    }
+    out
+}
+
+/// Sample without replacement: first k of the seeded shuffle.
+pub fn sample_numbers(xs: [f64], k: u64, seed: u64) -> Vec<f64> fails { Error } {
+    if k > xs.len() {
+        fail .SampleTooLarge
+    }
+    let shuffled: Vec<f64> = shuffle_numbers(xs, seed)
+    let out: Vec<f64> = []
+    for i in 0..k {
+        out.push(shuffled[i])
+    }
+    out
+}
+
+/// Systematic sample: every step-th element starting at start.
+pub fn systematic_sample(xs: [f64], step: u64, start: u64) -> Vec<f64> fails { Error } {
+    if step == 0 {
+        fail .BadRange
+    }
+    let out: Vec<f64> = []
+    let i: u64 = start
+    while i < xs.len() {
+        out.push(xs[i])
+        i += step
+    }
+    out
+}

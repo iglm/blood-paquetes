@@ -1,0 +1,13 @@
+namespace datos_limpieza
+
+test "trim drop dedupe fill clamp" {
+    assert trim_cells([[" a ", " b"]]) == [["a", "b"]]
+    assert drop_empty_rows([["", " "], ["x", ""]]).len() == 1
+    assert dedupe_numbers([1.0, 2.0, 1.0, 3.0, 2.0]) == [1.0, 2.0, 3.0]
+    assert fill_missing_mean([.Some(2.0), .None, .Some(4.0)]) == [2.0, 3.0, 4.0]
+    assert clamp_values([-1.0, 5.0, 99.0], 0.0, 10.0) == [0.0, 5.0, 10.0]
+}
+
+test "iqr outliers removed in order" {
+    assert remove_outliers_iqr([1.0, 2.0, 3.0, 4.0, 5.0, 100.0]) == [1.0, 2.0, 3.0, 4.0, 5.0]
+}

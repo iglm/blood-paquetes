@@ -1,0 +1,121 @@
+namespace datos_conjuntos
+
+priv fn contains_text(items: [str], want: str) -> bool {
+    for i in 0..items.len() {
+        if items[i] == want {
+            return true
+        }
+    }
+    false
+}
+
+pub fn dedupe(items: [str]) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..items.len() {
+        if !contains_text(out, items[i]) {
+            out.push(items[i].clone())
+        }
+    }
+    out
+}
+
+pub fn union(a: [str], b: [str]) -> Vec<str> {
+    let out: Vec<str> = dedupe(a)
+    for i in 0..b.len() {
+        if !contains_text(out, b[i]) {
+            out.push(b[i].clone())
+        }
+    }
+    out
+}
+
+pub fn intersection(a: [str], b: [str]) -> Vec<str> {
+    let out: Vec<str> = []
+    let unique_a: Vec<str> = dedupe(a)
+    for i in 0..unique_a.len() {
+        if contains_text(b, unique_a[i]) {
+            out.push(unique_a[i].clone())
+        }
+    }
+    out
+}
+
+pub fn difference(a: [str], b: [str]) -> Vec<str> {
+    let out: Vec<str> = []
+    let unique_a: Vec<str> = dedupe(a)
+    for i in 0..unique_a.len() {
+        if !contains_text(b, unique_a[i]) {
+            out.push(unique_a[i].clone())
+        }
+    }
+    out
+}
+
+pub fn symmetric_difference(a: [str], b: [str]) -> Vec<str> {
+    union(difference(a, b), difference(b, a))
+}
+
+pub fn is_subset(a: [str], b: [str]) -> bool {
+    difference(a, b).len() == 0
+}
+
+pub struct Entry {
+    pub key: str
+    pub value: f64
+}
+
+/// Insertion-ordered dictionary: updating a key keeps its place.
+pub struct OrderedDict {
+    pub entries: Vec<Entry>
+}
+
+pub fn OrderedDict.new() -> OrderedDict {
+    OrderedDict { entries: [] }
+}
+
+pub fn set(mut dict: OrderedDict, key: str, value: f64) {
+    for i in 0..dict.entries.len() {
+        if dict.entries[i].key == key {
+            dict.entries[i].value = value
+            return
+        }
+    }
+    dict.entries.push(Entry { key: key.clone(), value: value })
+}
+
+pub fn get(dict: OrderedDict, key: str) -> Option<f64> {
+    for i in 0..dict.entries.len() {
+        if dict.entries[i].key == key {
+            return .Some(dict.entries[i].value)
+        }
+    }
+    .None
+}
+
+pub fn remove(mut dict: OrderedDict, key: str) -> bool {
+    for i in 0..dict.entries.len() {
+        if dict.entries[i].key == key {
+            let kept: Vec<Entry> = []
+            for j in 0..dict.entries.len() {
+                if j != i {
+                    kept.push(Entry { key: dict.entries[j].key.clone(), value: dict.entries[j].value })
+                }
+            }
+            dict.entries = kept
+            return true
+        }
+    }
+    false
+}
+
+pub fn keys(dict: OrderedDict) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..dict.entries.len() {
+        out.push(dict.entries[i].key.clone())
+    }
+    out
+}
+
+pub fn len(dict: OrderedDict) -> u64 {
+    dict.entries.len()
+}

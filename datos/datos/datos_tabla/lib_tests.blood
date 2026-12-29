@@ -1,0 +1,18 @@
+namespace datos_tabla
+
+test "column by name and selection order" {
+    let headers: Vec<str> = ["nombre", "kg", "lote"]
+    let rows: Vec<Vec<str>> = [["cafe", "12.5", "a"], ["platano", "30", "b"]]
+    assert column_index(headers, "kg") == .Some(1)
+    assert column(headers, rows, "kg")? == ["12.5", "30"]
+    let picked: Vec<Vec<str>> = select_columns(headers, rows, ["lote", "nombre"])?
+    assert picked[0] == ["lote", "nombre"]
+    assert picked[2] == ["b", "platano"]
+}
+
+test "transpose and head" {
+    let grid: Vec<Vec<str>> = [["a", "b"], ["c", "d"], ["e", "f"]]
+    assert transpose(grid) == [["a", "c", "e"], ["b", "d", "f"]]
+    assert head(grid, 2).len() == 2
+    assert head(grid, 99).len() == 3
+}

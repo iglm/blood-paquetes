@@ -1,0 +1,84 @@
+namespace datos_tipos
+
+@derive(Copy, std.Eq)
+pub enum CellKind {
+    Empty
+    Boolean
+    Integer
+    Decimal
+    Text
+}
+
+pub fn parse_bool(cell: str) -> Option<bool> {
+    let text: str = std.text.ascii_lower_str(cell.trim())
+    if text == "true" || text == "verdadero" || text == "si" || text == "sí" {
+        return .Some(true)
+    }
+    if text == "false" || text == "falso" || text == "no" {
+        return .Some(false)
+    }
+    .None
+}
+
+/// Parses a decimal number; a comma decimal separator is accepted
+/// only when there is no dot, so "1,5" is 1.5 and "1,500" is 1.5
+/// too, never a thousands separator.
+pub fn parse_number(cell: str) -> Option<f64> {
+    let text: str = cell.trim()
+    if text.len() == 0 {
+        return .None
+    }
+    let normalized: str = if text.contains(",") && !text.contains(".") {
+        text.replace(",", ".")
+    } else {
+        text
+    }
+    let value: f64 = std.num.parse_f64(normalized) catch {
+        std.Malformed { .. } => return .None
+    }
+    .Some(value)
+}
+
+priv fn is_integer_text(text: str) -> bool {
+    let start: u64 = 0
+    if text.len() > 0 && (text.byte(0) == 45 || text.byte(0) == 43) {
+        start = 1
+    }
+    if start >= text.len() {
+        return false
+    }
+    for i in start..text.len() {
+        let b: u8 = text.byte(i)
+        if b < 48 || b > 57 {
+            return false
+        }
+    }
+    true
+}
+
+pub fn infer(cell: str) -> CellKind {
+    let text: str = cell.trim()
+    if text.len() == 0 {
+        return .Empty
+    }
+    if parse_bool(text) is .Some(_) {
+        return .Boolean
+    }
+    if is_integer_text(text) {
+        return .Integer
+    }
+    if parse_number(text) is .Some(_) {
+        return .Decimal
+    }
+    .Text
+}
+
+pub fn kind_name(kind: CellKind) -> str {
+    match kind {
+        .Empty => "empty"
+        .Boolean => "boolean"
+        .Integer => "integer"
+        .Decimal => "decimal"
+        .Text => "text"
+    }
+}

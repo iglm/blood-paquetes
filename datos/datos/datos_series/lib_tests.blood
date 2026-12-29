@@ -1,0 +1,9 @@
+namespace datos_series
+
+test "rolling diff pct cumsum and smoothing" {
+    assert moving_average([1.0, 2.0, 3.0, 4.0], 2)? == [1.5, 2.5, 3.5]
+    assert differences([1.0, 4.0, 9.0]) == [3.0, 5.0]
+    assert percent_changes([100.0, 110.0, 99.0])? == [0.1, -0.1]
+    assert cumulative_sum([1.0, 2.0, 3.0]) == [1.0, 3.0, 6.0]
+    assert exponential_smoothing([10.0, 20.0], 0.5)? == [10.0, 15.0]
+}

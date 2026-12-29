@@ -1,0 +1,72 @@
+namespace datos_regresion
+
+@derive(Copy)
+pub enum Error {
+    LengthMismatch
+    TooFew
+    ZeroVariance
+}
+
+@derive(Copy)
+pub struct Regression {
+    pub slope: f64
+    pub intercept: f64
+    pub r_squared: f64
+    pub n: u64
+}
+
+priv fn mean(xs: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+    }
+    total / xs.len().to_f64()
+}
+
+/// Ordinary least squares for one predictor.
+pub fn fit(xs: [f64], ys: [f64]) -> Regression fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() < 2 {
+        fail .TooFew
+    }
+    let mean_x: f64 = mean(xs)
+    let mean_y: f64 = mean(ys)
+    let sxy: f64 = 0.0
+    let sxx: f64 = 0.0
+    let syy: f64 = 0.0
+    for i in 0..xs.len() {
+        let dx: f64 = xs[i] - mean_x
+        let dy: f64 = ys[i] - mean_y
+        sxy += dx * dy
+        sxx += dx * dx
+        syy += dy * dy
+    }
+    if sxx == 0.0 {
+        fail .ZeroVariance
+    }
+    let slope: f64 = sxy / sxx
+    let intercept: f64 = mean_y - slope * mean_x
+    let r_squared: f64 = if syy == 0.0 { 1.0 } else { (sxy * sxy) / (sxx * syy) }
+    Regression { slope: slope, intercept: intercept, r_squared: r_squared, n: xs.len() }
+}
+
+pub fn predict(regression: Regression, x: f64) -> f64 {
+    regression.intercept + regression.slope * x
+}
+
+pub fn mean_squared_error(regression: Regression, xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        let delta: f64 = ys[i] - predict(regression, xs[i])
+        total += delta * delta
+    }
+    total / xs.len().to_f64()
+}

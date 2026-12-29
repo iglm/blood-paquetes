@@ -1,0 +1,20 @@
+namespace datos_tipos
+
+test "infer cell kinds" {
+    assert infer("  ") == .Empty
+    assert infer("verdadero") == .Boolean
+    assert infer("-42") == .Integer
+    assert infer("12.5") == .Decimal
+    assert infer("1,5") == .Decimal
+    assert infer("cafe") == .Text
+    assert kind_name(.Decimal) == "decimal"
+}
+
+test "parse number and bool" {
+    assert parse_number(" 2.5 ") == .Some(2.5)
+    assert parse_number("1,5") == .Some(1.5)
+    assert parse_number("abc") == .None
+    assert parse_bool("Sí") == .Some(true)
+    assert parse_bool("no") == .Some(false)
+    assert parse_bool("quizas") == .None
+}

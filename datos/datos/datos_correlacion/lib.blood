@@ -1,0 +1,88 @@
+namespace datos_correlacion
+
+@derive(Copy)
+pub enum Error {
+    LengthMismatch
+    TooFew
+    ZeroVariance
+}
+
+priv fn mean(xs: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += xs[i]
+    }
+    total / xs.len().to_f64()
+}
+
+priv fn check_pair(xs: [f64], ys: [f64]) fails { Error } {
+    if xs.len() != ys.len() {
+        fail .LengthMismatch
+    }
+    if xs.len() < 2 {
+        fail .TooFew
+    }
+}
+
+priv fn cross_sum(xs: [f64], ys: [f64]) -> f64 {
+    let mean_x: f64 = mean(xs)
+    let mean_y: f64 = mean(ys)
+    let total: f64 = 0.0
+    for i in 0..xs.len() {
+        total += (xs[i] - mean_x) * (ys[i] - mean_y)
+    }
+    total
+}
+
+pub fn covariance_population(xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    check_pair(xs, ys)?
+    cross_sum(xs, ys) / xs.len().to_f64()
+}
+
+pub fn covariance_sample(xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    check_pair(xs, ys)?
+    cross_sum(xs, ys) / (xs.len() - 1).to_f64()
+}
+
+pub fn pearson(xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    check_pair(xs, ys)?
+    let mean_x: f64 = mean(xs)
+    let mean_y: f64 = mean(ys)
+    let sxy: f64 = 0.0
+    let sxx: f64 = 0.0
+    let syy: f64 = 0.0
+    for i in 0..xs.len() {
+        let dx: f64 = xs[i] - mean_x
+        let dy: f64 = ys[i] - mean_y
+        sxy += dx * dy
+        sxx += dx * dx
+        syy += dy * dy
+    }
+    if sxx == 0.0 || syy == 0.0 {
+        fail .ZeroVariance
+    }
+    sxy / std.f64.sqrt(sxx * syy)
+}
+
+priv fn ranks(xs: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..xs.len() {
+        let less: u64 = 0
+        let equal: u64 = 0
+        for j in 0..xs.len() {
+            if xs[j] < xs[i] {
+                less += 1
+            } else if xs[j] == xs[i] {
+                equal += 1
+            }
+        }
+        out.push(less.to_f64() + (equal.to_f64() + 1.0) / 2.0)
+    }
+    out
+}
+
+/// Spearman rank correlation with average ranks for ties.
+pub fn spearman(xs: [f64], ys: [f64]) -> f64 fails { Error } {
+    check_pair(xs, ys)?
+    pearson(ranks(xs), ranks(ys))?
+}
