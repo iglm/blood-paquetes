@@ -1,0 +1,5 @@
+Package {
+    name: "salud_frecuencia_cardiaca"
+    version: "0.1.0"
+    caps: []
+}

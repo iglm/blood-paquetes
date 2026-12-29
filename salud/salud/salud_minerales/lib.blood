@@ -1,0 +1,45 @@
+namespace salud_minerales
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn mineral_percent_of_reference(amount: f64, reference: f64) -> f64 fails { Error } {
+    if reference <= 0.0 {
+        fail .Invalid
+    }
+    amount / reference * 100.0
+}
+
+pub fn sodium_to_salt_g(sodium_g: f64) -> f64 {
+    sodium_g * 2.5
+}
+
+pub fn salt_to_sodium_g(salt_g: f64) -> f64 {
+    salt_g / 2.5
+}
+
+pub fn mineral_servings_needed(target: f64, per_serving: f64) -> f64 fails { Error } {
+    if per_serving <= 0.0 {
+        fail .Invalid
+    }
+    target / per_serving
+}
+
+pub fn mineral_weekly_average(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total = total + values[i]
+    }
+    total / values.len().to_f64()
+}
+
+pub fn mg_to_g(mg: f64) -> f64 {
+    mg / 1000.0
+}

@@ -1,0 +1,21 @@
+namespace salud_colesterol
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_colesterol" {
+    assert total_category_code(180.0) == 0
+    assert total_category_code(220.0) == 1
+    assert total_category_code(260.0) == 2
+    assert ldl_category_code(90.0) == 0
+    assert ldl_category_code(145.0) == 2
+    assert ldl_category_code(200.0) == 4
+    assert hdl_category_code(35.0) == 0
+    assert hdl_category_code(65.0) == 2
+    assert triglycerides_category_code(120.0) == 0
+    assert triglycerides_category_code(300.0) == 2
+    assert close(non_hdl(200.0, 50.0), 150.0)
+    assert close(friedewald_ldl(200.0, 50.0, 150.0), 120.0)
+    assert close(total_hdl_ratio(200.0, 50.0)?, 4.0)
+}

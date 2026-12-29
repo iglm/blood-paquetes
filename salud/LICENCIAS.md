@@ -1,0 +1,13 @@
+# Licencias verificadas del origen — carril salud y cuerpo, ola 4
+
+Fecha de verificación: 2026-12-29. Ningún paquete copia código del origen: todo el código Blood es original de la casa y va bajo la licencia MIT del repositorio `iglm/blood-paquetes` (Copyright 2026 Lucas Mateo Tabares Franco, leída en el repositorio el 2026-12-29 en la ola 1 y sin cambio declarado). Lo que se toma del origen es el comportamiento de referencia y los rangos educativos, declarados paquete por paquete. Datos genéricos educativos: no es consejo médico ni diagnóstico.
+
+- **OMS, clasificación del IMC en adultos** (bajo peso <18,5; normal 18,5–24,9; sobrepeso ≥25; obesidad ≥30): verificada 2026-12-29 en https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women
+- **AHA/ACC, categorías de presión arterial en adultos** (normal <120 y <80; elevada 120–129 y <80; etapa 1: 130–139 o 80–89; etapa 2: ≥140 o ≥90; severa >180 y/o >120 mm Hg): verificadas 2026-12-29 en https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure
+- **ADA, glucosa en ayunas y A1C** (ayunas normal <100, prediabetes 100–125, diabetes ≥126 mg/dL; A1C <5,7 %, 5,7–6,4 %, ≥6,5 %; 2 horas <140, 140–199, ≥200 mg/dL): verificados 2026-12-29 en https://diabetes.org/about-diabetes/diagnosis
+- **Departamento de Salud Pública de Illinois, lípidos deseables en adultos de 20 años o más** (total <200, LDL <100, HDL ≥60, triglicéridos <150 mg/dL; ecuación de Friedewald LDL = total − HDL − triglicéridos/5, estimación con validez limitada con triglicéridos altos, declarado en el paquete): verificado 2026-12-29 en https://dph.illinois.gov/topics-services/diseases-and-conditions/heart-stroke/know-your-numbers.html
+- **Fórmulas publicadas de método:** Mifflin-St Jeor y Harris-Benedict revisada (metabolismo), Atwater 4/4/9 y MET (energía), Tanaka 208−0,7·edad y 220−edad (frecuencia máxima), Epley (1RM estimado), glucosa media estimada 28,7·A1C−46,7, regla de los nueves y ritmo de compresiones 100–120/min con relación 30:2 como referencia educativa general. Sin código copiado.
+- **Blood (`iglm/blood`, fork de `anomalyco/blood`):** licencia MIT, Copyright 2026 Anomaly, leída en el `LICENSE` del repositorio el 2026-12-29 (ola 1). Sintaxis real de Blood 0.0.26 probada compilando, sin `println`.
+- **Parámetros y aproximaciones declaradas:** factores de actividad, ml/kg de hidratación, ciclo de sueño de 90 minutos, 7700 kcal/kg, factor sodio-sal 2,5, referencias de vitaminas y minerales, intervalos de vacunas y objetivos de postura/ergonomía entran como parámetros o aproximaciones educativas; ninguna tabla clínica ni calendario oficial quedó congelado en el código.
+
+Nada GPL/AGPL entró ni como código ni como copia.

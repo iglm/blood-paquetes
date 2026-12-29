@@ -1,0 +1,32 @@
+namespace salud_calorias
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn kcal_from_macros(protein_g: f64, carbs_g: f64, fat_g: f64) -> f64 {
+    4.0 * protein_g + 4.0 * carbs_g + 9.0 * fat_g
+}
+
+pub fn kcal_to_kj(kcal: f64) -> f64 {
+    kcal * 4.184
+}
+
+pub fn kj_to_kcal(kj: f64) -> f64 {
+    kj / 4.184
+}
+
+pub fn met_kcal(met: f64, weight_kg: f64, hours: f64) -> f64 {
+    met * weight_kg * hours
+}
+
+pub fn energy_balance(intake_kcal: f64, expenditure_kcal: f64) -> f64 {
+    intake_kcal - expenditure_kcal
+}
+
+pub fn approx_weekly_change_kg(daily_delta_kcal: f64) -> f64 {
+    daily_delta_kcal * 7.0 / 7700.0
+}

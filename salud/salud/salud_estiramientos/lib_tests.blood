@@ -1,0 +1,14 @@
+namespace salud_estiramientos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_estiramientos" {
+    assert close(total_hold_seconds(4.0, 30.0), 120.0)
+    assert close(range_of_motion(20.0, 95.0), 75.0)
+    assert close(flexibility_gain_percent(80.0, 92.0)?, 15.0)
+    assert close(weekly_stretch_minutes(5.0, 10.0), 50.0)
+    assert close(side_difference(95.0, 88.0), 7.0)
+    assert close(average_hold([30.0, 45.0, 30.0])?, 35.0)
+}

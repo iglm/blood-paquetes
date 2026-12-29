@@ -1,0 +1,15 @@
+namespace salud_frecuencia_cardiaca
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_frecuencia_cardiaca" {
+    assert close(hr_max_220(40.0), 180.0)
+    assert close(hr_max_tanaka(40.0), 180.0)
+    assert close(zone_low(180.0, 2)?, 108.0)
+    assert close(zone_high(180.0, 2)?, 126.0)
+    assert close(zone_high(180.0, 5)?, 180.0)
+    assert close(karvonen(60.0, 180.0, 70.0), 144.0)
+    assert close(recovery_drop(170.0, 145.0), 25.0)
+}

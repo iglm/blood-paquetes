@@ -1,0 +1,16 @@
+namespace salud_vacunas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_vacunas" {
+    assert close(doses_remaining(3.0, 1.0), 2.0)
+    assert close(doses_remaining(3.0, 3.0), 0.0)
+    assert close(coverage_percent(900.0, 1000.0)?, 90.0)
+    assert interval_ok(30.0, 28.0)
+    assert interval_ok(20.0, 28.0) == false
+    assert close(next_due_day(100.0, 28.0), 128.0)
+    assert close(completion_percent(2.0, 3.0)?, 66.66666666666667)
+    assert close(overdue_days(140.0, 128.0), 12.0)
+}

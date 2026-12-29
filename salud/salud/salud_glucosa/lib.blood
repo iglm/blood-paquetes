@@ -1,0 +1,50 @@
+namespace salud_glucosa
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn fasting_category_code(mg_dl: f64) -> i64 {
+    if mg_dl < 100.0 {
+        0
+    } else if mg_dl < 126.0 {
+        1
+    } else {
+        2
+    }
+}
+
+pub fn a1c_category_code(percent: f64) -> i64 {
+    if percent < 5.7 {
+        0
+    } else if percent < 6.5 {
+        1
+    } else {
+        2
+    }
+}
+
+pub fn mgdl_to_mmol(mg_dl: f64) -> f64 {
+    mg_dl / 18.01559
+}
+
+pub fn mmol_to_mgdl(mmol_l: f64) -> f64 {
+    mmol_l * 18.01559
+}
+
+pub fn estimated_average_glucose(a1c_percent: f64) -> f64 {
+    28.7 * a1c_percent - 46.7
+}
+
+pub fn two_hour_category_code(mg_dl: f64) -> i64 {
+    if mg_dl < 140.0 {
+        0
+    } else if mg_dl < 200.0 {
+        1
+    } else {
+        2
+    }
+}

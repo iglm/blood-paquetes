@@ -1,0 +1,18 @@
+namespace salud_presion_arterial
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_presion_arterial" {
+    assert category_code(110.0, 70.0) == 0
+    assert category_code(125.0, 75.0) == 1
+    assert category_code(135.0, 75.0) == 2
+    assert category_code(120.0, 85.0) == 2
+    assert category_code(150.0, 80.0) == 3
+    assert category_code(190.0, 80.0) == 4
+    assert close(pulse_pressure(120.0, 80.0), 40.0)
+    assert close(mean_arterial_pressure(120.0, 80.0), 93.33333333333333)
+    assert close(average_readings([120.0, 124.0, 122.0])?, 122.0)
+    assert close(systolic_variation([118.0, 126.0, 121.0])?, 8.0)
+}

@@ -1,0 +1,43 @@
+namespace salud_sueno
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn cycles_in(minutes: f64) -> f64 {
+    minutes / 90.0
+}
+
+pub fn sleep_minutes(cycles: f64) -> f64 {
+    cycles * 90.0
+}
+
+pub fn bedtime_minute(wake_minute: f64, cycles: f64, latency_minutes: f64) -> f64 {
+    let raw: f64 = wake_minute - sleep_minutes(cycles) - latency_minutes
+    raw - std.f64.floor(raw / 1440.0) * 1440.0
+}
+
+pub fn efficiency_percent(asleep_minutes: f64, in_bed_minutes: f64) -> f64 fails { Error } {
+    if in_bed_minutes <= 0.0 {
+        fail .Invalid
+    }
+    asleep_minutes / in_bed_minutes * 100.0
+}
+
+pub fn debt_minutes(target_minutes: f64, actual_minutes: f64, nights: f64) -> f64 {
+    (target_minutes - actual_minutes) * nights
+}
+
+pub fn weekly_average_minutes(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total = total + values[i]
+    }
+    total / values.len().to_f64()
+}

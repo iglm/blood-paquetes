@@ -1,0 +1,18 @@
+namespace salud_glucosa
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_glucosa" {
+    assert fasting_category_code(90.0) == 0
+    assert fasting_category_code(110.0) == 1
+    assert fasting_category_code(130.0) == 2
+    assert a1c_category_code(5.4) == 0
+    assert a1c_category_code(6.0) == 1
+    assert a1c_category_code(7.0) == 2
+    assert close(mgdl_to_mmol(180.1559), 10.0)
+    assert close(mmol_to_mgdl(10.0), 180.1559)
+    assert close(estimated_average_glucose(7.0), 154.2)
+    assert two_hour_category_code(150.0) == 1
+}

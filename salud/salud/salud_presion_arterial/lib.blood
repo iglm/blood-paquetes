@@ -1,0 +1,58 @@
+namespace salud_presion_arterial
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn category_code(systolic: f64, diastolic: f64) -> i64 {
+    if systolic > 180.0 || diastolic > 120.0 {
+        4
+    } else if systolic >= 140.0 || diastolic >= 90.0 {
+        3
+    } else if systolic >= 130.0 || diastolic >= 80.0 {
+        2
+    } else if systolic >= 120.0 {
+        1
+    } else {
+        0
+    }
+}
+
+pub fn pulse_pressure(systolic: f64, diastolic: f64) -> f64 {
+    systolic - diastolic
+}
+
+pub fn mean_arterial_pressure(systolic: f64, diastolic: f64) -> f64 {
+    diastolic + (systolic - diastolic) / 3.0
+}
+
+pub fn average_readings(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total = total + values[i]
+    }
+    total / values.len().to_f64()
+}
+
+pub fn systolic_variation(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let low: f64 = values[0]
+    let high: f64 = values[0]
+    for i in 1..values.len() {
+        if values[i] < low {
+            low = values[i]
+        }
+        if values[i] > high {
+            high = values[i]
+        }
+    }
+    high - low
+}

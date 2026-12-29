@@ -1,0 +1,42 @@
+namespace salud_estiramientos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn total_hold_seconds(holds: f64, seconds_each: f64) -> f64 {
+    holds * seconds_each
+}
+
+pub fn range_of_motion(start_deg: f64, end_deg: f64) -> f64 {
+    std.f64.abs(end_deg - start_deg)
+}
+
+pub fn flexibility_gain_percent(before: f64, after: f64) -> f64 fails { Error } {
+    if before <= 0.0 {
+        fail .Invalid
+    }
+    (after - before) / before * 100.0
+}
+
+pub fn weekly_stretch_minutes(sessions: f64, minutes_each: f64) -> f64 {
+    sessions * minutes_each
+}
+
+pub fn side_difference(left_deg: f64, right_deg: f64) -> f64 {
+    std.f64.abs(left_deg - right_deg)
+}
+
+pub fn average_hold(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total = total + values[i]
+    }
+    total / values.len().to_f64()
+}

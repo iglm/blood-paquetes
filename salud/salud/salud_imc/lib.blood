@@ -1,0 +1,51 @@
+namespace salud_imc
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn bmi(weight_kg: f64, height_m: f64) -> f64 fails { Error } {
+    if weight_kg <= 0.0 || height_m <= 0.0 {
+        fail .Invalid
+    }
+    weight_kg / (height_m * height_m)
+}
+
+pub fn category_code(value: f64) -> i64 {
+    if value < 18.5 {
+        0
+    } else if value < 25.0 {
+        1
+    } else if value < 30.0 {
+        2
+    } else {
+        3
+    }
+}
+
+pub fn reference_weight_low(height_m: f64) -> f64 {
+    18.5 * height_m * height_m
+}
+
+pub fn reference_weight_high(height_m: f64) -> f64 {
+    25.0 * height_m * height_m
+}
+
+pub fn distance_to_reference(weight_kg: f64, height_m: f64) -> f64 {
+    let low: f64 = reference_weight_low(height_m)
+    let high: f64 = reference_weight_high(height_m)
+    if weight_kg < low {
+        low - weight_kg
+    } else if weight_kg > high {
+        weight_kg - high
+    } else {
+        0.0
+    }
+}
+
+pub fn bmi_prime(value: f64) -> f64 {
+    value / 25.0
+}

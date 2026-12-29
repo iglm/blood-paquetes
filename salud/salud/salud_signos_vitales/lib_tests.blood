@@ -1,0 +1,17 @@
+namespace salud_signos_vitales
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_signos_vitales" {
+    assert close(respiratory_rate(8.0, 30.0)?, 16.0)
+    assert close(pulse_rate(18.0, 15.0)?, 72.0)
+    assert close(celsius_to_fahrenheit(37.0), 98.6)
+    assert close(fahrenheit_to_celsius(98.6), 37.0)
+    assert spo2_code(97.0) == 0
+    assert spo2_code(92.0) == 1
+    assert spo2_code(88.0) == 2
+    assert fever_code(38.5) == 1
+    assert fever_code(36.8) == 0
+}

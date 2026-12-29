@@ -1,0 +1,38 @@
+namespace salud_ergonomia
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn eye_breaks(work_minutes: f64) -> f64 {
+    std.f64.floor(work_minutes / 20.0)
+}
+
+pub fn screen_offset_cm(eye_height_cm: f64, screen_center_cm: f64) -> f64 {
+    eye_height_cm - screen_center_cm
+}
+
+pub fn lifting_index(load_kg: f64, recommended_kg: f64) -> f64 fails { Error } {
+    if recommended_kg <= 0.0 {
+        fail .Invalid
+    }
+    load_kg / recommended_kg
+}
+
+pub fn repetitive_cycles(per_minute: f64, minutes: f64) -> f64 {
+    per_minute * minutes
+}
+
+pub fn desk_elbow_difference_cm(desk_cm: f64, elbow_cm: f64) -> f64 {
+    desk_cm - elbow_cm
+}
+
+pub fn break_share_percent(break_minutes: f64, total_minutes: f64) -> f64 fails { Error } {
+    if total_minutes <= 0.0 {
+        fail .Invalid
+    }
+    break_minutes / total_minutes * 100.0
+}

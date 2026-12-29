@@ -1,0 +1,14 @@
+namespace salud_mental_habitos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_mental_habitos" {
+    assert close(habit_completion_percent(6.0, 7.0)?, 85.71428571428571)
+    assert close(consistency_percent(20.0, 28.0)?, 71.42857142857143)
+    assert close(self_record_average([6.0, 7.0, 8.0])?, 7.0)
+    assert close(weekly_practice_minutes(4.0, 15.0), 60.0)
+    assert close(screen_to_sleep_ratio(240.0, 480.0)?, 0.5)
+    assert close(streak_share_percent(14.0, 28.0)?, 50.0)
+}

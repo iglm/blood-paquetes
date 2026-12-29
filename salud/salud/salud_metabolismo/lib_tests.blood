@@ -1,0 +1,14 @@
+namespace salud_metabolismo
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_metabolismo" {
+    assert close(bmr_mifflin_male(70.0, 175.0, 30.0), 1648.75)
+    assert close(bmr_mifflin_female(60.0, 165.0, 30.0), 1320.25)
+    assert close(bmr_harris_male(70.0, 175.0, 30.0), 1695.667)
+    assert close(bmr_harris_female(60.0, 165.0, 30.0), 1383.683)
+    assert close(activity_factor(2)?, 1.55)
+    assert close(tdee(1600.0, 1.55), 2480.0)
+}

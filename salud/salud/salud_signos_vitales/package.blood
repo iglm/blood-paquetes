@@ -1,0 +1,5 @@
+Package {
+    name: "salud_signos_vitales"
+    version: "0.1.0"
+    caps: []
+}

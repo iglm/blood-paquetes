@@ -1,0 +1,14 @@
+namespace salud_vitaminas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_vitaminas" {
+    assert close(percent_of_reference(45.0, 90.0)?, 50.0)
+    assert close(remaining_to_reference(45.0, 90.0), 45.0)
+    assert close(servings_needed(90.0, 30.0)?, 3.0)
+    assert close(upper_limit_ratio(1000.0, 2000.0)?, 0.5)
+    assert close(weekly_average([80.0, 90.0, 100.0])?, 90.0)
+    assert close(iu_to_mcg_vitamin_d(800.0), 20.0)
+}

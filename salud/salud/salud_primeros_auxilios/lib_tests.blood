@@ -1,0 +1,15 @@
+namespace salud_primeros_auxilios
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_primeros_auxilios" {
+    assert compression_rate_ok(110.0)
+    assert compression_rate_ok(90.0) == false
+    assert close(compressions_in(2.0, 110.0), 220.0)
+    assert close(cycles_30_2(150.0), 5.0)
+    assert close(breaths_for_cycles(5.0), 10.0)
+    assert close(rule_of_nines_percent([9.0, 18.0, 18.0])?, 45.0)
+    assert close(steps_completed_percent(3.0, 5.0)?, 60.0)
+}

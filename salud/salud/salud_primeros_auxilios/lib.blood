@@ -1,0 +1,42 @@
+namespace salud_primeros_auxilios
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn compression_rate_ok(per_minute: f64) -> bool {
+    per_minute >= 100.0 && per_minute <= 120.0
+}
+
+pub fn compressions_in(minutes: f64, per_minute: f64) -> f64 {
+    minutes * per_minute
+}
+
+pub fn cycles_30_2(compressions: f64) -> f64 {
+    compressions / 30.0
+}
+
+pub fn breaths_for_cycles(cycles: f64) -> f64 {
+    cycles * 2.0
+}
+
+pub fn rule_of_nines_percent(parts: [f64]) -> f64 fails { Error } {
+    if parts.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..parts.len() {
+        total = total + parts[i]
+    }
+    total
+}
+
+pub fn steps_completed_percent(done: f64, total_steps: f64) -> f64 fails { Error } {
+    if total_steps <= 0.0 {
+        fail .Invalid
+    }
+    done / total_steps * 100.0
+}

@@ -1,0 +1,5 @@
+Package {
+    name: "salud_primeros_auxilios"
+    version: "0.1.0"
+    caps: []
+}

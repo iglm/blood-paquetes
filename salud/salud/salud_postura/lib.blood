@@ -1,0 +1,44 @@
+namespace salud_postura
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn angle_deviation(measured_deg: f64, target_deg: f64) -> f64 {
+    std.f64.abs(measured_deg - target_deg)
+}
+
+pub fn head_forward_moment(mass_kg: f64, offset_m: f64) -> f64 {
+    mass_kg * 9.81 * offset_m
+}
+
+pub fn checklist_score_percent(passed: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 {
+        fail .Invalid
+    }
+    passed / total * 100.0
+}
+
+pub fn sitting_breaks(sitting_minutes: f64, interval_minutes: f64) -> f64 fails { Error } {
+    if interval_minutes <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.floor(sitting_minutes / interval_minutes)
+}
+
+pub fn screen_distance_ratio(distance_cm: f64, screen_height_cm: f64) -> f64 fails { Error } {
+    if screen_height_cm <= 0.0 {
+        fail .Invalid
+    }
+    distance_cm / screen_height_cm
+}
+
+pub fn symmetry_difference_percent(left: f64, right: f64) -> f64 fails { Error } {
+    if left + right <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.abs(left - right) / ((left + right) / 2.0) * 100.0
+}

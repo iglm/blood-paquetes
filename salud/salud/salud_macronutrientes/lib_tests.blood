@@ -1,0 +1,15 @@
+namespace salud_macronutrientes
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_macronutrientes" {
+    assert close(grams_from_percent(2000.0, 30.0, 4.0)?, 150.0)
+    assert close(grams_from_percent(2000.0, 30.0, 9.0)?, 66.66666666666667)
+    assert close(macro_percent(600.0, 2000.0)?, 30.0)
+    assert close(protein_grams(70.0, 1.6), 112.0)
+    assert close(fiber_reference_g(2000.0), 28.0)
+    assert close(remaining_grams(150.0, 90.0), 60.0)
+    assert close(distribution_sum(30.0, 40.0, 30.0), 100.0)
+}

@@ -1,0 +1,14 @@
+namespace salud_postura
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_postura" {
+    assert close(angle_deviation(105.0, 90.0), 15.0)
+    assert close(head_forward_moment(5.0, 0.1), 4.905)
+    assert close(checklist_score_percent(7.0, 10.0)?, 70.0)
+    assert close(sitting_breaks(240.0, 30.0)?, 8.0)
+    assert close(screen_distance_ratio(60.0, 30.0)?, 2.0)
+    assert close(symmetry_difference_percent(44.0, 40.0)?, 9.523809523809524)
+}

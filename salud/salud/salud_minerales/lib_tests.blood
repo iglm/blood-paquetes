@@ -1,0 +1,14 @@
+namespace salud_minerales
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_minerales" {
+    assert close(mineral_percent_of_reference(500.0, 1000.0)?, 50.0)
+    assert close(sodium_to_salt_g(2.0), 5.0)
+    assert close(salt_to_sodium_g(5.0), 2.0)
+    assert close(mineral_servings_needed(1000.0, 250.0)?, 4.0)
+    assert close(mineral_weekly_average([900.0, 1000.0, 1100.0])?, 1000.0)
+    assert close(mg_to_g(1500.0), 1.5)
+}

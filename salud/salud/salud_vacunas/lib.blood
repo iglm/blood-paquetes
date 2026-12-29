@@ -1,0 +1,46 @@
+namespace salud_vacunas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn doses_remaining(required: f64, received: f64) -> f64 {
+    if received >= required {
+        0.0
+    } else {
+        required - received
+    }
+}
+
+pub fn coverage_percent(vaccinated: f64, population: f64) -> f64 fails { Error } {
+    if population <= 0.0 {
+        fail .Invalid
+    }
+    vaccinated / population * 100.0
+}
+
+pub fn interval_ok(days_since_last: f64, minimum_interval_days: f64) -> bool {
+    days_since_last >= minimum_interval_days
+}
+
+pub fn next_due_day(start_day: f64, interval_days: f64) -> f64 {
+    start_day + interval_days
+}
+
+pub fn completion_percent(received: f64, required: f64) -> f64 fails { Error } {
+    if required <= 0.0 {
+        fail .Invalid
+    }
+    received / required * 100.0
+}
+
+pub fn overdue_days(today: f64, due_day: f64) -> f64 {
+    if today > due_day {
+        today - due_day
+    } else {
+        0.0
+    }
+}

@@ -1,0 +1,14 @@
+namespace salud_hidratacion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_hidratacion" {
+    assert close(water_ml(70.0, 35.0), 2450.0)
+    assert close(glasses(2000.0, 250.0)?, 8.0)
+    assert close(sweat_loss_l(70.0, 69.0, 0.5, 0.1), 1.4)
+    assert close(replacement_percent(750.0, 1000.0)?, 75.0)
+    assert close(hourly_rate_ml(2400.0, 12.0)?, 200.0)
+    assert close(dehydration_percent(70.0, 68.6)?, 2.0)
+}

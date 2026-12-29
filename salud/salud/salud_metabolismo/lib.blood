@@ -1,0 +1,44 @@
+namespace salud_metabolismo
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn bmr_mifflin_male(weight_kg: f64, height_cm: f64, age_years: f64) -> f64 {
+    10.0 * weight_kg + 6.25 * height_cm - 5.0 * age_years + 5.0
+}
+
+pub fn bmr_mifflin_female(weight_kg: f64, height_cm: f64, age_years: f64) -> f64 {
+    10.0 * weight_kg + 6.25 * height_cm - 5.0 * age_years - 161.0
+}
+
+pub fn bmr_harris_male(weight_kg: f64, height_cm: f64, age_years: f64) -> f64 {
+    88.362 + 13.397 * weight_kg + 4.799 * height_cm - 5.677 * age_years
+}
+
+pub fn bmr_harris_female(weight_kg: f64, height_cm: f64, age_years: f64) -> f64 {
+    447.593 + 9.247 * weight_kg + 3.098 * height_cm - 4.33 * age_years
+}
+
+pub fn activity_factor(code: i64) -> f64 fails { Error } {
+    if code == 0 {
+        1.2
+    } else if code == 1 {
+        1.375
+    } else if code == 2 {
+        1.55
+    } else if code == 3 {
+        1.725
+    } else if code == 4 {
+        1.9
+    } else {
+        fail .Invalid
+    }
+}
+
+pub fn tdee(bmr: f64, factor: f64) -> f64 {
+    bmr * factor
+}

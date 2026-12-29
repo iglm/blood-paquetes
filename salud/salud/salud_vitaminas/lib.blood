@@ -1,0 +1,48 @@
+namespace salud_vitaminas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn percent_of_reference(amount: f64, reference: f64) -> f64 fails { Error } {
+    if reference <= 0.0 {
+        fail .Invalid
+    }
+    amount / reference * 100.0
+}
+
+pub fn remaining_to_reference(amount: f64, reference: f64) -> f64 {
+    reference - amount
+}
+
+pub fn servings_needed(target: f64, per_serving: f64) -> f64 fails { Error } {
+    if per_serving <= 0.0 {
+        fail .Invalid
+    }
+    target / per_serving
+}
+
+pub fn upper_limit_ratio(amount: f64, upper_limit: f64) -> f64 fails { Error } {
+    if upper_limit <= 0.0 {
+        fail .Invalid
+    }
+    amount / upper_limit
+}
+
+pub fn weekly_average(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total = total + values[i]
+    }
+    total / values.len().to_f64()
+}
+
+pub fn iu_to_mcg_vitamin_d(iu: f64) -> f64 {
+    iu / 40.0
+}

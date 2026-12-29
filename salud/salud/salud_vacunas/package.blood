@@ -1,0 +1,5 @@
+Package {
+    name: "salud_vacunas"
+    version: "0.1.0"
+    caps: []
+}

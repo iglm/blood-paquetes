@@ -1,0 +1,51 @@
+namespace salud_mental_habitos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn habit_completion_percent(done: f64, planned: f64) -> f64 fails { Error } {
+    if planned <= 0.0 {
+        fail .Invalid
+    }
+    done / planned * 100.0
+}
+
+pub fn consistency_percent(days_done: f64, days_total: f64) -> f64 fails { Error } {
+    if days_total <= 0.0 {
+        fail .Invalid
+    }
+    days_done / days_total * 100.0
+}
+
+pub fn self_record_average(values: [f64]) -> f64 fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total = total + values[i]
+    }
+    total / values.len().to_f64()
+}
+
+pub fn weekly_practice_minutes(sessions: f64, minutes_each: f64) -> f64 {
+    sessions * minutes_each
+}
+
+pub fn screen_to_sleep_ratio(screen_minutes: f64, sleep_minutes: f64) -> f64 fails { Error } {
+    if sleep_minutes <= 0.0 {
+        fail .Invalid
+    }
+    screen_minutes / sleep_minutes
+}
+
+pub fn streak_share_percent(streak_days: f64, window_days: f64) -> f64 fails { Error } {
+    if window_days <= 0.0 {
+        fail .Invalid
+    }
+    streak_days / window_days * 100.0
+}

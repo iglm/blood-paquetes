@@ -1,0 +1,42 @@
+namespace salud_ejercicio
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn volume_load(sets: f64, reps: f64, load_kg: f64) -> f64 {
+    sets * reps * load_kg
+}
+
+pub fn one_rep_max_epley(load_kg: f64, reps: f64) -> f64 {
+    load_kg * (1.0 + reps / 30.0)
+}
+
+pub fn load_at_percent(one_rep_max: f64, percent: f64) -> f64 {
+    one_rep_max * percent / 100.0
+}
+
+pub fn training_density(volume: f64, minutes: f64) -> f64 fails { Error } {
+    if minutes <= 0.0 {
+        fail .Invalid
+    }
+    volume / minutes
+}
+
+pub fn progression_load(load_kg: f64, percent_increase: f64) -> f64 {
+    load_kg * (1.0 + percent_increase / 100.0)
+}
+
+pub fn weekly_sets(sessions: [f64]) -> f64 fails { Error } {
+    if sessions.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..sessions.len() {
+        total = total + sessions[i]
+    }
+    total
+}

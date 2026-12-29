@@ -1,0 +1,38 @@
+namespace salud_macronutrientes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn grams_from_percent(total_kcal: f64, percent: f64, kcal_per_g: f64) -> f64 fails { Error } {
+    if kcal_per_g <= 0.0 {
+        fail .Invalid
+    }
+    total_kcal * percent / 100.0 / kcal_per_g
+}
+
+pub fn macro_percent(part_kcal: f64, total_kcal: f64) -> f64 fails { Error } {
+    if total_kcal <= 0.0 {
+        fail .Invalid
+    }
+    part_kcal / total_kcal * 100.0
+}
+
+pub fn protein_grams(weight_kg: f64, grams_per_kg: f64) -> f64 {
+    weight_kg * grams_per_kg
+}
+
+pub fn fiber_reference_g(total_kcal: f64) -> f64 {
+    total_kcal / 1000.0 * 14.0
+}
+
+pub fn remaining_grams(target_g: f64, consumed_g: f64) -> f64 {
+    target_g - consumed_g
+}
+
+pub fn distribution_sum(protein_pct: f64, carbs_pct: f64, fat_pct: f64) -> f64 {
+    protein_pct + carbs_pct + fat_pct
+}

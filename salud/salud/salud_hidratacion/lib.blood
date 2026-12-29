@@ -1,0 +1,44 @@
+namespace salud_hidratacion
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn water_ml(weight_kg: f64, ml_per_kg: f64) -> f64 {
+    weight_kg * ml_per_kg
+}
+
+pub fn glasses(total_ml: f64, glass_ml: f64) -> f64 fails { Error } {
+    if glass_ml <= 0.0 {
+        fail .Invalid
+    }
+    total_ml / glass_ml
+}
+
+pub fn sweat_loss_l(before_kg: f64, after_kg: f64, intake_l: f64, urine_l: f64) -> f64 {
+    before_kg - after_kg + intake_l - urine_l
+}
+
+pub fn replacement_percent(drunk_ml: f64, lost_ml: f64) -> f64 fails { Error } {
+    if lost_ml <= 0.0 {
+        fail .Invalid
+    }
+    drunk_ml / lost_ml * 100.0
+}
+
+pub fn hourly_rate_ml(total_ml: f64, hours: f64) -> f64 fails { Error } {
+    if hours <= 0.0 {
+        fail .Invalid
+    }
+    total_ml / hours
+}
+
+pub fn dehydration_percent(before_kg: f64, after_kg: f64) -> f64 fails { Error } {
+    if before_kg <= 0.0 {
+        fail .Invalid
+    }
+    (before_kg - after_kg) / before_kg * 100.0
+}

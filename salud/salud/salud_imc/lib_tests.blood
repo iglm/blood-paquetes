@@ -1,0 +1,18 @@
+namespace salud_imc
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_imc" {
+    assert close(bmi(70.0, 1.75)?, 22.857142857142858)
+    assert category_code(17.0) == 0
+    assert category_code(22.0) == 1
+    assert category_code(27.0) == 2
+    assert category_code(32.0) == 3
+    assert close(reference_weight_low(1.75), 56.65625)
+    assert close(reference_weight_high(1.75), 76.5625)
+    assert close(distance_to_reference(70.0, 1.75), 0.0)
+    assert close(distance_to_reference(90.0, 1.75), 13.4375)
+    assert close(bmi_prime(25.0), 1.0)
+}

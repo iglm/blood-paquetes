@@ -1,0 +1,14 @@
+namespace salud_ejercicio
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "salud_ejercicio" {
+    assert close(volume_load(4.0, 8.0, 60.0), 1920.0)
+    assert close(one_rep_max_epley(100.0, 10.0), 133.33333333333334)
+    assert close(load_at_percent(150.0, 80.0), 120.0)
+    assert close(training_density(1920.0, 60.0)?, 32.0)
+    assert close(progression_load(60.0, 2.5), 61.5)
+    assert close(weekly_sets([12.0, 10.0, 14.0])?, 36.0)
+}

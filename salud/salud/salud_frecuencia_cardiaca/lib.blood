@@ -1,0 +1,38 @@
+namespace salud_frecuencia_cardiaca
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn hr_max_220(age_years: f64) -> f64 {
+    220.0 - age_years
+}
+
+pub fn hr_max_tanaka(age_years: f64) -> f64 {
+    208.0 - 0.7 * age_years
+}
+
+pub fn zone_low(hr_max: f64, zone: i64) -> f64 fails { Error } {
+    if zone < 1 || zone > 5 {
+        fail .Invalid
+    }
+    hr_max * (50.0 + 10.0 * (zone - 1).to_f64()) / 100.0
+}
+
+pub fn zone_high(hr_max: f64, zone: i64) -> f64 fails { Error } {
+    if zone < 1 || zone > 5 {
+        fail .Invalid
+    }
+    hr_max * (60.0 + 10.0 * (zone - 1).to_f64()) / 100.0
+}
+
+pub fn karvonen(resting_hr: f64, hr_max: f64, intensity_percent: f64) -> f64 {
+    resting_hr + (hr_max - resting_hr) * intensity_percent / 100.0
+}
+
+pub fn recovery_drop(peak_hr: f64, after_one_minute_hr: f64) -> f64 {
+    peak_hr - after_one_minute_hr
+}
