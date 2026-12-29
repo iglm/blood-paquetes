@@ -1,0 +1,42 @@
+namespace len03_caracteres_por_palabra
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio_x100(caracteres: u64, palabras: u64) -> u64 {
+    if palabras == 0 {
+        0
+    } else {
+        redondear_div(caracteres * 100, palabras)
+    }
+}
+
+pub fn caracteres_estimados(palabras: u64, promedio: u64) -> u64 {
+    redondear_div(palabras * promedio, 100)
+}
+
+pub fn es_palabra_larga(caracteres: u64, palabras: u64, umbral_x100: u64) -> bool {
+    if palabras == 0 {
+        false
+    } else {
+        promedio_x100(caracteres, palabras) >= umbral_x100
+    }
+}
+
+test "casos" {
+    assert promedio_x100(450, 100) == 450;
+    assert promedio_x100(100, 30) == 333;
+    assert promedio_x100(37, 8) == 463;
+    assert promedio_x100(0, 10) == 0;
+    assert promedio_x100(50, 0) == 0;
+    assert caracteres_estimados(100, 450) == 450;
+    assert caracteres_estimados(30, 333) == 100;
+    assert es_palabra_larga(450, 100, 450) == true;
+    assert es_palabra_larga(100, 30, 450) == false;
+    assert es_palabra_larga(50, 0, 1) == false;
+}

@@ -1,0 +1,43 @@
+namespace lit18_acrostico_coincidencia
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+priv fn resta_saturada(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+pub fn porcentaje_coincidencia(coincidentes: u64, total_letras: u64) -> u64 {
+    if total_letras == 0 {
+        0
+    } else {
+        redondear_div(coincidentes * 100, total_letras)
+    }
+}
+
+pub fn coincide_todo(coincidentes: u64, total_letras: u64) -> bool {
+    total_letras > 0 && coincidentes >= total_letras
+}
+
+pub fn letras_faltantes(coincidentes: u64, total_letras: u64) -> u64 {
+    resta_saturada(total_letras, coincidentes)
+}
+
+test "casos" {
+    assert porcentaje_coincidencia(7, 10) == 70;
+    assert porcentaje_coincidencia(1, 3) == 33;
+    assert porcentaje_coincidencia(2, 3) == 67;
+    assert porcentaje_coincidencia(1, 8) == 13;
+    assert porcentaje_coincidencia(5, 0) == 0;
+    assert porcentaje_coincidencia(10, 10) == 100;
+    assert coincide_todo(10, 10) == true;
+    assert coincide_todo(9, 10) == false;
+    assert coincide_todo(0, 0) == false;
+    assert letras_faltantes(7, 10) == 3;
+    assert letras_faltantes(12, 10) == 0;
+}

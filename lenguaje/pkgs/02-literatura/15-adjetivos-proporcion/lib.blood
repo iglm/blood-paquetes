@@ -1,0 +1,47 @@
+namespace lit15_adjetivos_proporcion
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn porcentaje_adjetivos(adjetivos: u64, palabras_totales: u64) -> u64 {
+    if palabras_totales == 0 {
+        0
+    } else {
+        redondear_div(adjetivos * 100, palabras_totales)
+    }
+}
+
+pub fn palabras_sin_adjetivos(palabras_totales: u64, adjetivos: u64) -> u64 {
+    if adjetivos > palabras_totales {
+        0
+    } else {
+        palabras_totales - adjetivos
+    }
+}
+
+pub fn proporcion_alta(adjetivos: u64, palabras_totales: u64, umbral: u64) -> bool {
+    if palabras_totales == 0 {
+        false
+    } else {
+        porcentaje_adjetivos(adjetivos, palabras_totales) >= umbral
+    }
+}
+
+test "casos" {
+    assert porcentaje_adjetivos(30, 200) == 15;
+    assert porcentaje_adjetivos(1, 8) == 13;
+    assert porcentaje_adjetivos(2, 3) == 67;
+    assert porcentaje_adjetivos(0, 100) == 0;
+    assert porcentaje_adjetivos(10, 0) == 0;
+    assert palabras_sin_adjetivos(200, 30) == 170;
+    assert palabras_sin_adjetivos(10, 14) == 0;
+    assert proporcion_alta(30, 200, 15) == true;
+    assert proporcion_alta(30, 200, 16) == false;
+    assert proporcion_alta(10, 0, 1) == false;
+    assert proporcion_alta(10, 0, 0) == false;
+}

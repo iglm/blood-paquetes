@@ -1,0 +1,42 @@
+namespace len09_dialogo_porcentaje
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn porcentaje(lineas_dialogo: u64, lineas_totales: u64) -> u64 {
+    if lineas_totales == 0 {
+        0
+    } else {
+        redondear_div(lineas_dialogo * 100, lineas_totales)
+    }
+}
+
+pub fn narracion(lineas_dialogo: u64, lineas_totales: u64) -> u64 {
+    if lineas_dialogo >= lineas_totales {
+        0
+    } else {
+        lineas_totales - lineas_dialogo
+    }
+}
+
+pub fn predomina_dialogo(lineas_dialogo: u64, lineas_totales: u64) -> bool {
+    lineas_totales > 0 && lineas_dialogo * 2 > lineas_totales
+}
+
+test "casos" {
+    assert porcentaje(45, 60) == 75;
+    assert porcentaje(1, 3) == 33;
+    assert porcentaje(2, 3) == 67;
+    assert porcentaje(3, 8) == 38;
+    assert porcentaje(0, 40) == 0;
+    assert porcentaje(10, 0) == 0;
+    assert narracion(45, 60) == 15;
+    assert narracion(60, 60) == 0;
+    assert predomina_dialogo(31, 60) == true;
+    assert predomina_dialogo(30, 60) == false;
+}

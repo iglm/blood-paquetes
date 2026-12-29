@@ -1,0 +1,53 @@
+namespace lit11_personajes_por_escena
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio_por_escena(personajes: u64, escenas: u64) -> u64 {
+    if escenas == 0 {
+        0
+    } else {
+        redondear_div(personajes, escenas)
+    }
+}
+
+pub fn personajes_restantes(personajes: u64, escenas: u64) -> u64 {
+    if escenas == 0 {
+        0
+    } else {
+        personajes - (personajes / escenas) * escenas
+    }
+}
+
+pub fn reparto_exacto(personajes: u64, escenas: u64) -> bool {
+    if personajes == 0 {
+        false
+    } else {
+        if escenas == 0 {
+            false
+        } else {
+            personajes_restantes(personajes, escenas) == 0
+        }
+    }
+}
+
+test "casos" {
+    assert promedio_por_escena(24, 6) == 4;
+    assert promedio_por_escena(25, 6) == 4;
+    assert promedio_por_escena(27, 6) == 5;
+    assert promedio_por_escena(10, 4) == 3;
+    assert promedio_por_escena(0, 5) == 0;
+    assert promedio_por_escena(12, 0) == 0;
+    assert personajes_restantes(25, 6) == 1;
+    assert personajes_restantes(24, 6) == 0;
+    assert personajes_restantes(10, 0) == 0;
+    assert reparto_exacto(24, 6) == true;
+    assert reparto_exacto(25, 6) == false;
+    assert reparto_exacto(10, 0) == false;
+    assert reparto_exacto(0, 5) == false;
+}

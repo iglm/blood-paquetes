@@ -1,0 +1,48 @@
+namespace len05_indice_legibilidad
+
+pub fn penalizacion_total(palabras: u64, oraciones: u64, silabas: u64) -> u64 {
+    if oraciones == 0 {
+        0
+    } else {
+        if palabras == 0 {
+            0
+        } else {
+            palabras / oraciones + silabas * 10 / palabras
+        }
+    }
+}
+
+pub fn indice_legibilidad(palabras: u64, oraciones: u64, silabas: u64) -> u64 {
+    if oraciones == 0 {
+        0
+    } else {
+        if palabras == 0 {
+            0
+        } else {
+            if penalizacion_total(palabras, oraciones, silabas) >= 100 {
+                0
+            } else {
+                100 - penalizacion_total(palabras, oraciones, silabas)
+            }
+        }
+    }
+}
+
+pub fn es_legible(indice: u64, umbral: u64) -> bool {
+    indice >= umbral
+}
+
+test "casos" {
+    assert penalizacion_total(200, 10, 300) == 35;
+    assert penalizacion_total(100, 10, 120) == 22;
+    assert penalizacion_total(300, 10, 600) == 50;
+    assert penalizacion_total(0, 5, 0) == 0;
+    assert penalizacion_total(100, 0, 150) == 0;
+    assert indice_legibilidad(200, 10, 300) == 65;
+    assert indice_legibilidad(100, 10, 120) == 78;
+    assert indice_legibilidad(50, 10, 60) == 83;
+    assert indice_legibilidad(1000, 10, 3000) == 0;
+    assert indice_legibilidad(100, 0, 150) == 0;
+    assert es_legible(65, 60) == true;
+    assert es_legible(50, 60) == false;
+}

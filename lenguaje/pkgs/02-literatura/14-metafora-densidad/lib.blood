@@ -1,0 +1,43 @@
+namespace lit14_metafora_densidad
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn por_mil(metaforas: u64, palabras: u64) -> u64 {
+    if palabras == 0 {
+        0
+    } else {
+        redondear_div(metaforas * 1000, palabras)
+    }
+}
+
+pub fn metaforas_esperadas(palabras: u64, densidad_por_mil: u64) -> u64 {
+    redondear_div(palabras * densidad_por_mil, 1000)
+}
+
+pub fn densidad_alta(metaforas: u64, palabras: u64, umbral_por_mil: u64) -> bool {
+    if palabras == 0 {
+        false
+    } else {
+        por_mil(metaforas, palabras) >= umbral_por_mil
+    }
+}
+
+test "casos" {
+    assert por_mil(15, 3000) == 5;
+    assert por_mil(7, 2000) == 4;
+    assert por_mil(1, 3) == 333;
+    assert por_mil(0, 1000) == 0;
+    assert por_mil(5, 0) == 0;
+    assert metaforas_esperadas(4000, 5) == 20;
+    assert metaforas_esperadas(1500, 3) == 5;
+    assert densidad_alta(15, 3000, 5) == true;
+    assert densidad_alta(15, 3000, 6) == false;
+    assert densidad_alta(5, 0, 1) == false;
+    assert densidad_alta(5, 0, 0) == false;
+}

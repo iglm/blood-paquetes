@@ -1,0 +1,30 @@
+namespace lit19_haiku_silabas
+
+priv fn diferencia_absoluta(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { b - a }
+}
+
+pub fn es_haiku(verso1: u64, verso2: u64, verso3: u64) -> bool {
+    verso1 == 5 && verso2 == 7 && verso3 == 5
+}
+
+pub fn total_silabas(verso1: u64, verso2: u64, verso3: u64) -> u64 {
+    verso1 + verso2 + verso3
+}
+
+pub fn desviacion_total(verso1: u64, verso2: u64, verso3: u64) -> u64 {
+    diferencia_absoluta(verso1, 5) + diferencia_absoluta(verso2, 7) + diferencia_absoluta(verso3, 5)
+}
+
+test "casos" {
+    assert es_haiku(5, 7, 5) == true;
+    assert es_haiku(5, 7, 6) == false;
+    assert es_haiku(4, 7, 5) == false;
+    assert es_haiku(5, 6, 5) == false;
+    assert total_silabas(5, 7, 5) == 17;
+    assert total_silabas(5, 7, 6) == 18;
+    assert total_silabas(0, 0, 0) == 0;
+    assert desviacion_total(5, 7, 5) == 0;
+    assert desviacion_total(6, 8, 6) == 3;
+    assert desviacion_total(0, 0, 0) == 17;
+}

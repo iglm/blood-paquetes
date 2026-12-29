@@ -1,0 +1,56 @@
+namespace len10_escenas_por_capitulo
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio(total_escenas: u64, capitulos: u64) -> u64 {
+    if capitulos == 0 {
+        0
+    } else {
+        redondear_div(total_escenas, capitulos)
+    }
+}
+
+pub fn resto(total_escenas: u64, capitulos: u64) -> u64 {
+    if capitulos == 0 {
+        0
+    } else {
+        total_escenas % capitulos
+    }
+}
+
+pub fn es_uniforme(total_escenas: u64, capitulos: u64) -> bool {
+    if total_escenas == 0 {
+        false
+    } else {
+        if capitulos == 0 {
+            false
+        } else {
+            total_escenas % capitulos == 0
+        }
+    }
+}
+
+pub fn escenas_para_capitulos(escenas_por_capitulo: u64, capitulos: u64) -> u64 {
+    escenas_por_capitulo * capitulos
+}
+
+test "casos" {
+    assert promedio(48, 12) == 4;
+    assert promedio(50, 12) == 4;
+    assert promedio(54, 12) == 5;
+    assert promedio(10, 0) == 0;
+    assert resto(50, 12) == 2;
+    assert resto(48, 12) == 0;
+    assert es_uniforme(48, 12) == true;
+    assert es_uniforme(50, 12) == false;
+    assert es_uniforme(10, 0) == false;
+    assert es_uniforme(0, 5) == false;
+    assert escenas_para_capitulos(4, 12) == 48;
+    assert escenas_para_capitulos(0, 12) == 0;
+}

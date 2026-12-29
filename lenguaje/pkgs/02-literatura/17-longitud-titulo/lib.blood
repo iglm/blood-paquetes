@@ -1,0 +1,31 @@
+namespace lit17_longitud_titulo
+
+priv fn resta_saturada(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+pub fn en_rango(palabras: u64, minimo: u64, maximo: u64) -> bool {
+    minimo <= maximo && palabras >= minimo && palabras <= maximo
+}
+
+pub fn exceso_palabras(palabras: u64, maximo: u64) -> u64 {
+    resta_saturada(palabras, maximo)
+}
+
+pub fn faltantes_para_minimo(palabras: u64, minimo: u64) -> u64 {
+    resta_saturada(minimo, palabras)
+}
+
+test "casos" {
+    assert en_rango(5, 3, 8) == true;
+    assert en_rango(3, 3, 8) == true;
+    assert en_rango(8, 3, 8) == true;
+    assert en_rango(2, 3, 8) == false;
+    assert en_rango(9, 3, 8) == false;
+    assert en_rango(5, 8, 3) == false;
+    assert exceso_palabras(12, 8) == 4;
+    assert exceso_palabras(8, 8) == 0;
+    assert exceso_palabras(5, 8) == 0;
+    assert faltantes_para_minimo(2, 3) == 1;
+    assert faltantes_para_minimo(5, 3) == 0;
+}

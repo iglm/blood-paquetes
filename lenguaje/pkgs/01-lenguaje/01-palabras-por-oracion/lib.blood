@@ -1,0 +1,42 @@
+namespace len01_palabras_por_oracion
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio_x100(palabras: u64, oraciones: u64) -> u64 {
+    if oraciones == 0 {
+        0
+    } else {
+        redondear_div(palabras * 100, oraciones)
+    }
+}
+
+pub fn palabras_estimadas(oraciones: u64, promedio: u64) -> u64 {
+    redondear_div(oraciones * promedio, 100)
+}
+
+pub fn es_oracion_larga(palabras: u64, oraciones: u64, umbral_x100: u64) -> bool {
+    if oraciones == 0 {
+        false
+    } else {
+        promedio_x100(palabras, oraciones) >= umbral_x100
+    }
+}
+
+test "casos" {
+    assert promedio_x100(120, 6) == 2000;
+    assert promedio_x100(100, 6) == 1667;
+    assert promedio_x100(10, 3) == 333;
+    assert promedio_x100(0, 5) == 0;
+    assert promedio_x100(50, 0) == 0;
+    assert palabras_estimadas(6, 2000) == 120;
+    assert palabras_estimadas(6, 1667) == 100;
+    assert es_oracion_larga(120, 6, 2000) == true;
+    assert es_oracion_larga(100, 6, 2000) == false;
+    assert es_oracion_larga(50, 0, 1) == false;
+}

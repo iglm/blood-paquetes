@@ -1,0 +1,42 @@
+namespace len04_densidad_lexica
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn por_mil(unicas: u64, total: u64) -> u64 {
+    if total == 0 {
+        0
+    } else {
+        redondear_div(unicas * 1000, total)
+    }
+}
+
+pub fn unicas_estimadas(total: u64, densidad: u64) -> u64 {
+    redondear_div(total * densidad, 1000)
+}
+
+pub fn es_densidad_alta(unicas: u64, total: u64, umbral_por_mil: u64) -> bool {
+    if total == 0 {
+        false
+    } else {
+        por_mil(unicas, total) >= umbral_por_mil
+    }
+}
+
+test "casos" {
+    assert por_mil(60, 100) == 600;
+    assert por_mil(1, 3) == 333;
+    assert por_mil(2, 3) == 667;
+    assert por_mil(0, 10) == 0;
+    assert por_mil(5, 0) == 0;
+    assert unicas_estimadas(100, 600) == 60;
+    assert unicas_estimadas(300, 667) == 200;
+    assert es_densidad_alta(60, 100, 600) == true;
+    assert es_densidad_alta(1, 3, 600) == false;
+    assert es_densidad_alta(5, 0, 1) == false;
+}

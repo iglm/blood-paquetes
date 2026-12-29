@@ -1,0 +1,47 @@
+namespace lit13_estribillo_porcentaje
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn porcentaje_estribillo(versos_estribillo: u64, versos_totales: u64) -> u64 {
+    if versos_totales == 0 {
+        0
+    } else {
+        redondear_div(versos_estribillo * 100, versos_totales)
+    }
+}
+
+pub fn versos_sin_estribillo(versos_totales: u64, versos_estribillo: u64) -> u64 {
+    if versos_estribillo > versos_totales {
+        0
+    } else {
+        versos_totales - versos_estribillo
+    }
+}
+
+pub fn supera_umbral(versos_estribillo: u64, versos_totales: u64, umbral: u64) -> bool {
+    if versos_totales == 0 {
+        false
+    } else {
+        porcentaje_estribillo(versos_estribillo, versos_totales) >= umbral
+    }
+}
+
+test "casos" {
+    assert porcentaje_estribillo(12, 48) == 25;
+    assert porcentaje_estribillo(1, 3) == 33;
+    assert porcentaje_estribillo(2, 3) == 67;
+    assert porcentaje_estribillo(0, 40) == 0;
+    assert porcentaje_estribillo(10, 0) == 0;
+    assert versos_sin_estribillo(48, 12) == 36;
+    assert versos_sin_estribillo(10, 14) == 0;
+    assert supera_umbral(12, 48, 25) == true;
+    assert supera_umbral(12, 48, 26) == false;
+    assert supera_umbral(10, 0, 1) == false;
+    assert supera_umbral(10, 0, 0) == false;
+}

@@ -1,0 +1,47 @@
+namespace len07_silabas_por_verso
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio(total_silabas: u64, versos: u64) -> u64 {
+    if versos == 0 {
+        0
+    } else {
+        redondear_div(total_silabas, versos)
+    }
+}
+
+pub fn diferencia(silabas: u64, objetivo: u64) -> u64 {
+    if silabas >= objetivo {
+        silabas - objetivo
+    } else {
+        objetivo - silabas
+    }
+}
+
+pub fn encaja(silabas: u64, objetivo: u64) -> bool {
+    silabas == objetivo
+}
+
+pub fn encaja_con_tolerancia(silabas: u64, objetivo: u64, tolerancia: u64) -> bool {
+    diferencia(silabas, objetivo) <= tolerancia
+}
+
+test "casos" {
+    assert promedio(112, 14) == 8;
+    assert promedio(100, 14) == 7;
+    assert promedio(105, 14) == 8;
+    assert promedio(50, 0) == 0;
+    assert diferencia(11, 8) == 3;
+    assert diferencia(8, 11) == 3;
+    assert diferencia(8, 8) == 0;
+    assert encaja(11, 11) == true;
+    assert encaja(10, 11) == false;
+    assert encaja_con_tolerancia(10, 11, 1) == true;
+    assert encaja_con_tolerancia(9, 11, 1) == false;
+}

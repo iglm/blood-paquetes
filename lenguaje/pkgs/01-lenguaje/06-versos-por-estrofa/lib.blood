@@ -1,0 +1,52 @@
+namespace len06_versos_por_estrofa
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio(total_versos: u64, estrofas: u64) -> u64 {
+    if estrofas == 0 {
+        0
+    } else {
+        redondear_div(total_versos, estrofas)
+    }
+}
+
+pub fn resto(total_versos: u64, estrofas: u64) -> u64 {
+    if estrofas == 0 {
+        0
+    } else {
+        total_versos % estrofas
+    }
+}
+
+pub fn es_regular(total_versos: u64, estrofas: u64) -> bool {
+    if total_versos == 0 {
+        false
+    } else {
+        if estrofas == 0 {
+            false
+        } else {
+            total_versos % estrofas == 0
+        }
+    }
+}
+
+test "casos" {
+    assert promedio(28, 7) == 4;
+    assert promedio(25, 6) == 4;
+    assert promedio(27, 6) == 5;
+    assert promedio(14, 4) == 4;
+    assert promedio(10, 0) == 0;
+    assert resto(25, 6) == 1;
+    assert resto(28, 7) == 0;
+    assert resto(10, 0) == 0;
+    assert es_regular(28, 7) == true;
+    assert es_regular(25, 6) == false;
+    assert es_regular(10, 0) == false;
+    assert es_regular(0, 5) == false;
+}

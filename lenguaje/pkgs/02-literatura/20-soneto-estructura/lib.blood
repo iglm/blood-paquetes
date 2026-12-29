@@ -1,0 +1,35 @@
+namespace lit20_soneto_estructura
+
+priv fn resta_saturada(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+pub fn es_soneto(versos: u64, estrofa1: u64, estrofa2: u64, estrofa3: u64, estrofa4: u64) -> bool {
+    versos == 14 && estrofa1 == 4 && estrofa2 == 4 && estrofa3 == 3 && estrofa4 == 3
+}
+
+pub fn versos_faltantes(versos: u64) -> u64 {
+    resta_saturada(14, versos)
+}
+
+pub fn versos_sobrantes(versos: u64) -> u64 {
+    resta_saturada(versos, 14)
+}
+
+pub fn total_versos_estrofas(estrofa1: u64, estrofa2: u64, estrofa3: u64, estrofa4: u64) -> u64 {
+    estrofa1 + estrofa2 + estrofa3 + estrofa4
+}
+
+test "casos" {
+    assert es_soneto(14, 4, 4, 3, 3) == true;
+    assert es_soneto(13, 4, 4, 3, 3) == false;
+    assert es_soneto(14, 4, 4, 4, 2) == false;
+    assert es_soneto(14, 3, 3, 4, 4) == false;
+    assert versos_faltantes(11) == 3;
+    assert versos_faltantes(14) == 0;
+    assert versos_faltantes(16) == 0;
+    assert versos_sobrantes(16) == 2;
+    assert versos_sobrantes(14) == 0;
+    assert total_versos_estrofas(4, 4, 3, 3) == 14;
+    assert total_versos_estrofas(4, 4, 4, 2) == 14;
+}

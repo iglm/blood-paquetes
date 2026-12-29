@@ -1,0 +1,38 @@
+namespace lit16_verbos_proporcion
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn porcentaje_verbos(verbos: u64, total_palabras: u64) -> u64 {
+    if total_palabras == 0 {
+        0
+    } else {
+        redondear_div(verbos * 100, total_palabras)
+    }
+}
+
+pub fn supera_umbral(verbos: u64, total_palabras: u64, umbral: u64) -> bool {
+    total_palabras > 0 && porcentaje_verbos(verbos, total_palabras) >= umbral
+}
+
+pub fn proporcion_valida(verbos: u64, total_palabras: u64) -> bool {
+    total_palabras > 0 && verbos <= total_palabras
+}
+
+test "casos" {
+    assert porcentaje_verbos(25, 100) == 25;
+    assert porcentaje_verbos(1, 3) == 33;
+    assert porcentaje_verbos(2, 3) == 67;
+    assert porcentaje_verbos(1, 8) == 13;
+    assert porcentaje_verbos(0, 0) == 0;
+    assert supera_umbral(30, 100, 25) == true;
+    assert supera_umbral(10, 100, 25) == false;
+    assert supera_umbral(10, 0, 25) == false;
+    assert proporcion_valida(30, 100) == true;
+    assert proporcion_valida(120, 100) == false;
+}

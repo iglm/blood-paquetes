@@ -1,0 +1,42 @@
+namespace len02_oraciones_por_parrafo
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn promedio_x100(oraciones: u64, parrafos: u64) -> u64 {
+    if parrafos == 0 {
+        0
+    } else {
+        redondear_div(oraciones * 100, parrafos)
+    }
+}
+
+pub fn oraciones_estimadas(parrafos: u64, promedio: u64) -> u64 {
+    redondear_div(parrafos * promedio, 100)
+}
+
+pub fn es_parrafo_largo(oraciones: u64, parrafos: u64, umbral_x100: u64) -> bool {
+    if parrafos == 0 {
+        false
+    } else {
+        promedio_x100(oraciones, parrafos) >= umbral_x100
+    }
+}
+
+test "casos" {
+    assert promedio_x100(24, 6) == 400;
+    assert promedio_x100(10, 3) == 333;
+    assert promedio_x100(7, 2) == 350;
+    assert promedio_x100(0, 4) == 0;
+    assert promedio_x100(9, 0) == 0;
+    assert oraciones_estimadas(6, 400) == 24;
+    assert oraciones_estimadas(3, 333) == 10;
+    assert es_parrafo_largo(24, 6, 400) == true;
+    assert es_parrafo_largo(10, 3, 400) == false;
+    assert es_parrafo_largo(9, 0, 1) == false;
+}

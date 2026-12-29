@@ -1,0 +1,42 @@
+namespace lit12_tiempo_lectura_poema
+
+priv fn redondear_div(numerador: u64, denominador: u64) -> u64 {
+    if denominador == 0 {
+        0
+    } else {
+        (numerador * 2 + denominador) / (denominador * 2)
+    }
+}
+
+pub fn minutos_lectura(versos: u64, versos_por_minuto: u64) -> u64 {
+    if versos_por_minuto == 0 {
+        0
+    } else {
+        (versos + versos_por_minuto - 1) / versos_por_minuto
+    }
+}
+
+pub fn segundos_lectura(versos: u64, versos_por_minuto: u64) -> u64 {
+    if versos_por_minuto == 0 {
+        0
+    } else {
+        redondear_div(versos * 60, versos_por_minuto)
+    }
+}
+
+pub fn versos_en_minutos(minutos: u64, versos_por_minuto: u64) -> u64 {
+    minutos * versos_por_minuto
+}
+
+test "casos" {
+    assert minutos_lectura(40, 10) == 4;
+    assert minutos_lectura(41, 10) == 5;
+    assert minutos_lectura(14, 7) == 2;
+    assert minutos_lectura(0, 10) == 0;
+    assert minutos_lectura(30, 0) == 0;
+    assert segundos_lectura(30, 12) == 150;
+    assert segundos_lectura(10, 7) == 86;
+    assert segundos_lectura(14, 0) == 0;
+    assert versos_en_minutos(5, 12) == 60;
+    assert versos_en_minutos(0, 12) == 0;
+}
