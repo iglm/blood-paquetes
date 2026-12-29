@@ -1,2 +1,5 @@
-package "proporciones-imagenes"
-version "0.1.0"
+Package {
+    name: "proporciones_imagenes"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,2 +1,5 @@
-package "escalas-tipografia"
-version "0.1.0"
+Package {
+    name: "escalas_tipografia"
+    version: "0.1.0"
+    caps: []
+}

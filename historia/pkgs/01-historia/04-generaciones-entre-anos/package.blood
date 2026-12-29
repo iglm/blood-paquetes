@@ -1,1 +1,5 @@
-Package { name: "his04_generaciones_entre_anos" src: "." caps: [] }
+Package {
+    name: "his04_generaciones_entre_anos"
+    version: "0.1.0"
+    caps: []
+}

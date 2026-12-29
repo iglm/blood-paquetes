@@ -1,1 +1,5 @@
-package "reproduccion-bovina"
+Package {
+    name: "reproduccion_bovina"
+    version: "0.1.0"
+    caps: []
+}

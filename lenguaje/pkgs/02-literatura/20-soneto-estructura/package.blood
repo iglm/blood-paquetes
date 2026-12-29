@@ -1,1 +1,5 @@
-Package { name: "lit20_soneto_estructura" src: "." caps: [] }
+Package {
+    name: "lit20_soneto_estructura"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-package "nino-nina"
+Package {
+    name: "nino_nina"
+    version: "0.1.0"
+    caps: []
+}

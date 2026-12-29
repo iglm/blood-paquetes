@@ -1,1 +1,5 @@
-package "aguacate"
+Package {
+    name: "aguacate"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-package "produccion-leche"
+Package {
+    name: "produccion_leche"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-package "horas-sol"
+Package {
+    name: "horas_sol"
+    version: "0.1.0"
+    caps: []
+}

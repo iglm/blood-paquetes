@@ -1,1 +1,5 @@
-Package { name: "art11_area_lienzo" src: "." caps: [] }
+Package {
+    name: "art11_area_lienzo"
+    version: "0.1.0"
+    caps: []
+}

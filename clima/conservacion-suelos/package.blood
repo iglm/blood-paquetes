@@ -1,1 +1,5 @@
-package "conservacion-suelos"
+Package {
+    name: "conservacion_suelos"
+    version: "0.1.0"
+    caps: []
+}

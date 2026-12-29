@@ -1,4 +1,5 @@
-// Paquete tres-en-raya de blood-paquetes, ola 4.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "tres-en-raya"
-version "0.1.0"
+Package {
+    name: "tres_en_raya"
+    version: "0.1.0"
+    caps: []
+}

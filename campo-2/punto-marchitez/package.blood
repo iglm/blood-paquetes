@@ -1,1 +1,5 @@
-package "punto-marchitez"
+Package {
+    name: "punto_marchitez"
+    version: "0.1.0"
+    caps: []
+}

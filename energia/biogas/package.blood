@@ -1,1 +1,5 @@
-package "biogas"
+Package {
+    name: "biogas"
+    version: "0.1.0"
+    caps: []
+}

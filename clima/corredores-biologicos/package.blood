@@ -1,1 +1,5 @@
-package "corredores-biologicos"
+Package {
+    name: "corredores_biologicos"
+    version: "0.1.0"
+    caps: []
+}

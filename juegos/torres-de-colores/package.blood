@@ -1,4 +1,5 @@
-// Paquete torres-de-colores de blood-paquetes, ola 4.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "torres-de-colores"
-version "0.1.0"
+Package {
+    name: "torres_de_colores"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-Package { name: "lit18_acrostico_coincidencia" src: "." caps: [] }
+Package {
+    name: "lit18_acrostico_coincidencia"
+    version: "0.1.0"
+    caps: []
+}

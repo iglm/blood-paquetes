@@ -1,1 +1,5 @@
-Package { name: "his10_anos_hasta_aniversario" src: "." caps: [] }
+Package {
+    name: "his10_anos_hasta_aniversario"
+    version: "0.1.0"
+    caps: []
+}

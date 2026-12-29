@@ -1,2 +1,5 @@
-package "compresion-conceptual"
-version "0.1.0"
+Package {
+    name: "compresion_conceptual"
+    version: "0.1.0"
+    caps: []
+}

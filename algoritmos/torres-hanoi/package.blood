@@ -1,4 +1,5 @@
-// Paquete torres-hanoi de blood-paquetes, ola 3.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "torres-hanoi"
-version "0.1.0"
+Package {
+    name: "torres_hanoi"
+    version: "0.1.0"
+    caps: []
+}

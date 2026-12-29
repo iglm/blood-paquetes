@@ -1,1 +1,5 @@
-package "carga-animal"
+Package {
+    name: "carga_animal"
+    version: "0.1.0"
+    caps: []
+}

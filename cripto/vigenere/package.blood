@@ -1,2 +1,5 @@
-package "vigenere"
-version "0.1.0"
+Package {
+    name: "vigenere"
+    version: "0.1.0"
+    caps: []
+}

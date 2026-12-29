@@ -1,1 +1,5 @@
-package "paneles-solares"
+Package {
+    name: "paneles_solares"
+    version: "0.1.0"
+    caps: []
+}

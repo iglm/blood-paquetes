@@ -1,2 +1,5 @@
-package "metadatos-seo"
-version "0.1.0"
+Package {
+    name: "metadatos_seo"
+    version: "0.1.0"
+    caps: []
+}

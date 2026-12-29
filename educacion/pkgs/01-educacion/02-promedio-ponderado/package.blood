@@ -1,1 +1,5 @@
-Package { name: "edu02_promedio_ponderado" src: "." caps: [] }
+Package {
+    name: "edu02_promedio_ponderado"
+    version: "0.1.0"
+    caps: []
+}

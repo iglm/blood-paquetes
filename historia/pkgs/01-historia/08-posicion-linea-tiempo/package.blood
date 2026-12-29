@@ -1,1 +1,5 @@
-Package { name: "his08_posicion_linea_tiempo" src: "." caps: [] }
+Package {
+    name: "his08_posicion_linea_tiempo"
+    version: "0.1.0"
+    caps: []
+}

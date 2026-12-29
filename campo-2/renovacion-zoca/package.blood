@@ -1,1 +1,5 @@
-package "renovacion-zoca"
+Package {
+    name: "renovacion_zoca"
+    version: "0.1.0"
+    caps: []
+}

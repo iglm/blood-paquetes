@@ -1,1 +1,5 @@
-Package { name: "geo16_area_territorio" src: "." caps: [] }
+Package {
+    name: "geo16_area_territorio"
+    version: "0.1.0"
+    caps: []
+}

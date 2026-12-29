@@ -1,4 +1,5 @@
-// Paquete n-reinas de blood-paquetes, ola 3.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "n-reinas"
-version "0.1.0"
+Package {
+    name: "n_reinas"
+    version: "0.1.0"
+    caps: []
+}

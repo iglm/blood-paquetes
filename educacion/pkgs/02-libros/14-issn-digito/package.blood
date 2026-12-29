@@ -1,1 +1,5 @@
-Package { name: "lib14_issn_digito" src: "." caps: [] }
+Package {
+    name: "lib14_issn_digito"
+    version: "0.1.0"
+    caps: []
+}

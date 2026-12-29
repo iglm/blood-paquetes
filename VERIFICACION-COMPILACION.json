@@ -1,0 +1,4478 @@
+{
+ "total": 500,
+ "ok": 265,
+ "fail": 235,
+ "seconds": 109.7,
+ "results": [
+  {
+   "pkg": "algoritmos/arboles-binarios",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "13 |  contiene(a, a.nodos[i].der, x) }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/busqueda-binaria",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "7 |   if v[mid] == x { return mid }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/busqueda-interpolacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "9 |   let pos = lo + (hi - 1 - lo) * (x - v[lo]) / (v[hi - 1] - v[lo])",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/busqueda-lineal",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "6 |  while i < v.len() { if v[i] == x { return i }; i += 1 }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/caminos-minimos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "algoritmos/dijkstra",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "13 |   while e < aristas.len() { if aristas[e].desde == u { let nd = dist[u] + aristas[e].peso",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/dp-mochila",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "algoritmos/fibonacci-memoizado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/grafos-bfs",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "algoritmos/grafos-dfs",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "4 |  let o = dfs(a, 0, [false, false, false], [])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/listas-enlazadas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "9 |  while i >= 0 { s += l.nodos[i].valor; i = l.nodos[i].siguiente }; s }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/mergesort",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "5 |  if v.len() < 2 { return v }",
+    "  hint: change parameter `v` to `move v: T` (and pass `move` at call sites), or pass `v.clone()` here",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/n-reinas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "15 |  while col < n { if seguro(reinas, fila, col) { reinas[fila] = col; total += contar(n, fila + 1, mut reinas) }; col += 1 }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/ordenamiento-burbuja",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 |  let v = ordenar([5, 1, 4, 1, 3])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/ordenamiento-insercion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 |  let v = ordenar([9, 2, 7, 2])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/ordenamiento-seleccion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 |  let v = ordenar([3, 3, 1, 8])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/pilas-arreglos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "algoritmos/quicksort",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 |  let v = ordenar([7, 2, 9, 4, 2])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/recorridos-arbol",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "4 |  let r = inorden(n, 0, [])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "algoritmos/torres-hanoi",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 |  let m = hanoi(3, 0, 2, 1, [])",
+    "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "archivos/argumentos-cli",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "15 |     defecto",
+    "  hint: change parameter `defecto` to `move defecto: T` (and pass `move` at call sites), or pass `defecto.clone()` here",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "archivos/bitacoras",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "archivos/busqueda-carpetas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "archivos/codigos-salida",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/compresion-conceptual",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "archivos/config-ini",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "7 | pub fn poner(mut c: Config, clave: str, valor: u64) { c.pares.push(Par { clave: clave, valor: valor }) }",
+    "  hint: change parameter `clave` to `move clave: T` (and pass `move` at call sites), or pass `clave.clone()` here",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "archivos/copias-seguridad",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/cron-basico",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "8 | pub fn diario(hora: u64, minuto: u64) -> Cron { Cron { minuto: minuto, hora: hora } }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "archivos/duplicados-huella",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "archivos/extensiones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/fechas-archivo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/papelera-segura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "archivos/permisos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/procesos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/registros-rotados",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/rutas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "9 | pub fn ultimo(r: Ruta) -> Option<str> { if r.segmentos.len() == 0 { .None } else { .Some(r.segmentos[r.segmentos.len() - 1]) } }",
+    "  hint: change parameter `r` to `move r: T` (and pass `move` at call sites), or pass `r.clone()` here",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "archivos/senales",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/tamanos-legibles",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/temporizadores",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "archivos/variables-entorno",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "10 |     defecto",
+    "  hint: change parameter `defecto` to `move defecto: T` (and pass `move` at call sites), or pass `defecto.clone()` here",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/abonos-organicos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/bioinsumos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/bocashi-acidos-humicos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/broca",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/capacidad-campo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/coberturas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/compost",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/distancias-sombrio",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/fertilizacion-analisis",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/fertirriego",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/lamina-riego",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/materia-organica",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/ph-encalado-fino",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/picudo-platano",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/poda-formacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/punto-marchitez",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/renovacion-zoca",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/roya-cafe",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/sigatoka",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "campo-2/textura-suelo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/calidad-agua",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/caudales",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/conservacion-suelos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/corredores-biologicos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/cuencas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/erosion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/estaciones",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/fases-lunares",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/fotoperiodo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/horas-sol",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/huella-carbono-finca",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/humedad-relativa",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/indices-biodiversidad",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/nino-nina",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/polinizadores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/presion-atmosferica",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/punto-rocio",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/radiacion-solar",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/temperatura-altitud",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "clima/viento",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cocina/agua-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/compost-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/compras-mercado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/conservacion-alimentos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/conversiones-cocina",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/costura-basica",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/energia-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/inventario-despensa",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/jardineria-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/lavado-ropa",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/limpieza-rutinas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/mascotas-cuidado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/nevera-organizacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/planchado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/presupuesto-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/recetas-escalado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/reciclaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/seguridad-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/temperaturas-horno",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cocina/tiempos-coccion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/aislamiento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/cemento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/cimientos-estructura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/columnas-estructura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/concreto-mezclas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/electricidad-hogar",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/escaleras",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/griferia",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/iluminacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/ladrillos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/muros",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/pintura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/pisos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/plomeria",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/puertas-ventanas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/seguridad-obra",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/techos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/tuberias",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/ventilacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "construccion/vigas-estructura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "cripto/adler",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/aleatoriedad-semilla-congruencial",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/base32",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/base58",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/base85",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/checksums",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/cifrado-cesar",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/crc32",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/entropia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/fisher-yates",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/fnv",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/hamming",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/murmur-conceptual",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/percent-encoding",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/punycode-basico",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/reed-solomon-conceptual",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/sustitucion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/transposicion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/vigenere",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cripto/xor",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/aguacate",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/cacao",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/cana-panelera",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/cebolla",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/citricos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/coco",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/forestales",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/frijol",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/granadilla",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/guayaba",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/lulo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/maiz",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/mango",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/maracuya",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/mora",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/papa",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/papaya",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/pina",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/tomate",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "cultivos/yuca",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_agrupaciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_aleatorios",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_conjuntos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_correlacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_csv",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=3 executed=0 passed=3 failed=0 skipped=0 refused=0 cached=3"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_desviacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_filtros",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_histogramas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_json",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=3 executed=0 passed=3 failed=0 skipped=0 refused=0 cached=3"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_limpieza",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_matrices",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_mediana",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_percentiles",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_promedios",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_regresion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_series",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_tabla",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_tipos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=2 executed=0 passed=2 failed=0 skipped=0 refused=0 cached=2"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_unidades",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_vectores",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_arbitraje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_atletismo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_calentamiento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_ciclismo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_entrenamiento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_esports",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_estadisticas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_estiramiento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_extremos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_futbol_reglas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_hidratacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_lesiones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_ligas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_natacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_nutricion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_olimpiadas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_patinaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_posiciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_records",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_torneos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/01-nota-porcentaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/02-promedio-ponderado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/03-escala-nota-cinco",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/04-asistencia-porcentaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/05-creditos-por-horas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/06-tiempo-por-pregunta",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/07-nivel-lectura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/08-repeticion-espaciada",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/09-meta-estudio",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/10-avance-curso",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/11-avance-libro",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 | /// Avance de lectura de un libro: porcentaje le\u00eddo y p\u00e1ginas restantes.",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/12-palabras-por-capitulo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 | /// Palabras por cap\u00edtulo y estimaci\u00f3n de cap\u00edtulos de un manuscrito.",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/13-isbn10-digito",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 | /// D\u00edgito de control ISBN-10 a partir de los nueve primeros d\u00edgitos",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/14-issn-digito",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 | /// D\u00edgito de control ISSN a partir de los siete primeros d\u00edgitos",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/15-paginas-por-dia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "3 | /// Ritmo de lectura: p\u00e1ginas por d\u00eda necesarias y d\u00edas para terminar.",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/16-pagina-en-rango",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/17-edicion-siguiente",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/18-precio-descuento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/19-regalias",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/02-libros/20-capitulo-en-pagina",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "electronica/baterias",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/cables-calibres",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/capacitores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/diodos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/energia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/frecuencia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/fuentes",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/fusibles",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/inductores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/led",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/ley-ohm",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/motores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/potencia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/reles",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/resistencias-serie-paralelo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/seguridad-electrica",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/sensores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/transformadores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/transistores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "electronica/voltaje-corriente",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/acueducto-veredal",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/aspersion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/baterias-solares",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/biodigestor",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/biogas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/bombeo-solar",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/canales",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/captacion-lluvia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/estufas-mejoradas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/filtros-agua",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/hidroelectrica-pequena",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/inversor",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/lena-eficiente",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/paneles-solares",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/potabilizacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/pozos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/regulador",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/reservorios",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/riego-goteo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "energia/tanques",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_amortizacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_balances",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_comisiones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_cuotas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_descuentos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_divisas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_equilibrio",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_facturacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_flujo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_interes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_inventario",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_iva",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_nomina",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_precios",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_prestaciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_presupuestos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_recibos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_redondeo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_retenciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "finanzas/finanzas/finanzas_suscripciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/aforo-forraje",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/apicultura",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/avicultura",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/carga-animal",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/desparasitacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/destete",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/ensilaje",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/gestacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/grasa-proteina-leche",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/heno",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/mastitis",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/ordeno",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/pasturas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/porcicultura",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/produccion-leche",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/razas-bovinas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/reproduccion-bovina",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/rotacion-potreros",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/sales-mineralizadas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "ganaderia/vacunas-ganaderas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused : no matching tests",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/01-siglo-de-ano",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/02-decada-de-ano",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/03-milenio-de-ano",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/04-generaciones-entre-anos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/05-duracion-reinado",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/06-antiguedad-desde-ano",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/07-centenario-de-evento",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/08-posicion-linea-tiempo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/09-duracion-conflicto",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/01-historia/10-anos-hasta-aniversario",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/11-densidad-poblacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/12-escala-mapa",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/13-diferencia-husos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/14-zona-latitud",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/15-clase-altitud",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/16-area-territorio",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/17-perimetro-territorio",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/18-crecimiento-poblacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/19-grados-minutos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "historia/pkgs/02-geografia/20-distancia-por-escala",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/01-nivel-cefr-por-puntaje",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/01-nivel-cefr-por-puntaje/package.blood: 1:48: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/02-cobertura-lexica",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/02-cobertura-lexica/package.blood: 1:42: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/03-vocabulario-activo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/03-vocabulario-activo/package.blood: 1:44: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/04-tiempo-meta-palabras",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/04-tiempo-meta-palabras/package.blood: 1:46: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/05-aciertos-examen-idioma",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/05-aciertos-examen-idioma/package.blood: 1:48: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/06-repeticiones-memorizar",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/06-repeticiones-memorizar/package.blood: 1:48: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/07-velocidad-lectura-idioma",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/07-velocidad-lectura-idioma/package.blood: 1:50: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/08-palabras-nuevas-plan",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/08-palabras-nuevas-plan/package.blood: 1:46: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/09-comprension-auditiva",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/09-comprension-auditiva/package.blood: 1:46: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/01-idiomas/10-progreso-nivel",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/10-progreso-nivel/package.blood: 1:40: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/11-tiempo-por-diapositiva",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/11-tiempo-por-diapositiva/package.blood: 1:48: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/12-palabras-guion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/12-palabras-guion/package.blood: 1:40: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/13-segmentos-sms",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/13-segmentos-sms/package.blood: 1:39: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/14-tasa-respuesta",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/14-tasa-respuesta/package.blood: 1:40: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/15-alcance-audiencia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/15-alcance-audiencia/package.blood: 1:43: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/16-tiempo-transferencia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/16-tiempo-transferencia/package.blood: 1:46: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/17-clase-latencia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/17-clase-latencia/package.blood: 1:40: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/18-horas-reuniones-semana",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/18-horas-reuniones-semana/package.blood: 1:48: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/19-duracion-llamada-costo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/19-duracion-llamada-costo/package.blood: 1:48: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "idiomas/paquete/pkgs/02-comunicacion/20-mensajes-por-hora",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "query-v2 test scope=workspace",
+    "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/20-mensajes-por-hora/package.blood: 1:43: expected comma, newline or }",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/ahorcado",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "10 | pub fn gano(palabra: Vec<i64>, intentos: Vec<i64>) -> bool { aciertos(palabra, intentos) == palabra.len() }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/ajedrez-movimientos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/bingo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "9 | pub fn faltan(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { carton.len() - aciertos(carton, sorteados) }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/blackjack-puntuacion",
+   "ok": false,
+   "code": 1,
+   "tail": [
+    "",
+    "  rerun: blood test 'blackjack_puntuacion.caso real blackjack-puntuacion' --engine native",
+    "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "juegos/cartas-baraja",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/conecta-cuatro",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "4 | pub fn en(t: Vec<i64>, fila: i64, col: i64) -> i64 { if fila < 0 || fila >= 6 || col < 0 || col >= 7 { return 0 }; t[fila * 7 + col] }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/crucigramas-estructura",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "11 |   if celdas[p] { return false }; i += 1 }; true }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/dados",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/damas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/domino",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/laberintos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "4 | pub fn libre(celdas: Vec<bool>, ancho: i64, idx: i64) -> bool { idx >= 0 && idx < celdas.len() && celdas[idx] == false }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/loteria-combinaciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "juegos/parques-reglas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/poker-manos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "juegos/rompecabezas-deslizante",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "11 |  while i + 1 < t.len() { if t[i] != i + 1 { return false }; i += 1 }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/serpientes-y-escaleras",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "juegos/sopa-de-letras",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "14 |   if ok { return i }; i += 1 }; 0 - 1 }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/sudoku-validacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "juegos/torres-de-colores",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "   |",
+    "12 |  while i >= 0 && torre[i] == torre[torre.len() - 1] { c += 1; i -= 1 }; c }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "juegos/tres-en-raya",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "  |",
+    "4 | pub fn linea(t: Vec<i64>, a: i64, b: i64, c: i64) -> i64 { if t[a] != 0 && t[a] == t[b] && t[b] == t[c] { return t[a] }; 0 }",
+    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/01-palabras-por-oracion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/02-oraciones-por-parrafo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/03-caracteres-por-palabra",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/04-densidad-lexica",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/05-indice-legibilidad",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/06-versos-por-estrofa",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/07-silabas-por-verso",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/08-rima-porcentaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/09-dialogo-porcentaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/01-lenguaje/10-escenas-por-capitulo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/11-personajes-por-escena",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/12-tiempo-lectura-poema",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/13-estribillo-porcentaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/14-metafora-densidad",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/15-adjetivos-proporcion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/16-verbos-proporcion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/17-longitud-titulo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/18-acrostico-coincidencia",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/19-haiku-silabas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "lenguaje/pkgs/02-literatura/20-soneto-estructura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_areas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_combinaciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_cuadraticas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_decimales",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_distribuciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_ecuaciones_lineales",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_fracciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_funciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_pendiente",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_perimetros",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_permutaciones",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_pitagoras",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_porcentajes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_probabilidad",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_proporcionalidad",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_regla_tres",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_regresion_avanzada",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_sistemas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_trigonometria",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "matematicas/matematicas/matematicas_volumenes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/01-compases-en-duracion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/02-semitonos-escala-mayor",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/03-octava-nota-midi",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/04-clase-altura-midi",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/05-intervalo-semitonos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/06-duracion-cancion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/07-pulsos-por-compas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/08-transposicion-midi",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/09-notas-triada",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/01-musica/10-clase-tempo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/11-area-lienzo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/12-perimetro-marco",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/13-mezcla-color-rgb",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/14-luminancia-simple",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/15-escala-imagen",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/16-tercios-composicion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/17-pixeles-por-dpi",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/18-pasos-paleta",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/19-area-circulo-aprox",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "musica/paquete/pkgs/02-arte/20-relacion-aspecto",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "red/base64",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/cabeceras-http",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/cache-http",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/codigos-http",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/cookies",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/cors",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/dns-basico",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/etag",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/hexadecimal",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/ip-cidr",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/jwt-estructura",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/mime",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/paginacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/puertos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/query-strings",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/reintentos-red",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/tiempos-espera",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/url",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/uuid",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "red/webhooks",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String {",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_calorias",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_colesterol",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_ejercicio",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_ergonomia",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_estiramientos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_frecuencia_cardiaca",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_glucosa",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_hidratacion",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_imc",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_macronutrientes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_mental_habitos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_metabolismo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_minerales",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_postura",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_presion_arterial",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_primeros_auxilios",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_signos_vitales",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_sueno",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_vacunas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "salud/salud/salud_vitaminas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_aeropuertos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_barcos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_bicicletas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_buses",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_carros",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_consumo",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_distancias",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_equipaje",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_hoteles",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_itinerarios",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_llantas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_motos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_pasaportes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_peajes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_rutas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_seguridad_vial",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_trenes",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_velocidad",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_visas",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "transporte/blood-paquetes-transporte-2026-12-29/transporte/transporte_vuelos",
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+   ]
+  },
+  {
+   "pkg": "web/accesibilidad-aria",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/bordes-redondeados",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/breakpoints",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/colores-rgb-hsl-hex",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/compresion-conceptual",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/contraste-wcag",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/curvas-animacion",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/escalas-tipografia",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/espaciado",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/formatos-imagen",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/metadatos-seo",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/open-graph",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/proporciones-imagenes",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/rejillas",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/robots",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/sitemap",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/sombras",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/tamanos-iconos",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/unidades-css",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  },
+  {
+   "pkg": "web/validacion-visual-formularios",
+   "ok": false,
+   "code": 2,
+   "tail": [
+    "2 | fn principal(entrada: String) -> String { entrada }",
+    "",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ]
+  }
+ ]
+}

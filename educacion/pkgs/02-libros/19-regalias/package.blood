@@ -1,5 +1,5 @@
 Package {
     name: "lib19_regalias"
-    src: "."
+    version: "0.1.0"
     caps: []
 }

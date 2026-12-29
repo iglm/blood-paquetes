@@ -1,1 +1,5 @@
-Package { name: "edu07_nivel_lectura" src: "." caps: [] }
+Package {
+    name: "edu07_nivel_lectura"
+    version: "0.1.0"
+    caps: []
+}

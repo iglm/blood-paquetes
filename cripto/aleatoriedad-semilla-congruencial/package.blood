@@ -1,2 +1,5 @@
-package "aleatoriedad-semilla-congruencial"
-version "0.1.0"
+Package {
+    name: "aleatoriedad_semilla_congruencial"
+    version: "0.1.0"
+    caps: []
+}

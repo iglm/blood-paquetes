@@ -1,1 +1,5 @@
-Package { name: "his06_antiguedad_desde_ano" src: "." caps: [] }
+Package {
+    name: "his06_antiguedad_desde_ano"
+    version: "0.1.0"
+    caps: []
+}

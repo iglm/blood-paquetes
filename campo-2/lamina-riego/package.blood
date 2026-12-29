@@ -1,1 +1,5 @@
-package "lamina-riego"
+Package {
+    name: "lamina_riego"
+    version: "0.1.0"
+    caps: []
+}

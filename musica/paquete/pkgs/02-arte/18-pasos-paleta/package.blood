@@ -1,1 +1,5 @@
-Package { name: "art18_pasos_paleta" src: "." caps: [] }
+Package {
+    name: "art18_pasos_paleta"
+    version: "0.1.0"
+    caps: []
+}

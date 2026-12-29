@@ -1,4 +1,5 @@
-// Paquete sopa-de-letras de blood-paquetes, ola 4.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "sopa-de-letras"
-version "0.1.0"
+Package {
+    name: "sopa_de_letras"
+    version: "0.1.0"
+    caps: []
+}

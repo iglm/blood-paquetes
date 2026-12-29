@@ -1,2 +1,5 @@
-package "cookies"
-version "0.1.0"
+Package {
+    name: "cookies"
+    version: "0.1.0"
+    caps: []
+}

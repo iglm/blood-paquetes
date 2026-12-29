@@ -1,1 +1,5 @@
-Package { name: "geo15_clase_altitud" src: "." caps: [] }
+Package {
+    name: "geo15_clase_altitud"
+    version: "0.1.0"
+    caps: []
+}

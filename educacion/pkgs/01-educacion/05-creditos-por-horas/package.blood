@@ -1,1 +1,5 @@
-Package { name: "edu05_creditos_por_horas" src: "." caps: [] }
+Package {
+    name: "edu05_creditos_por_horas"
+    version: "0.1.0"
+    caps: []
+}

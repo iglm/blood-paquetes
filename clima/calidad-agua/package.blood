@@ -1,1 +1,5 @@
-package "calidad-agua"
+Package {
+    name: "calidad_agua"
+    version: "0.1.0"
+    caps: []
+}

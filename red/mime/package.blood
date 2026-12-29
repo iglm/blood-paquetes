@@ -1,2 +1,5 @@
-package "mime"
-version "0.1.0"
+Package {
+    name: "mime"
+    version: "0.1.0"
+    caps: []
+}

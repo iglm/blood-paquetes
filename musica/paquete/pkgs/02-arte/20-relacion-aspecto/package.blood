@@ -1,1 +1,5 @@
-Package { name: "art20_relacion_aspecto" src: "." caps: [] }
+Package {
+    name: "art20_relacion_aspecto"
+    version: "0.1.0"
+    caps: []
+}

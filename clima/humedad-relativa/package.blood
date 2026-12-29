@@ -1,1 +1,5 @@
-package "humedad-relativa"
+Package {
+    name: "humedad_relativa"
+    version: "0.1.0"
+    caps: []
+}

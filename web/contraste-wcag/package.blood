@@ -1,2 +1,5 @@
-package "contraste-wcag"
-version "0.1.0"
+Package {
+    name: "contraste_wcag"
+    version: "0.1.0"
+    caps: []
+}

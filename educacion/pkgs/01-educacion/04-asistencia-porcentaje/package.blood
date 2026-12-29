@@ -1,1 +1,5 @@
-Package { name: "edu04_asistencia_porcentaje" src: "." caps: [] }
+Package {
+    name: "edu04_asistencia_porcentaje"
+    version: "0.1.0"
+    caps: []
+}

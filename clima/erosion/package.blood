@@ -1,1 +1,5 @@
-package "erosion"
+Package {
+    name: "erosion"
+    version: "0.1.0"
+    caps: []
+}

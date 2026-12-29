@@ -1,1 +1,5 @@
-package "frijol"
+Package {
+    name: "frijol"
+    version: "0.1.0"
+    caps: []
+}

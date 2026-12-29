@@ -1,1 +1,5 @@
-package "papaya"
+Package {
+    name: "papaya"
+    version: "0.1.0"
+    caps: []
+}

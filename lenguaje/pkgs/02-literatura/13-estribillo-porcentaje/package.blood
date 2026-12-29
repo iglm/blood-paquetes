@@ -1,1 +1,5 @@
-Package { name: "lit13_estribillo_porcentaje" src: "." caps: [] }
+Package {
+    name: "lit13_estribillo_porcentaje"
+    version: "0.1.0"
+    caps: []
+}

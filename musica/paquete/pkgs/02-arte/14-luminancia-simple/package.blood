@@ -1,1 +1,5 @@
-Package { name: "art14_luminancia_simple" src: "." caps: [] }
+Package {
+    name: "art14_luminancia_simple"
+    version: "0.1.0"
+    caps: []
+}

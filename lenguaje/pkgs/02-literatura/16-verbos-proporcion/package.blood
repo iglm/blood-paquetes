@@ -1,1 +1,5 @@
-Package { name: "lit16_verbos_proporcion" src: "." caps: [] }
+Package {
+    name: "lit16_verbos_proporcion"
+    version: "0.1.0"
+    caps: []
+}

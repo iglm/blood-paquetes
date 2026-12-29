@@ -1,4 +1,5 @@
-// Paquete serpientes-y-escaleras de blood-paquetes, ola 4.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "serpientes-y-escaleras"
-version "0.1.0"
+Package {
+    name: "serpientes_y_escaleras"
+    version: "0.1.0"
+    caps: []
+}

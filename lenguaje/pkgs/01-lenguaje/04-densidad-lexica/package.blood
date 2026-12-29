@@ -1,1 +1,5 @@
-Package { name: "len04_densidad_lexica" src: "." caps: [] }
+Package {
+    name: "len04_densidad_lexica"
+    version: "0.1.0"
+    caps: []
+}

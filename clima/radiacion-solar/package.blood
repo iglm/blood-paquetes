@@ -1,1 +1,5 @@
-package "radiacion-solar"
+Package {
+    name: "radiacion_solar"
+    version: "0.1.0"
+    caps: []
+}

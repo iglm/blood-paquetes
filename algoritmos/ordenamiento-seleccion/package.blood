@@ -1,4 +1,5 @@
-// Paquete ordenamiento-seleccion de blood-paquetes, ola 3.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "ordenamiento-seleccion"
-version "0.1.0"
+Package {
+    name: "ordenamiento_seleccion"
+    version: "0.1.0"
+    caps: []
+}

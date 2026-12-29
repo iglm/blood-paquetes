@@ -1,1 +1,5 @@
-package "roya-cafe"
+Package {
+    name: "roya_cafe"
+    version: "0.1.0"
+    caps: []
+}

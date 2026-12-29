@@ -1,2 +1,5 @@
-package "diodos"
-version "0.1.0"
+Package {
+    name: "diodos"
+    version: "0.1.0"
+    caps: []
+}

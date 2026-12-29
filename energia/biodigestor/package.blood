@@ -1,1 +1,5 @@
-package "biodigestor"
+Package {
+    name: "biodigestor"
+    version: "0.1.0"
+    caps: []
+}

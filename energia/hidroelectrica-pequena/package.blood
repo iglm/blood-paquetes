@@ -1,1 +1,5 @@
-package "hidroelectrica-pequena"
+Package {
+    name: "hidroelectrica_pequena"
+    version: "0.1.0"
+    caps: []
+}

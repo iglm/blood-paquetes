@@ -1,1 +1,5 @@
-Package { name: "lib15_paginas_por_dia" src: "." caps: [] }
+Package {
+    name: "lib15_paginas_por_dia"
+    version: "0.1.0"
+    caps: []
+}

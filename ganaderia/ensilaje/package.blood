@@ -1,1 +1,5 @@
-package "ensilaje"
+Package {
+    name: "ensilaje"
+    version: "0.1.0"
+    caps: []
+}

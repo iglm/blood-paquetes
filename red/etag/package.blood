@@ -1,2 +1,5 @@
-package "etag"
-version "0.1.0"
+Package {
+    name: "etag"
+    version: "0.1.0"
+    caps: []
+}

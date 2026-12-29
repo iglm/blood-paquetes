@@ -1,1 +1,5 @@
-Package { name: "len05_indice_legibilidad" src: "." caps: [] }
+Package {
+    name: "len05_indice_legibilidad"
+    version: "0.1.0"
+    caps: []
+}

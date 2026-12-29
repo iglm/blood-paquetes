@@ -1,4 +1,5 @@
-// Paquete fechas-archivo de blood-paquetes, ola 2.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "fechas-archivo"
-version "0.1.0"
+Package {
+    name: "fechas_archivo"
+    version: "0.1.0"
+    caps: []
+}

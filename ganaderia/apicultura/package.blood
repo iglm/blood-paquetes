@@ -1,1 +1,5 @@
-package "apicultura"
+Package {
+    name: "apicultura"
+    version: "0.1.0"
+    caps: []
+}

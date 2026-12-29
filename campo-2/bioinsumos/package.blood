@@ -1,1 +1,5 @@
-package "bioinsumos"
+Package {
+    name: "bioinsumos"
+    version: "0.1.0"
+    caps: []
+}

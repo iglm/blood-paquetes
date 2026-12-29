@@ -1,1 +1,5 @@
-Package { name: "art12_perimetro_marco" src: "." caps: [] }
+Package {
+    name: "art12_perimetro_marco"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,2 +1,5 @@
-package "dns-basico"
-version "0.1.0"
+Package {
+    name: "dns_basico"
+    version: "0.1.0"
+    caps: []
+}

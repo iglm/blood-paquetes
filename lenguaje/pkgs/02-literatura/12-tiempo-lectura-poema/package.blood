@@ -1,1 +1,5 @@
-Package { name: "lit12_tiempo_lectura_poema" src: "." caps: [] }
+Package {
+    name: "lit12_tiempo_lectura_poema"
+    version: "0.1.0"
+    caps: []
+}

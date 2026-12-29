@@ -1,1 +1,5 @@
-package "fases-lunares"
+Package {
+    name: "fases_lunares"
+    version: "0.1.0"
+    caps: []
+}

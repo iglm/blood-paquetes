@@ -1,2 +1,5 @@
-package "url"
-version "0.1.0"
+Package {
+    name: "url"
+    version: "0.1.0"
+    caps: []
+}

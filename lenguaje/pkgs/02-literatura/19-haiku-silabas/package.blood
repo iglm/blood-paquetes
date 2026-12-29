@@ -1,1 +1,5 @@
-Package { name: "lit19_haiku_silabas" src: "." caps: [] }
+Package {
+    name: "lit19_haiku_silabas"
+    version: "0.1.0"
+    caps: []
+}

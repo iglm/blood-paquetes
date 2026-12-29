@@ -1,1 +1,5 @@
-package "poda-formacion"
+Package {
+    name: "poda_formacion"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,2 +1,5 @@
-package "rejillas"
-version "0.1.0"
+Package {
+    name: "rejillas"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,2 +1,5 @@
-package "ip-cidr"
-version "0.1.0"
+Package {
+    name: "ip_cidr"
+    version: "0.1.0"
+    caps: []
+}

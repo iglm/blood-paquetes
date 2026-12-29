@@ -1,1 +1,5 @@
-package "temperatura-altitud"
+Package {
+    name: "temperatura_altitud"
+    version: "0.1.0"
+    caps: []
+}

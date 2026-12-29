@@ -1,2 +1,5 @@
-package "crc32"
-version "0.1.0"
+Package {
+    name: "crc32"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-Package { name: "lib13_isbn10_digito" src: "." caps: [] }
+Package {
+    name: "lib13_isbn10_digito"
+    version: "0.1.0"
+    caps: []
+}

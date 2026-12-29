@@ -1,1 +1,5 @@
-Package { name: "len03_caracteres_por_palabra" src: "." caps: [] }
+Package {
+    name: "len03_caracteres_por_palabra"
+    version: "0.1.0"
+    caps: []
+}

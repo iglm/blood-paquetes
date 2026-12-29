@@ -1,2 +1,5 @@
-package "xor"
-version "0.1.0"
+Package {
+    name: "xor"
+    version: "0.1.0"
+    caps: []
+}

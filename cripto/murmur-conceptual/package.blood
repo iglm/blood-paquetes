@@ -1,2 +1,5 @@
-package "murmur-conceptual"
-version "0.1.0"
+Package {
+    name: "murmur_conceptual"
+    version: "0.1.0"
+    caps: []
+}

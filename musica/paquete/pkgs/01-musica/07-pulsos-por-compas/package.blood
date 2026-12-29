@@ -1,1 +1,5 @@
-Package { name: "mus07_pulsos_por_compas" src: "." caps: [] }
+Package {
+    name: "mus07_pulsos_por_compas"
+    version: "0.1.0"
+    caps: []
+}

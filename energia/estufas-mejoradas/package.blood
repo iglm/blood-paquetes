@@ -1,1 +1,5 @@
-package "estufas-mejoradas"
+Package {
+    name: "estufas_mejoradas"
+    version: "0.1.0"
+    caps: []
+}

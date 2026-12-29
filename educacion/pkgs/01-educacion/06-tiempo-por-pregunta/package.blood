@@ -1,1 +1,5 @@
-Package { name: "edu06_tiempo_por_pregunta" src: "." caps: [] }
+Package {
+    name: "edu06_tiempo_por_pregunta"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-Package { name: "art13_mezcla_color_rgb" src: "." caps: [] }
+Package {
+    name: "art13_mezcla_color_rgb"
+    version: "0.1.0"
+    caps: []
+}

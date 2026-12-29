@@ -1,1 +1,5 @@
-Package { name: "art15_escala_imagen" src: "." caps: [] }
+Package {
+    name: "art15_escala_imagen"
+    version: "0.1.0"
+    caps: []
+}

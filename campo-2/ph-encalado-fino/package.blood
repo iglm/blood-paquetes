@@ -1,1 +1,5 @@
-package "ph-encalado-fino"
+Package {
+    name: "ph_encalado_fino"
+    version: "0.1.0"
+    caps: []
+}

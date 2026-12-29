@@ -1,1 +1,5 @@
-package "estaciones"
+Package {
+    name: "estaciones"
+    version: "0.1.0"
+    caps: []
+}

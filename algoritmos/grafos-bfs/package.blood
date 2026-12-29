@@ -1,4 +1,5 @@
-// Paquete grafos-bfs de blood-paquetes, ola 3.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "grafos-bfs"
-version "0.1.0"
+Package {
+    name: "grafos_bfs"
+    version: "0.1.0"
+    caps: []
+}

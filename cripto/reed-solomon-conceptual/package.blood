@@ -1,2 +1,5 @@
-package "reed-solomon-conceptual"
-version "0.1.0"
+Package {
+    name: "reed_solomon_conceptual"
+    version: "0.1.0"
+    caps: []
+}

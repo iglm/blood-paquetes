@@ -1,2 +1,5 @@
-package "codigos-http"
-version "0.1.0"
+Package {
+    name: "codigos_http"
+    version: "0.1.0"
+    caps: []
+}

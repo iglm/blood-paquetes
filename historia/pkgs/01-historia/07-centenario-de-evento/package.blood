@@ -1,1 +1,5 @@
-Package { name: "his07_centenario_de_evento" src: "." caps: [] }
+Package {
+    name: "his07_centenario_de_evento"
+    version: "0.1.0"
+    caps: []
+}

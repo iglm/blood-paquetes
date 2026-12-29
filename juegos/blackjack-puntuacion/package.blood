@@ -1,4 +1,5 @@
-// Paquete blackjack-puntuacion de blood-paquetes, ola 4.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "blackjack-puntuacion"
-version "0.1.0"
+Package {
+    name: "blackjack_puntuacion"
+    version: "0.1.0"
+    caps: []
+}

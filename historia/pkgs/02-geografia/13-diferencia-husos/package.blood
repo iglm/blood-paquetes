@@ -1,1 +1,5 @@
-Package { name: "geo13_diferencia_husos" src: "." caps: [] }
+Package {
+    name: "geo13_diferencia_husos"
+    version: "0.1.0"
+    caps: []
+}

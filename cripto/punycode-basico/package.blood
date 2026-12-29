@@ -1,2 +1,5 @@
-package "punycode-basico"
-version "0.1.0"
+Package {
+    name: "punycode_basico"
+    version: "0.1.0"
+    caps: []
+}

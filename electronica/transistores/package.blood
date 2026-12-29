@@ -1,2 +1,5 @@
-package "transistores"
-version "0.1.0"
+Package {
+    name: "transistores"
+    version: "0.1.0"
+    caps: []
+}

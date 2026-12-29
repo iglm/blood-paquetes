@@ -1,1 +1,5 @@
-package "sales-mineralizadas"
+Package {
+    name: "sales_mineralizadas"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-package "riego-goteo"
+Package {
+    name: "riego_goteo"
+    version: "0.1.0"
+    caps: []
+}

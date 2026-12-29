@@ -1,1 +1,5 @@
-package "huella-carbono-finca"
+Package {
+    name: "huella_carbono_finca"
+    version: "0.1.0"
+    caps: []
+}

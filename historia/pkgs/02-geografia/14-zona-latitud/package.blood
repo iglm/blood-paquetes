@@ -1,1 +1,5 @@
-Package { name: "geo14_zona_latitud" src: "." caps: [] }
+Package {
+    name: "geo14_zona_latitud"
+    version: "0.1.0"
+    caps: []
+}

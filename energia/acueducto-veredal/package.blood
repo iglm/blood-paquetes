@@ -1,1 +1,5 @@
-package "acueducto-veredal"
+Package {
+    name: "acueducto_veredal"
+    version: "0.1.0"
+    caps: []
+}

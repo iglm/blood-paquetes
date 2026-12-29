@@ -1,2 +1,5 @@
-package "voltaje-corriente"
-version "0.1.0"
+Package {
+    name: "voltaje_corriente"
+    version: "0.1.0"
+    caps: []
+}

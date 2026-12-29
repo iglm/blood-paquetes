@@ -1,2 +1,5 @@
-package "fnv"
-version "0.1.0"
+Package {
+    name: "fnv"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-Package { name: "mus02_semitonos_escala_mayor" src: "." caps: [] }
+Package {
+    name: "mus02_semitonos_escala_mayor"
+    version: "0.1.0"
+    caps: []
+}

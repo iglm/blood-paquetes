@@ -1,2 +1,5 @@
-package "cabeceras-http"
-version "0.1.0"
+Package {
+    name: "cabeceras_http"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-Package { name: "art16_tercios_composicion" src: "." caps: [] }
+Package {
+    name: "art16_tercios_composicion"
+    version: "0.1.0"
+    caps: []
+}

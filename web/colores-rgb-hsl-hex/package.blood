@@ -1,2 +1,5 @@
-package "colores-rgb-hsl-hex"
-version "0.1.0"
+Package {
+    name: "colores_rgb_hsl_hex"
+    version: "0.1.0"
+    caps: []
+}

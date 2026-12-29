@@ -1,1 +1,5 @@
-package "capacidad-campo"
+Package {
+    name: "capacidad_campo"
+    version: "0.1.0"
+    caps: []
+}

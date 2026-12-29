@@ -1,1 +1,5 @@
-package "indices-biodiversidad"
+Package {
+    name: "indices_biodiversidad"
+    version: "0.1.0"
+    caps: []
+}

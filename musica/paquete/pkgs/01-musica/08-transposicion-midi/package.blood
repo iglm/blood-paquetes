@@ -1,1 +1,5 @@
-Package { name: "mus08_transposicion_midi" src: "." caps: [] }
+Package {
+    name: "mus08_transposicion_midi"
+    version: "0.1.0"
+    caps: []
+}

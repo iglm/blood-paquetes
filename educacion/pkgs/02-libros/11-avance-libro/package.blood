@@ -1,1 +1,5 @@
-Package { name: "lib11_avance_libro" src: "." caps: [] }
+Package {
+    name: "lib11_avance_libro"
+    version: "0.1.0"
+    caps: []
+}

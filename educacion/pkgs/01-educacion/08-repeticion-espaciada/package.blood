@@ -1,1 +1,5 @@
-Package { name: "edu08_repeticion_espaciada" src: "." caps: [] }
+Package {
+    name: "edu08_repeticion_espaciada"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,2 +1,5 @@
-package "baterias"
-version "0.1.0"
+Package {
+    name: "baterias"
+    version: "0.1.0"
+    caps: []
+}

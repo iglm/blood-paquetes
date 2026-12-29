@@ -1,1 +1,5 @@
-package "textura-suelo"
+Package {
+    name: "textura_suelo"
+    version: "0.1.0"
+    caps: []
+}

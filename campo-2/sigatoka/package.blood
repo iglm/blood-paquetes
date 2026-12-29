@@ -1,1 +1,5 @@
-package "sigatoka"
+Package {
+    name: "sigatoka"
+    version: "0.1.0"
+    caps: []
+}

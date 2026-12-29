@@ -1,1 +1,5 @@
-Package { name: "mus09_notas_triada" src: "." caps: [] }
+Package {
+    name: "mus09_notas_triada"
+    version: "0.1.0"
+    caps: []
+}

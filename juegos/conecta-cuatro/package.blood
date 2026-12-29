@@ -1,4 +1,5 @@
-// Paquete conecta-cuatro de blood-paquetes, ola 4.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "conecta-cuatro"
-version "0.1.0"
+Package {
+    name: "conecta_cuatro"
+    version: "0.1.0"
+    caps: []
+}

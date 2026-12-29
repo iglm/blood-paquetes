@@ -1,4 +1,5 @@
-// Paquete planchado de blood-paquetes, ola 5.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "planchado"
-version "0.1.0"
+Package {
+    name: "planchado"
+    version: "0.1.0"
+    caps: []
+}

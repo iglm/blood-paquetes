@@ -1,1 +1,5 @@
-Package { name: "art17_pixeles_por_dpi" src: "." caps: [] }
+Package {
+    name: "art17_pixeles_por_dpi"
+    version: "0.1.0"
+    caps: []
+}

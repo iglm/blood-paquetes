@@ -1,1 +1,5 @@
-Package { name: "len06_versos_por_estrofa" src: "." caps: [] }
+Package {
+    name: "len06_versos_por_estrofa"
+    version: "0.1.0"
+    caps: []
+}

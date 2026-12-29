@@ -1,1 +1,5 @@
-Package { name: "len10_escenas_por_capitulo" src: "." caps: [] }
+Package {
+    name: "len10_escenas_por_capitulo"
+    version: "0.1.0"
+    caps: []
+}

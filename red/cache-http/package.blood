@@ -1,2 +1,5 @@
-package "cache-http"
-version "0.1.0"
+Package {
+    name: "cache_http"
+    version: "0.1.0"
+    caps: []
+}

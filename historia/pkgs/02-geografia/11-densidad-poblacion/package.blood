@@ -1,1 +1,5 @@
-Package { name: "geo11_densidad_poblacion" src: "." caps: [] }
+Package {
+    name: "geo11_densidad_poblacion"
+    version: "0.1.0"
+    caps: []
+}

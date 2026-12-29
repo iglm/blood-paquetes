@@ -1,2 +1,5 @@
-package "formatos-imagen"
-version "0.1.0"
+Package {
+    name: "formatos_imagen"
+    version: "0.1.0"
+    caps: []
+}

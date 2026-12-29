@@ -1,1 +1,5 @@
-Package { name: "his03_milenio_de_ano" src: "." caps: [] }
+Package {
+    name: "his03_milenio_de_ano"
+    version: "0.1.0"
+    caps: []
+}

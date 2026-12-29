@@ -1,1 +1,5 @@
-Package { name: "len08_rima_porcentaje" src: "." caps: [] }
+Package {
+    name: "len08_rima_porcentaje"
+    version: "0.1.0"
+    caps: []
+}

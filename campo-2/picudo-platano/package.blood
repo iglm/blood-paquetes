@@ -1,1 +1,5 @@
-package "picudo-platano"
+Package {
+    name: "picudo_platano"
+    version: "0.1.0"
+    caps: []
+}

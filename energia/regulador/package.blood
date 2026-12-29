@@ -1,1 +1,5 @@
-package "regulador"
+Package {
+    name: "regulador"
+    version: "0.1.0"
+    caps: []
+}

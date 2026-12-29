@@ -1,1 +1,5 @@
-Package { name: "mus04_clase_altura_midi" src: "." caps: [] }
+Package {
+    name: "mus04_clase_altura_midi"
+    version: "0.1.0"
+    caps: []
+}

@@ -1,1 +1,5 @@
-Package { name: "lit14_metafora_densidad" src: "." caps: [] }
+Package {
+    name: "lit14_metafora_densidad"
+    version: "0.1.0"
+    caps: []
+}

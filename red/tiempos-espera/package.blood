@@ -1,2 +1,5 @@
-package "tiempos-espera"
-version "0.1.0"
+Package {
+    name: "tiempos_espera"
+    version: "0.1.0"
+    caps: []
+}

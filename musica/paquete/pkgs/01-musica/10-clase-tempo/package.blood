@@ -1,1 +1,5 @@
-Package { name: "mus10_clase_tempo" src: "." caps: [] }
+Package {
+    name: "mus10_clase_tempo"
+    version: "0.1.0"
+    caps: []
+}

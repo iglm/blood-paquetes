@@ -1,2 +1,5 @@
-package "jwt-estructura"
-version "0.1.0"
+Package {
+    name: "jwt_estructura"
+    version: "0.1.0"
+    caps: []
+}

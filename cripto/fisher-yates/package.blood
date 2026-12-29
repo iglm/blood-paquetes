@@ -1,2 +1,5 @@
-package "fisher-yates"
-version "0.1.0"
+Package {
+    name: "fisher_yates"
+    version: "0.1.0"
+    caps: []
+}

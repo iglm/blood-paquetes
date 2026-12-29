@@ -1,1 +1,5 @@
-Package { name: "edu09_meta_estudio" src: "." caps: [] }
+Package {
+    name: "edu09_meta_estudio"
+    version: "0.1.0"
+    caps: []
+}

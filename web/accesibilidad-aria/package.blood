@@ -1,2 +1,5 @@
-package "accesibilidad-aria"
-version "0.1.0"
+Package {
+    name: "accesibilidad_aria"
+    version: "0.1.0"
+    caps: []
+}

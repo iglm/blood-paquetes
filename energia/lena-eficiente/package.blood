@@ -1,1 +1,5 @@
-package "lena-eficiente"
+Package {
+    name: "lena_eficiente"
+    version: "0.1.0"
+    caps: []
+}

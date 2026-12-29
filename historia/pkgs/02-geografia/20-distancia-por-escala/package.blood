@@ -1,1 +1,5 @@
-Package { name: "geo20_distancia_por_escala" src: "." caps: [] }
+Package {
+    name: "geo20_distancia_por_escala"
+    version: "0.1.0"
+    caps: []
+}

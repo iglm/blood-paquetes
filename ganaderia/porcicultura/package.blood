@@ -1,1 +1,5 @@
-package "porcicultura"
+Package {
+    name: "porcicultura"
+    version: "0.1.0"
+    caps: []
+}

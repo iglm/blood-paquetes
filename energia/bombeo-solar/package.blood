@@ -1,1 +1,5 @@
-package "bombeo-solar"
+Package {
+    name: "bombeo_solar"
+    version: "0.1.0"
+    caps: []
+}

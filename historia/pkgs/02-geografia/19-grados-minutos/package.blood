@@ -1,1 +1,5 @@
-Package { name: "geo19_grados_minutos" src: "." caps: [] }
+Package {
+    name: "geo19_grados_minutos"
+    version: "0.1.0"
+    caps: []
+}

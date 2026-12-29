@@ -1,1 +1,5 @@
-package "viento"
+Package {
+    name: "viento"
+    version: "0.1.0"
+    caps: []
+}

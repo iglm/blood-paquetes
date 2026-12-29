@@ -1,5 +1,5 @@
 Package {
     name: "lib16_pagina_en_rango"
-    src: "."
+    version: "0.1.0"
     caps: []
 }

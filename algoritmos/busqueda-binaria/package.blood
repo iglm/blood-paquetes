@@ -1,4 +1,5 @@
-// Paquete busqueda-binaria de blood-paquetes, ola 3.
-// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
-package "busqueda-binaria"
-version "0.1.0"
+Package {
+    name: "busqueda_binaria"
+    version: "0.1.0"
+    caps: []
+}

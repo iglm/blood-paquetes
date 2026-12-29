@@ -1,2 +1,5 @@
-package "cables-calibres"
-version "0.1.0"
+Package {
+    name: "cables_calibres"
+    version: "0.1.0"
+    caps: []
+}

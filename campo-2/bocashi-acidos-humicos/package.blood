@@ -1,1 +1,5 @@
-package "bocashi-acidos-humicos"
+Package {
+    name: "bocashi_acidos_humicos"
+    version: "0.1.0"
+    caps: []
+}

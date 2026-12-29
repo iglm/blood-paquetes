@@ -1,1 +1,5 @@
-Package { name: "lit15_adjetivos_proporcion" src: "." caps: [] }
+Package {
+    name: "lit15_adjetivos_proporcion"
+    version: "0.1.0"
+    caps: []
+}

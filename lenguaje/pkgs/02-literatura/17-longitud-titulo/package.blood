@@ -1,1 +1,5 @@
-Package { name: "lit17_longitud_titulo" src: "." caps: [] }
+Package {
+    name: "lit17_longitud_titulo"
+    version: "0.1.0"
+    caps: []
+}

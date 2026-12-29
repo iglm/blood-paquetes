@@ -1,1 +1,5 @@
-Package { name: "lit11_personajes_por_escena" src: "." caps: [] }
+Package {
+    name: "lit11_personajes_por_escena"
+    version: "0.1.0"
+    caps: []
+}

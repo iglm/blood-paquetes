@@ -1,1 +1,5 @@
-package "abonos-organicos"
+Package {
+    name: "abonos_organicos"
+    version: "0.1.0"
+    caps: []
+}
