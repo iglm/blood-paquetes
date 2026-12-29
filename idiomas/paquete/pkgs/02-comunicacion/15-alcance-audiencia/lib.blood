@@ -1,0 +1,80 @@
+namespace com15_alcance_audiencia
+
+priv fn es_seguidores_valido(seguidores: u64) -> bool {
+    seguidores <= 100000000
+}
+
+priv fn es_porcentaje_valido(porcentaje_alcance: u64) -> bool {
+    porcentaje_alcance <= 100
+}
+
+priv fn es_porcentaje_divisor_valido(porcentaje_alcance: u64) -> bool {
+    if porcentaje_alcance == 0 {
+        false
+    } else {
+        porcentaje_alcance <= 100
+    }
+}
+
+pub fn alcanzados(seguidores: u64, porcentaje_alcance: u64) -> u64 {
+    if es_seguidores_valido(seguidores) {
+        if es_porcentaje_valido(porcentaje_alcance) {
+            (seguidores * porcentaje_alcance) / 100
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn seguidores_para_meta(meta_alcanzados: u64, porcentaje_alcance: u64) -> u64 {
+    if es_porcentaje_divisor_valido(porcentaje_alcance) {
+        if meta_alcanzados <= 100000000 {
+            if meta_alcanzados == 0 {
+                0
+            } else {
+                (meta_alcanzados * 100 + porcentaje_alcance - 1) / porcentaje_alcance
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn porcentaje_para_meta(seguidores: u64, meta_alcanzados: u64) -> u64 {
+    if es_seguidores_valido(seguidores) {
+        if seguidores == 0 {
+            0
+        } else {
+            if meta_alcanzados <= seguidores {
+                if meta_alcanzados == 0 {
+                    0
+                } else {
+                    (meta_alcanzados * 100 + seguidores - 1) / seguidores
+                }
+            } else {
+                0
+            }
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert alcanzados(10000, 25) == 2500;
+    assert alcanzados(999, 10) == 99;
+    assert alcanzados(10000, 0) == 0;
+    assert alcanzados(10000, 101) == 0;
+    assert alcanzados(100000001, 25) == 0;
+    assert seguidores_para_meta(2500, 25) == 10000;
+    assert seguidores_para_meta(2501, 25) == 10004;
+    assert seguidores_para_meta(2500, 0) == 0;
+    assert porcentaje_para_meta(10000, 2500) == 25;
+    assert porcentaje_para_meta(999, 100) == 11;
+    assert porcentaje_para_meta(100, 101) == 0;
+    assert porcentaje_para_meta(0, 0) == 0;
+}

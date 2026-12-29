@@ -1,0 +1,76 @@
+namespace idi10_progreso_nivel
+
+priv fn es_puntaje_valido(puntaje: u64) -> bool {
+    puntaje <= 1000000
+}
+
+priv fn es_meta_valida(meta: u64) -> bool {
+    if meta == 0 {
+        false
+    } else {
+        meta <= 1000000
+    }
+}
+
+priv fn es_porcentaje_valido(porcentaje: u64) -> bool {
+    porcentaje <= 100
+}
+
+pub fn porcentaje_avance(puntaje_actual: u64, meta: u64) -> u64 {
+    if es_puntaje_valido(puntaje_actual) {
+        if es_meta_valida(meta) {
+            if puntaje_actual >= meta {
+                100
+            } else {
+                puntaje_actual * 100 / meta
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn puntos_faltantes(puntaje_actual: u64, meta: u64) -> u64 {
+    if es_puntaje_valido(puntaje_actual) {
+        if es_meta_valida(meta) {
+            if puntaje_actual >= meta {
+                0
+            } else {
+                meta - puntaje_actual
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn puntaje_para_porcentaje(meta: u64, porcentaje: u64) -> u64 {
+    if es_meta_valida(meta) {
+        if es_porcentaje_valido(porcentaje) {
+            (meta * porcentaje + 99) / 100
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert porcentaje_avance(750, 1000) == 75;
+    assert porcentaje_avance(999, 1000) == 99;
+    assert porcentaje_avance(0, 1000) == 0;
+    assert porcentaje_avance(1000, 1000) == 100;
+    assert porcentaje_avance(1500, 1000) == 100;
+    assert porcentaje_avance(750, 0) == 0;
+    assert puntos_faltantes(750, 1000) == 250;
+    assert puntos_faltantes(1200, 1000) == 0;
+    assert puntos_faltantes(0, 1000) == 1000;
+    assert puntaje_para_porcentaje(1000, 75) == 750;
+    assert puntaje_para_porcentaje(999, 50) == 500;
+    assert puntaje_para_porcentaje(1000, 101) == 0;
+}

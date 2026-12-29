@@ -1,0 +1,69 @@
+namespace com12_palabras_guion
+
+priv fn es_ritmo_valido(palabras_por_minuto: u64) -> bool {
+    if palabras_por_minuto == 0 {
+        false
+    } else {
+        palabras_por_minuto <= 400
+    }
+}
+
+priv fn es_palabras_valido(palabras: u64) -> bool {
+    palabras <= 500000
+}
+
+pub fn palabras_en_minutos(minutos: u64, palabras_por_minuto: u64) -> u64 {
+    if es_ritmo_valido(palabras_por_minuto) {
+        if minutos <= 1440 {
+            minutos * palabras_por_minuto
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn minutos_para_palabras(palabras: u64, palabras_por_minuto: u64) -> u64 {
+    if es_ritmo_valido(palabras_por_minuto) {
+        if es_palabras_valido(palabras) {
+            if palabras == 0 {
+                0
+            } else {
+                (palabras + palabras_por_minuto - 1) / palabras_por_minuto
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn segundos_para_palabras(palabras: u64, palabras_por_minuto: u64) -> u64 {
+    if es_ritmo_valido(palabras_por_minuto) {
+        if es_palabras_valido(palabras) {
+            ((palabras * 60) + palabras_por_minuto - 1) / palabras_por_minuto
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert palabras_en_minutos(10, 150) == 1500;
+    assert palabras_en_minutos(2, 130) == 260;
+    assert palabras_en_minutos(0, 150) == 0;
+    assert palabras_en_minutos(10, 0) == 0;
+    assert palabras_en_minutos(1441, 150) == 0;
+    assert minutos_para_palabras(1500, 150) == 10;
+    assert minutos_para_palabras(1501, 150) == 11;
+    assert minutos_para_palabras(0, 150) == 0;
+    assert minutos_para_palabras(1500, 0) == 0;
+    assert segundos_para_palabras(1500, 150) == 600;
+    assert segundos_para_palabras(100, 150) == 40;
+    assert segundos_para_palabras(500001, 150) == 0;
+    assert segundos_para_palabras(101, 150) == 41;
+}

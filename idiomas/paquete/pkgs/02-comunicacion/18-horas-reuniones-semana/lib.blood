@@ -1,0 +1,64 @@
+namespace com18_horas_reuniones_semana
+
+priv fn es_reuniones_valido(reuniones_por_semana: u64) -> bool {
+    reuniones_por_semana <= 100
+}
+
+priv fn es_minutos_reunion_valido(minutos_por_reunion: u64) -> bool {
+    if minutos_por_reunion == 0 {
+        false
+    } else {
+        minutos_por_reunion <= 480
+    }
+}
+
+pub fn minutos_reuniones_semana(reuniones_por_semana: u64, minutos_por_reunion: u64) -> u64 {
+    if es_reuniones_valido(reuniones_por_semana) {
+        if es_minutos_reunion_valido(minutos_por_reunion) {
+            reuniones_por_semana * minutos_por_reunion
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn horas_reuniones_semana_x100(reuniones_por_semana: u64, minutos_por_reunion: u64) -> u64 {
+    if es_reuniones_valido(reuniones_por_semana) {
+        if es_minutos_reunion_valido(minutos_por_reunion) {
+            (reuniones_por_semana * minutos_por_reunion * 100) / 60
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn reuniones_que_caben(minutos_disponibles: u64, minutos_por_reunion: u64) -> u64 {
+    if minutos_disponibles <= 10080 {
+        if es_minutos_reunion_valido(minutos_por_reunion) {
+            minutos_disponibles / minutos_por_reunion
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert minutos_reuniones_semana(5, 60) == 300;
+    assert minutos_reuniones_semana(3, 45) == 135;
+    assert minutos_reuniones_semana(0, 60) == 0;
+    assert minutos_reuniones_semana(101, 60) == 0;
+    assert minutos_reuniones_semana(5, 0) == 0;
+    assert horas_reuniones_semana_x100(5, 60) == 500;
+    assert horas_reuniones_semana_x100(3, 45) == 225;
+    assert horas_reuniones_semana_x100(2, 25) == 83;
+    assert horas_reuniones_semana_x100(5, 481) == 0;
+    assert reuniones_que_caben(300, 60) == 5;
+    assert reuniones_que_caben(299, 60) == 4;
+    assert reuniones_que_caben(300, 0) == 0;
+}

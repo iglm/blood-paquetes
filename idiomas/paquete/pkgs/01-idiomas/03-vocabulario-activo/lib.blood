@@ -1,0 +1,73 @@
+namespace idi03_vocabulario_activo
+
+priv fn es_vocabulario_valido(palabras: u64) -> bool {
+    palabras <= 1000000
+}
+
+priv fn es_porcentaje_valido(porcentaje: u64) -> bool {
+    porcentaje <= 100
+}
+
+priv fn es_porcentaje_positivo(porcentaje: u64) -> bool {
+    if porcentaje == 0 {
+        false
+    } else {
+        porcentaje <= 100
+    }
+}
+
+pub fn vocabulario_activo(pasivo: u64, porcentaje_activo: u64) -> u64 {
+    if es_vocabulario_valido(pasivo) {
+        if es_porcentaje_valido(porcentaje_activo) {
+            (pasivo * porcentaje_activo) / 100
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn pasivo_necesario(activo_meta: u64, porcentaje_activo: u64) -> u64 {
+    if es_vocabulario_valido(activo_meta) {
+        if es_porcentaje_positivo(porcentaje_activo) {
+            ((activo_meta * 100) + (porcentaje_activo - 1)) / porcentaje_activo
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn porcentaje_activo(activo: u64, pasivo: u64) -> u64 {
+    if es_vocabulario_valido(pasivo) {
+        if pasivo == 0 {
+            0
+        } else {
+            if activo <= pasivo {
+                (activo * 100) / pasivo
+            } else {
+                0
+            }
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert vocabulario_activo(10000, 60) == 6000;
+    assert vocabulario_activo(999, 33) == 329;
+    assert vocabulario_activo(10000, 0) == 0;
+    assert vocabulario_activo(10000, 101) == 0;
+    assert pasivo_necesario(6000, 60) == 10000;
+    assert pasivo_necesario(100, 33) == 304;
+    assert pasivo_necesario(100, 0) == 0;
+    assert porcentaje_activo(6000, 10000) == 60;
+    assert porcentaje_activo(1, 3) == 33;
+    assert porcentaje_activo(4, 3) == 0;
+    assert vocabulario_activo(1000001, 50) == 0;
+    assert pasivo_necesario(0, 50) == 0;
+    assert porcentaje_activo(0, 0) == 0;
+}

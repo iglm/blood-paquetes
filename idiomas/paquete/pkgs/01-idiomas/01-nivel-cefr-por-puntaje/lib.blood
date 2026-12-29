@@ -1,0 +1,112 @@
+namespace idi01_nivel_cefr_por_puntaje
+
+priv fn es_puntaje_valido(puntaje: u64) -> bool {
+    puntaje <= 100
+}
+
+priv fn es_nivel_valido(nivel: u64) -> bool {
+    if nivel == 0 {
+        false
+    } else {
+        nivel <= 6
+    }
+}
+
+pub fn nivel_cefr(puntaje: u64) -> u64 {
+    if es_puntaje_valido(puntaje) {
+        if puntaje >= 95 {
+            6
+        } else {
+            if puntaje >= 85 {
+                5
+            } else {
+                if puntaje >= 70 {
+                    4
+                } else {
+                    if puntaje >= 55 {
+                        3
+                    } else {
+                        if puntaje >= 40 {
+                            2
+                        } else {
+                            1
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        0
+    }
+}
+
+pub fn puntaje_minimo_nivel(nivel: u64) -> u64 {
+    if es_nivel_valido(nivel) {
+        if nivel == 1 {
+            0
+        } else {
+            if nivel == 2 {
+                40
+            } else {
+                if nivel == 3 {
+                    55
+                } else {
+                    if nivel == 4 {
+                        70
+                    } else {
+                        if nivel == 5 {
+                            85
+                        } else {
+                            95
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        0
+    }
+}
+
+pub fn puntos_para_siguiente_nivel(puntaje: u64) -> u64 {
+    if es_puntaje_valido(puntaje) {
+        if puntaje < 40 {
+            40 - puntaje
+        } else {
+            if puntaje < 55 {
+                55 - puntaje
+            } else {
+                if puntaje < 70 {
+                    70 - puntaje
+                } else {
+                    if puntaje < 85 {
+                        85 - puntaje
+                    } else {
+                        if puntaje < 95 {
+                            95 - puntaje
+                        } else {
+                            0
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert nivel_cefr(0) == 1;
+    assert nivel_cefr(39) == 1;
+    assert nivel_cefr(40) == 2;
+    assert nivel_cefr(69) == 3;
+    assert nivel_cefr(85) == 5;
+    assert nivel_cefr(95) == 6;
+    assert nivel_cefr(101) == 0;
+    assert puntaje_minimo_nivel(2) == 40;
+    assert puntaje_minimo_nivel(6) == 95;
+    assert puntaje_minimo_nivel(7) == 0;
+    assert puntos_para_siguiente_nivel(39) == 1;
+    assert puntos_para_siguiente_nivel(95) == 0;
+}

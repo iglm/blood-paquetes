@@ -1,0 +1,1 @@
+Package { name: "idi07_velocidad_lectura_idioma" src: "." caps: [] }

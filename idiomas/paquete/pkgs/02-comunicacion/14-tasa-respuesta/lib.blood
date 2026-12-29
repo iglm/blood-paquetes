@@ -1,0 +1,80 @@
+namespace com14_tasa_respuesta
+
+priv fn es_enviados_valido(enviados: u64) -> bool {
+    if enviados == 0 {
+        false
+    } else {
+        enviados <= 10000000
+    }
+}
+
+priv fn es_meta_valida(porcentaje_meta: u64) -> bool {
+    porcentaje_meta <= 100
+}
+
+priv fn es_respuestas_valido(respuestas: u64, enviados: u64) -> bool {
+    respuestas <= enviados
+}
+
+pub fn porcentaje_respuesta(respuestas: u64, enviados: u64) -> u64 {
+    if es_enviados_valido(enviados) {
+        if es_respuestas_valido(respuestas, enviados) {
+            (respuestas * 100) / enviados
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn respuestas_para_meta(enviados: u64, porcentaje_meta: u64) -> u64 {
+    if es_enviados_valido(enviados) {
+        if es_meta_valida(porcentaje_meta) {
+            if porcentaje_meta == 0 {
+                0
+            } else {
+                (enviados * porcentaje_meta + 99) / 100
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn respuestas_faltantes_para_meta(respuestas: u64, enviados: u64, porcentaje_meta: u64) -> u64 {
+    if es_enviados_valido(enviados) {
+        if es_respuestas_valido(respuestas, enviados) {
+            if es_meta_valida(porcentaje_meta) {
+                if respuestas_para_meta(enviados, porcentaje_meta) <= respuestas {
+                    0
+                } else {
+                    respuestas_para_meta(enviados, porcentaje_meta) - respuestas
+                }
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert porcentaje_respuesta(25, 200) == 12;
+    assert porcentaje_respuesta(1, 3) == 33;
+    assert porcentaje_respuesta(200, 200) == 100;
+    assert porcentaje_respuesta(201, 200) == 0;
+    assert porcentaje_respuesta(25, 0) == 0;
+    assert respuestas_para_meta(200, 10) == 20;
+    assert respuestas_para_meta(201, 10) == 21;
+    assert respuestas_para_meta(200, 0) == 0;
+    assert respuestas_para_meta(200, 101) == 0;
+    assert respuestas_faltantes_para_meta(5, 200, 10) == 15;
+    assert respuestas_faltantes_para_meta(25, 200, 10) == 0;
+    assert respuestas_faltantes_para_meta(5, 0, 10) == 0;
+}

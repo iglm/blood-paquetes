@@ -1,0 +1,72 @@
+namespace idi07_velocidad_lectura_idioma
+
+priv fn es_palabras_valido(palabras: u64) -> bool {
+    palabras <= 1000000
+}
+
+priv fn es_minutos_valido(minutos: u64) -> bool {
+    if minutos == 0 {
+        false
+    } else {
+        minutos <= 10000
+    }
+}
+
+priv fn es_ppm_valido(palabras_por_minuto: u64) -> bool {
+    if palabras_por_minuto == 0 {
+        false
+    } else {
+        palabras_por_minuto <= 2000
+    }
+}
+
+pub fn palabras_por_minuto(palabras: u64, minutos: u64) -> u64 {
+    if es_palabras_valido(palabras) {
+        if es_minutos_valido(minutos) {
+            palabras / minutos
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn minutos_para_texto(palabras: u64, ppm: u64) -> u64 {
+    if es_palabras_valido(palabras) {
+        if es_ppm_valido(ppm) {
+            (palabras + ppm - 1) / ppm
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn palabras_en_minutos(ppm: u64, minutos: u64) -> u64 {
+    if es_ppm_valido(ppm) {
+        if es_minutos_valido(minutos) {
+            ppm * minutos
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert palabras_por_minuto(600, 3) == 200;
+    assert palabras_por_minuto(650, 3) == 216;
+    assert palabras_por_minuto(0, 5) == 0;
+    assert palabras_por_minuto(600, 0) == 0;
+    assert minutos_para_texto(600, 200) == 3;
+    assert minutos_para_texto(601, 200) == 4;
+    assert minutos_para_texto(0, 200) == 0;
+    assert minutos_para_texto(600, 0) == 0;
+    assert palabras_en_minutos(200, 30) == 6000;
+    assert palabras_en_minutos(2000, 10000) == 20000000;
+    assert palabras_en_minutos(0, 30) == 0;
+    assert palabras_en_minutos(200, 10001) == 0;
+}

@@ -1,0 +1,56 @@
+namespace com13_segmentos_sms
+
+priv fn es_caracteres_valido(caracteres: u64) -> bool {
+    caracteres <= 100000
+}
+
+priv fn es_no_vacio(caracteres: u64) -> bool {
+    if caracteres == 0 {
+        false
+    } else {
+        es_caracteres_valido(caracteres)
+    }
+}
+
+pub fn segmentos_sms(caracteres: u64) -> u64 {
+    if es_no_vacio(caracteres) {
+        (caracteres + 159) / 160
+    } else {
+        0
+    }
+}
+
+pub fn caracteres_restantes_ultimo(caracteres: u64) -> u64 {
+    if es_no_vacio(caracteres) {
+        if caracteres % 160 == 0 {
+            0
+        } else {
+            160 - (caracteres % 160)
+        }
+    } else {
+        0
+    }
+}
+
+pub fn caracteres_en_ultimo_segmento(caracteres: u64) -> u64 {
+    if es_no_vacio(caracteres) {
+        ((caracteres - 1) % 160) + 1
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert segmentos_sms(1) == 1;
+    assert segmentos_sms(160) == 1;
+    assert segmentos_sms(161) == 2;
+    assert segmentos_sms(320) == 2;
+    assert segmentos_sms(0) == 0;
+    assert segmentos_sms(100001) == 0;
+    assert caracteres_restantes_ultimo(100) == 60;
+    assert caracteres_restantes_ultimo(160) == 0;
+    assert caracteres_restantes_ultimo(161) == 159;
+    assert caracteres_en_ultimo_segmento(161) == 1;
+    assert caracteres_en_ultimo_segmento(320) == 160;
+    assert caracteres_en_ultimo_segmento(0) == 0;
+}

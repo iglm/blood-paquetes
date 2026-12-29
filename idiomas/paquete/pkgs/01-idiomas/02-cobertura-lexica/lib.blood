@@ -1,0 +1,76 @@
+namespace idi02_cobertura_lexica
+
+priv fn es_total_valido(total: u64) -> bool {
+    if total == 0 {
+        false
+    } else {
+        total <= 1000000
+    }
+}
+
+priv fn es_meta_valida(meta_porcentaje: u64) -> bool {
+    if meta_porcentaje == 0 {
+        false
+    } else {
+        meta_porcentaje <= 100
+    }
+}
+
+pub fn cobertura_porcentaje(conocidas: u64, total: u64) -> u64 {
+    if es_total_valido(total) {
+        if conocidas <= total {
+            (conocidas * 100) / total
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn conocidas_para_cobertura(total: u64, meta_porcentaje: u64) -> u64 {
+    if es_total_valido(total) {
+        if es_meta_valida(meta_porcentaje) {
+            ((total * meta_porcentaje) + 99) / 100
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn palabras_por_aprender(conocidas: u64, total: u64, meta_porcentaje: u64) -> u64 {
+    if es_total_valido(total) {
+        if es_meta_valida(meta_porcentaje) {
+            if conocidas <= total {
+                if (((total * meta_porcentaje) + 99) / 100) >= conocidas {
+                    (((total * meta_porcentaje) + 99) / 100) - conocidas
+                } else {
+                    0
+                }
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert cobertura_porcentaje(950, 1000) == 95;
+    assert cobertura_porcentaje(2, 3) == 66;
+    assert cobertura_porcentaje(0, 100) == 0;
+    assert cobertura_porcentaje(101, 100) == 0;
+    assert cobertura_porcentaje(50, 0) == 0;
+    assert conocidas_para_cobertura(1000, 95) == 950;
+    assert conocidas_para_cobertura(3, 67) == 3;
+    assert conocidas_para_cobertura(1000, 0) == 0;
+    assert palabras_por_aprender(900, 1000, 95) == 50;
+    assert palabras_por_aprender(960, 1000, 95) == 0;
+    assert conocidas_para_cobertura(1000, 101) == 0;
+    assert cobertura_porcentaje(1000000, 1000000) == 100;
+}

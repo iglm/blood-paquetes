@@ -1,0 +1,76 @@
+namespace idi06_repeticiones_memorizar
+
+priv fn es_intervalo_valido(intervalo_dias: u64) -> bool {
+    if intervalo_dias == 0 {
+        false
+    } else {
+        intervalo_dias <= 365
+    }
+}
+
+priv fn es_repeticiones_valido(repeticiones: u64) -> bool {
+    if repeticiones == 0 {
+        false
+    } else {
+        repeticiones <= 1000
+    }
+}
+
+priv fn es_plazo_valido(plazo_dias: u64) -> bool {
+    plazo_dias <= 3650
+}
+
+pub fn dia_ultima_repeticion(intervalo_dias: u64, repeticiones: u64) -> u64 {
+    if es_intervalo_valido(intervalo_dias) {
+        if es_repeticiones_valido(repeticiones) {
+            (repeticiones - 1) * intervalo_dias
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn repeticiones_en_plazo(plazo_dias: u64, intervalo_dias: u64) -> u64 {
+    if es_plazo_valido(plazo_dias) {
+        if es_intervalo_valido(intervalo_dias) {
+            plazo_dias / intervalo_dias + 1
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn cubre_plazo(intervalo_dias: u64, repeticiones: u64, plazo_dias: u64) -> bool {
+    if es_intervalo_valido(intervalo_dias) {
+        if es_repeticiones_valido(repeticiones) {
+            if es_plazo_valido(plazo_dias) {
+                (repeticiones - 1) * intervalo_dias <= plazo_dias
+            } else {
+                false
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert dia_ultima_repeticion(3, 5) == 12;
+    assert dia_ultima_repeticion(7, 1) == 0;
+    assert dia_ultima_repeticion(30, 10) == 270;
+    assert dia_ultima_repeticion(365, 1000) == 364635;
+    assert dia_ultima_repeticion(0, 5) == 0;
+    assert dia_ultima_repeticion(3, 0) == 0;
+    assert repeticiones_en_plazo(30, 3) == 11;
+    assert repeticiones_en_plazo(0, 5) == 1;
+    assert repeticiones_en_plazo(29, 10) == 3;
+    assert repeticiones_en_plazo(30, 0) == 0;
+    assert cubre_plazo(3, 5, 12) == true;
+    assert cubre_plazo(3, 5, 11) == false;
+}

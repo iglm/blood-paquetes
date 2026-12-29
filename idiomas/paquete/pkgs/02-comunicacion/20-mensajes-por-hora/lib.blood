@@ -1,0 +1,69 @@
+namespace com20_mensajes_por_hora
+
+priv fn es_mensajes_valido(mensajes: u64) -> bool {
+    mensajes <= 1000000
+}
+
+priv fn es_tasa_valida(tasa_por_hora: u64) -> bool {
+    if tasa_por_hora == 0 {
+        false
+    } else {
+        tasa_por_hora <= 1000000
+    }
+}
+
+pub fn mensajes_por_hora(mensajes: u64, minutos: u64) -> u64 {
+    if es_mensajes_valido(mensajes) {
+        if minutos == 0 {
+            0
+        } else {
+            if minutos <= 10080 {
+                (mensajes * 60) / minutos
+            } else {
+                0
+            }
+        }
+    } else {
+        0
+    }
+}
+
+pub fn minutos_para_mensajes(mensajes: u64, tasa_por_hora: u64) -> u64 {
+    if es_mensajes_valido(mensajes) {
+        if es_tasa_valida(tasa_por_hora) {
+            ((mensajes * 60) + tasa_por_hora - 1) / tasa_por_hora
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn mensajes_en_minutos(minutos: u64, tasa_por_hora: u64) -> u64 {
+    if minutos <= 10080 {
+        if es_tasa_valida(tasa_por_hora) {
+            (minutos * tasa_por_hora) / 60
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert mensajes_por_hora(120, 60) == 120;
+    assert mensajes_por_hora(30, 15) == 120;
+    assert mensajes_por_hora(10, 3) == 200;
+    assert mensajes_por_hora(7, 10) == 42;
+    assert mensajes_por_hora(100, 0) == 0;
+    assert mensajes_por_hora(1000001, 60) == 0;
+    assert minutos_para_mensajes(120, 120) == 60;
+    assert minutos_para_mensajes(30, 120) == 15;
+    assert minutos_para_mensajes(10, 0) == 0;
+    assert mensajes_en_minutos(60, 120) == 120;
+    assert mensajes_en_minutos(30, 90) == 45;
+    assert mensajes_en_minutos(10081, 120) == 0;
+    assert minutos_para_mensajes(7, 120) == 4;
+}

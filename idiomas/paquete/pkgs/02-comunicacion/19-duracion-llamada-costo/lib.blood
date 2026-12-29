@@ -1,0 +1,60 @@
+namespace com19_duracion_llamada_costo
+
+priv fn es_tarifa_valida(tarifa_centavos_por_minuto: u64) -> bool {
+    if tarifa_centavos_por_minuto == 0 {
+        false
+    } else {
+        tarifa_centavos_por_minuto <= 10000
+    }
+}
+
+priv fn es_minutos_valido(minutos: u64) -> bool {
+    minutos <= 10080
+}
+
+pub fn costo_llamada_centavos(minutos: u64, tarifa_centavos_por_minuto: u64) -> u64 {
+    if es_minutos_valido(minutos) {
+        if es_tarifa_valida(tarifa_centavos_por_minuto) {
+            minutos * tarifa_centavos_por_minuto
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn minutos_con_presupuesto(presupuesto_centavos: u64, tarifa_centavos_por_minuto: u64) -> u64 {
+    if presupuesto_centavos <= 10000000 {
+        if es_tarifa_valida(tarifa_centavos_por_minuto) {
+            presupuesto_centavos / tarifa_centavos_por_minuto
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn costo_por_hora_centavos(tarifa_centavos_por_minuto: u64) -> u64 {
+    if es_tarifa_valida(tarifa_centavos_por_minuto) {
+        tarifa_centavos_por_minuto * 60
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert costo_llamada_centavos(30, 15) == 450;
+    assert costo_llamada_centavos(0, 15) == 0;
+    assert costo_llamada_centavos(60, 0) == 0;
+    assert costo_llamada_centavos(10081, 15) == 0;
+    assert costo_llamada_centavos(10080, 10000) == 100800000;
+    assert minutos_con_presupuesto(450, 15) == 30;
+    assert minutos_con_presupuesto(449, 15) == 29;
+    assert minutos_con_presupuesto(450, 0) == 0;
+    assert minutos_con_presupuesto(10000001, 15) == 0;
+    assert costo_por_hora_centavos(15) == 900;
+    assert costo_por_hora_centavos(0) == 0;
+    assert costo_por_hora_centavos(10001) == 0;
+}

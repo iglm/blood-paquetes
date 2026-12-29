@@ -1,0 +1,72 @@
+namespace idi05_aciertos_examen_idioma
+
+priv fn es_total_valido(total: u64) -> bool {
+    if total == 0 {
+        false
+    } else {
+        total <= 10000
+    }
+}
+
+priv fn es_umbral_valido(umbral_porcentaje: u64) -> bool {
+    if umbral_porcentaje == 0 {
+        false
+    } else {
+        umbral_porcentaje <= 100
+    }
+}
+
+pub fn porcentaje_aciertos(aciertos: u64, total: u64) -> u64 {
+    if es_total_valido(total) {
+        if aciertos <= total {
+            (aciertos * 100) / total
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn aciertos_para_aprobar(total: u64, umbral_porcentaje: u64) -> u64 {
+    if es_total_valido(total) {
+        if es_umbral_valido(umbral_porcentaje) {
+            ((total * umbral_porcentaje) + 99) / 100
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn aprueba(aciertos: u64, total: u64, umbral_porcentaje: u64) -> bool {
+    if es_total_valido(total) {
+        if es_umbral_valido(umbral_porcentaje) {
+            if aciertos <= total {
+                (aciertos * 100) >= (total * umbral_porcentaje)
+            } else {
+                false
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+test "casos" {
+    assert porcentaje_aciertos(45, 50) == 90;
+    assert porcentaje_aciertos(2, 3) == 66;
+    assert porcentaje_aciertos(0, 50) == 0;
+    assert porcentaje_aciertos(51, 50) == 0;
+    assert porcentaje_aciertos(10, 0) == 0;
+    assert aciertos_para_aprobar(50, 60) == 30;
+    assert aciertos_para_aprobar(3, 67) == 3;
+    assert aciertos_para_aprobar(50, 0) == 0;
+    assert aprueba(30, 50, 60) == true;
+    assert aprueba(29, 50, 60) == false;
+    assert aprueba(2, 3, 67) == false;
+    assert aprueba(10, 0, 60) == false;
+}

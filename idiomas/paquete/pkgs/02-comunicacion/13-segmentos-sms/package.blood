@@ -1,0 +1,1 @@
+Package { name: "com13_segmentos_sms" src: "." caps: [] }

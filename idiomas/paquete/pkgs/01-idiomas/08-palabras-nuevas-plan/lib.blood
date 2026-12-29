@@ -1,0 +1,72 @@
+namespace idi08_palabras_nuevas_plan
+
+priv fn es_dias_valido(dias: u64) -> bool {
+    dias <= 3650
+}
+
+priv fn es_por_dia_valido(palabras_por_dia: u64) -> bool {
+    palabras_por_dia <= 500
+}
+
+priv fn es_meta_valida(meta_palabras: u64) -> bool {
+    meta_palabras <= 100000
+}
+
+pub fn total_palabras_nuevas(dias: u64, palabras_por_dia: u64) -> u64 {
+    if es_dias_valido(dias) {
+        if es_por_dia_valido(palabras_por_dia) {
+            dias * palabras_por_dia
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn dias_para_meta(meta_palabras: u64, palabras_por_dia: u64) -> u64 {
+    if es_meta_valida(meta_palabras) {
+        if es_por_dia_valido(palabras_por_dia) {
+            if palabras_por_dia == 0 {
+                0
+            } else {
+                (meta_palabras + palabras_por_dia - 1) / palabras_por_dia
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn palabras_por_dia_para_meta(meta_palabras: u64, dias: u64) -> u64 {
+    if es_meta_valida(meta_palabras) {
+        if es_dias_valido(dias) {
+            if dias == 0 {
+                0
+            } else {
+                (meta_palabras + dias - 1) / dias
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert total_palabras_nuevas(30, 10) == 300;
+    assert total_palabras_nuevas(0, 10) == 0;
+    assert total_palabras_nuevas(3650, 500) == 1825000;
+    assert total_palabras_nuevas(3651, 10) == 0;
+    assert dias_para_meta(300, 10) == 30;
+    assert dias_para_meta(301, 10) == 31;
+    assert dias_para_meta(0, 10) == 0;
+    assert dias_para_meta(300, 0) == 0;
+    assert palabras_por_dia_para_meta(300, 30) == 10;
+    assert palabras_por_dia_para_meta(301, 30) == 11;
+    assert palabras_por_dia_para_meta(100000, 3650) == 28;
+    assert palabras_por_dia_para_meta(300, 0) == 0;
+}

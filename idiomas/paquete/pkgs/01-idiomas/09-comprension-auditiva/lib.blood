@@ -1,0 +1,84 @@
+namespace idi09_comprension_auditiva
+
+priv fn es_minutos_audio_valido(minutos_audio: u64) -> bool {
+    minutos_audio <= 10000
+}
+
+priv fn es_velocidad_valida(velocidad_x100: u64) -> bool {
+    if velocidad_x100 < 25 {
+        false
+    } else {
+        velocidad_x100 <= 400
+    }
+}
+
+priv fn es_minutos_semana_valido(minutos_por_semana: u64) -> bool {
+    minutos_por_semana <= 10080
+}
+
+priv fn es_audios_valido(audios: u64) -> bool {
+    audios <= 100
+}
+
+pub fn minutos_reales(minutos_audio: u64, velocidad_x100: u64) -> u64 {
+    if es_minutos_audio_valido(minutos_audio) {
+        if es_velocidad_valida(velocidad_x100) {
+            minutos_audio * 100 / velocidad_x100
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn audios_por_semana(minutos_por_semana: u64, minutos_audio: u64, velocidad_x100: u64) -> u64 {
+    if es_minutos_semana_valido(minutos_por_semana) {
+        if es_minutos_audio_valido(minutos_audio) {
+            if es_velocidad_valida(velocidad_x100) {
+                if minutos_audio == 0 {
+                    0
+                } else {
+                    minutos_por_semana * velocidad_x100 / (minutos_audio * 100)
+                }
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn minutos_semanales_para_audios(audios: u64, minutos_audio: u64, velocidad_x100: u64) -> u64 {
+    if es_audios_valido(audios) {
+        if es_minutos_audio_valido(minutos_audio) {
+            if es_velocidad_valida(velocidad_x100) {
+                (audios * minutos_audio * 100 + velocidad_x100 - 1) / velocidad_x100
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert minutos_reales(60, 150) == 40;
+    assert minutos_reales(60, 200) == 30;
+    assert minutos_reales(45, 75) == 60;
+    assert minutos_reales(60, 0) == 0;
+    assert minutos_reales(10000, 25) == 40000;
+    assert audios_por_semana(300, 60, 150) == 7;
+    assert audios_por_semana(300, 60, 100) == 5;
+    assert audios_por_semana(59, 60, 100) == 0;
+    assert audios_por_semana(300, 0, 100) == 0;
+    assert minutos_semanales_para_audios(5, 60, 150) == 200;
+    assert minutos_semanales_para_audios(1, 45, 200) == 23;
+    assert minutos_semanales_para_audios(5, 60, 24) == 0;
+}

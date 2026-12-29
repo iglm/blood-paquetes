@@ -1,0 +1,69 @@
+namespace com16_tiempo_transferencia
+
+priv fn es_mbps_valido(mbps: u64) -> bool {
+    if mbps == 0 {
+        false
+    } else {
+        mbps <= 100000
+    }
+}
+
+priv fn es_mb_valido(mb: u64) -> bool {
+    mb <= 10000000
+}
+
+pub fn segundos_transferencia(mb: u64, mbps: u64) -> u64 {
+    if es_mb_valido(mb) {
+        if es_mbps_valido(mbps) {
+            (mb * 8) / mbps
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn mb_en_tiempo(segundos: u64, mbps: u64) -> u64 {
+    if segundos <= 86400 {
+        if es_mbps_valido(mbps) {
+            (segundos * mbps) / 8
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn mbps_necesarios(mb: u64, segundos: u64) -> u64 {
+    if es_mb_valido(mb) {
+        if segundos == 0 {
+            0
+        } else {
+            if segundos <= 86400 {
+                ((mb * 8) + segundos - 1) / segundos
+            } else {
+                0
+            }
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert segundos_transferencia(100, 80) == 10;
+    assert segundos_transferencia(125, 100) == 10;
+    assert segundos_transferencia(10, 3) == 26;
+    assert segundos_transferencia(0, 100) == 0;
+    assert segundos_transferencia(100, 0) == 0;
+    assert segundos_transferencia(10000001, 100) == 0;
+    assert segundos_transferencia(100, 100001) == 0;
+    assert mb_en_tiempo(10, 80) == 100;
+    assert mb_en_tiempo(60, 10) == 75;
+    assert mb_en_tiempo(10, 0) == 0;
+    assert mbps_necesarios(100, 10) == 80;
+    assert mbps_necesarios(10, 3) == 27;
+    assert mbps_necesarios(100, 0) == 0;
+}

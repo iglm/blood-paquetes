@@ -1,0 +1,68 @@
+namespace com11_tiempo_por_diapositiva
+
+priv fn es_diapositivas_valido(diapositivas: u64) -> bool {
+    if diapositivas == 0 {
+        false
+    } else {
+        diapositivas <= 1000
+    }
+}
+
+priv fn es_segundos_valido(segundos_por_diapositiva: u64) -> bool {
+    if segundos_por_diapositiva == 0 {
+        false
+    } else {
+        segundos_por_diapositiva <= 3600
+    }
+}
+
+pub fn segundos_por_diapositiva(minutos: u64, diapositivas: u64) -> u64 {
+    if es_diapositivas_valido(diapositivas) {
+        if minutos <= 1440 {
+            (minutos * 60) / diapositivas
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn diapositivas_que_caben(minutos: u64, segundos_por_diapositiva: u64) -> u64 {
+    if es_segundos_valido(segundos_por_diapositiva) {
+        if minutos <= 1440 {
+            (minutos * 60) / segundos_por_diapositiva
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn minutos_para_diapositivas(diapositivas: u64, segundos_por_diapositiva: u64) -> u64 {
+    if es_diapositivas_valido(diapositivas) {
+        if es_segundos_valido(segundos_por_diapositiva) {
+            (diapositivas * segundos_por_diapositiva + 59) / 60
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert segundos_por_diapositiva(10, 20) == 30;
+    assert segundos_por_diapositiva(15, 10) == 90;
+    assert segundos_por_diapositiva(10, 7) == 85;
+    assert segundos_por_diapositiva(0, 10) == 0;
+    assert segundos_por_diapositiva(10, 0) == 0;
+    assert segundos_por_diapositiva(1441, 10) == 0;
+    assert diapositivas_que_caben(10, 30) == 20;
+    assert diapositivas_que_caben(10, 45) == 13;
+    assert diapositivas_que_caben(10, 0) == 0;
+    assert minutos_para_diapositivas(20, 30) == 10;
+    assert minutos_para_diapositivas(7, 50) == 6;
+    assert minutos_para_diapositivas(1001, 30) == 0;
+}

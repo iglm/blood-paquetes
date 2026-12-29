@@ -1,0 +1,72 @@
+namespace idi04_tiempo_meta_palabras
+
+priv fn es_meta_valida(palabras_meta: u64) -> bool {
+    palabras_meta <= 1000000
+}
+
+priv fn es_ritmo_valido(palabras_por_dia: u64) -> bool {
+    if palabras_por_dia == 0 {
+        false
+    } else {
+        palabras_por_dia <= 10000
+    }
+}
+
+priv fn es_plazo_valido(dias: u64) -> bool {
+    if dias == 0 {
+        false
+    } else {
+        dias <= 3650
+    }
+}
+
+pub fn dias_para_meta(palabras_meta: u64, palabras_por_dia: u64) -> u64 {
+    if es_meta_valida(palabras_meta) {
+        if es_ritmo_valido(palabras_por_dia) {
+            ((palabras_meta + palabras_por_dia) - 1) / palabras_por_dia
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn palabras_por_dia_para_plazo(palabras_meta: u64, dias: u64) -> u64 {
+    if es_meta_valida(palabras_meta) {
+        if es_plazo_valido(dias) {
+            ((palabras_meta + dias) - 1) / dias
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+pub fn palabras_en_dias(palabras_por_dia: u64, dias: u64) -> u64 {
+    if palabras_por_dia <= 10000 {
+        if dias <= 3650 {
+            palabras_por_dia * dias
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+test "casos" {
+    assert dias_para_meta(1000, 20) == 50;
+    assert dias_para_meta(1001, 20) == 51;
+    assert dias_para_meta(0, 20) == 0;
+    assert dias_para_meta(1000, 0) == 0;
+    assert palabras_por_dia_para_plazo(1000, 50) == 20;
+    assert palabras_por_dia_para_plazo(1001, 50) == 21;
+    assert palabras_por_dia_para_plazo(1000, 0) == 0;
+    assert palabras_en_dias(20, 50) == 1000;
+    assert palabras_en_dias(10000, 3650) == 36500000;
+    assert dias_para_meta(1000000, 1) == 1000000;
+    assert dias_para_meta(1000001, 20) == 0;
+    assert palabras_por_dia_para_plazo(0, 30) == 0;
+}
