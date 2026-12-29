@@ -1,0 +1,2 @@
+// bombeo-solar: índice genérico y público de energía y agua rural, sin datos privados.
+fn indice_bombeo_solar(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
