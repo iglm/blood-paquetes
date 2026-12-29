@@ -1,0 +1,2 @@
+// estaciones: índice genérico y público de clima y ambiente, sin datos privados.
+fn indice_estaciones(valor: f64, referencia: f64) -> f64 { valor / referencia * 100.0 }
