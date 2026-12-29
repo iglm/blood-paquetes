@@ -1,0 +1,7 @@
+namespace reciclaje
+test "caso real reciclaje" {
+assert contenedor(1) == 1
+ assert contenedor(4) == 2
+ assert contenedor(9) == 3
+ assert puntos(7) == 70
+}

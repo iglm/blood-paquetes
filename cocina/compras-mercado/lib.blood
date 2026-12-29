@@ -1,0 +1,6 @@
+// Compras de mercado: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace compras_mercado
+pub fn total(precios: Vec<i64>) -> i64 { let s: i64 = 0; let i: u64 = 0
+ while i < precios.len { s += precios[i]; i += 1 }; s }
+pub fn dentro(presupuesto: i64, gasto: i64) -> bool { gasto <= presupuesto }

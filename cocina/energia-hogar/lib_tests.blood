@@ -1,0 +1,5 @@
+namespace energia_hogar
+test "caso real energia-hogar" {
+assert kwh(1000, 5) == 5
+ assert costo(150, 800) == 120000
+}

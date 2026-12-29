@@ -1,0 +1,6 @@
+// Recetas: escalado: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace recetas_escalado
+pub fn escalar(cantidad: i64, de: i64, a: i64) -> i64 { cantidad * a / de }
+pub fn doble(cantidad: i64) -> i64 { cantidad * 2 }
+pub fn mitad(cantidad: i64) -> i64 { cantidad / 2 }

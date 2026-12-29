@@ -1,0 +1,6 @@
+namespace nevera_organizacion
+test "caso real nevera-organizacion" {
+assert libre(200, 150) == 50
+ assert cabe(200, 150, 40) == true
+ assert ocupacion_pct(200, 150) == 75
+}

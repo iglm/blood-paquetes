@@ -1,0 +1,6 @@
+// Seguridad del hogar: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace seguridad_hogar
+pub fn puntaje(items: Vec<i64>) -> i64 { let s: i64 = 0; let i: u64 = 0
+ while i < items.len { s += items[i]; i += 1 }; s }
+pub fn nivel(p: i64) -> i64 { if p >= 8 { 3 } else { if p >= 5 { 2 } else { 1 } } }

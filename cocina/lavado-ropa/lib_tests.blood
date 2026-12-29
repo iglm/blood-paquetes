@@ -1,0 +1,7 @@
+namespace lavado_ropa
+test "caso real lavado-ropa" {
+assert carga_ok(6, 8) == true
+ assert temperatura(1) == 30
+ assert temperatura(3) == 60
+ assert detergente_ml(6) == 60
+}

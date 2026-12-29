@@ -1,0 +1,7 @@
+// Conversiones de cocina: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace conversiones_cocina
+pub fn tazas_a_ml(tazas: i64) -> i64 { tazas * 240 }
+pub fn cucharadas_a_ml(c: i64) -> i64 { c * 15 }
+pub fn cucharaditas_a_ml(c: i64) -> i64 { c * 5 }
+pub fn onzas_a_gramos(o: i64) -> i64 { o * 28 }

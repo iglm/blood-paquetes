@@ -1,0 +1,6 @@
+namespace agua_hogar
+test "caso real agua-hogar" {
+assert ducha_l(10) == 90
+ assert ahorro_l(90, 54) == 36
+ assert mes_l(100) == 3000
+}

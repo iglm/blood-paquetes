@@ -1,0 +1,7 @@
+namespace seguridad_hogar
+test "caso real seguridad-hogar" {
+let items: Vec<i64> = [1, 1, 1, 1, 1, 1, 1, 1, 0]
+ assert puntaje(items) == 8
+ assert nivel(8) == 3
+ assert nivel(4) == 1
+}

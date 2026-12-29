@@ -1,0 +1,5 @@
+// Planchado: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace planchado
+pub fn temperatura(tela: i64) -> i64 { if tela == 1 { 110 } else { if tela == 2 { 150 } else { 200 } } }
+pub fn vapor(tela: i64) -> bool { tela >= 2 }

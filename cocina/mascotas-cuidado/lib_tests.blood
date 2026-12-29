@@ -1,0 +1,6 @@
+namespace mascotas_cuidado
+test "caso real mascotas-cuidado" {
+assert comida_g(10) == 200
+ assert agua_ml(10) == 500
+ assert paseos_semana(2) == 14
+}

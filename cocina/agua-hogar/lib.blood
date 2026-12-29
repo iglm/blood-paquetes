@@ -1,0 +1,6 @@
+// Agua del hogar: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace agua_hogar
+pub fn ducha_l(minutos: i64) -> i64 { minutos * 9 }
+pub fn ahorro_l(antes: i64, despues: i64) -> i64 { antes - despues }
+pub fn mes_l(diario: i64) -> i64 { diario * 30 }

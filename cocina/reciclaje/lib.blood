@@ -1,0 +1,5 @@
+// Reciclaje: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace reciclaje
+pub fn contenedor(tipo: i64) -> i64 { if tipo <= 2 { 1 } else { if tipo <= 4 { 2 } else { 3 } } }
+pub fn puntos(kg: i64) -> i64 { kg * 10 }

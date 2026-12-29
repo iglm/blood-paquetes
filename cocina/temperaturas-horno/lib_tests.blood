@@ -1,0 +1,7 @@
+namespace temperaturas_horno
+test "caso real temperaturas-horno" {
+assert c_a_f(180) == 356
+ assert f_a_c(356) == 180
+ assert es_alta(230) == true
+ assert es_alta(180) == false
+}

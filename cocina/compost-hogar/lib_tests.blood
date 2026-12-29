@@ -1,0 +1,6 @@
+namespace compost_hogar
+test "caso real compost-hogar" {
+assert relacion_ok(1, 3) == true
+ assert listo(60) == true
+ assert volteos(28) == 4
+}

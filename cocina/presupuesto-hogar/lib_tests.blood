@@ -1,0 +1,6 @@
+namespace presupuesto_hogar
+test "caso real presupuesto-hogar" {
+assert saldo(2000, 1500) == 500
+ assert ahorro_pct(2000, 400) == 20
+ assert en_rojo(2000, 1500) == false
+}

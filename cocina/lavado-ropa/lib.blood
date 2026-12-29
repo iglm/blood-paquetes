@@ -1,0 +1,6 @@
+// Lavado de ropa: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace lavado_ropa
+pub fn carga_ok(kg: i64, capacidad: i64) -> bool { kg <= capacidad }
+pub fn temperatura(tipo: i64) -> i64 { if tipo == 1 { 30 } else { if tipo == 2 { 40 } else { 60 } } }
+pub fn detergente_ml(kg: i64) -> i64 { kg * 10 }

@@ -1,0 +1,5 @@
+// Rutinas de limpieza: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace limpieza_rutinas
+pub fn toca_hoy(dia: i64, frecuencia: i64) -> bool { dia % frecuencia == 0 }
+pub fn veces_en(dias: i64, frecuencia: i64) -> i64 { dias / frecuencia }

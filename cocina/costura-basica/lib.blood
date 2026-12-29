@@ -1,0 +1,6 @@
+// Costura básica: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace costura_basica
+pub fn tela_cm(largo: i64, margen: i64) -> i64 { largo + margen * 2 }
+pub fn puntadas(largo_cm: i64, por_cm: i64) -> i64 { largo_cm * por_cm }
+pub fn hilo_m(largo_cm: i64) -> i64 { largo_cm * 3 / 100 }

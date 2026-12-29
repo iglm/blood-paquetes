@@ -1,0 +1,6 @@
+// Compost en casa: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace compost_hogar
+pub fn relacion_ok(verde: i64, marron: i64) -> bool { marron >= verde * 2 }
+pub fn listo(dias: i64) -> bool { dias >= 60 }
+pub fn volteos(dias: i64) -> i64 { dias / 7 }

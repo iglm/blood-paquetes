@@ -1,0 +1,6 @@
+// Presupuesto del hogar: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace presupuesto_hogar
+pub fn saldo(ingreso: i64, gastos: i64) -> i64 { ingreso - gastos }
+pub fn ahorro_pct(ingreso: i64, ahorro: i64) -> i64 { ahorro * 100 / ingreso }
+pub fn en_rojo(ingreso: i64, gastos: i64) -> bool { gastos > ingreso }

@@ -1,0 +1,4 @@
+// Paquete compras-mercado de blood-paquetes, ola 5.
+// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
+package "compras-mercado"
+version "0.1.0"

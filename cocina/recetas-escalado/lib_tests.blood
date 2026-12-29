@@ -1,0 +1,6 @@
+namespace recetas_escalado
+test "caso real recetas-escalado" {
+assert escalar(200, 4, 6) == 300
+ assert doble(150) == 300
+ assert mitad(300) == 150
+}

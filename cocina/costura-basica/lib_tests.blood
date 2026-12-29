@@ -1,0 +1,6 @@
+namespace costura_basica
+test "caso real costura-basica" {
+assert tela_cm(100, 5) == 110
+ assert puntadas(50, 4) == 200
+ assert hilo_m(200) == 6
+}

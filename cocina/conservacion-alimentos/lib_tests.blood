@@ -1,0 +1,7 @@
+namespace conservacion_alimentos
+test "caso real conservacion-alimentos" {
+assert dias_restantes(10, 7) == 3
+ assert vencido(10, 11) == true
+ assert nevera_segura(4) == true
+ assert nevera_segura(8) == false
+}

@@ -1,0 +1,6 @@
+namespace limpieza_rutinas
+test "caso real limpieza-rutinas" {
+assert toca_hoy(14, 7) == true
+ assert toca_hoy(15, 7) == false
+ assert veces_en(28, 7) == 4
+}

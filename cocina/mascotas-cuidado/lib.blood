@@ -1,0 +1,6 @@
+// Cuidado de mascotas: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace mascotas_cuidado
+pub fn comida_g(peso_kg: i64) -> i64 { peso_kg * 20 }
+pub fn agua_ml(peso_kg: i64) -> i64 { peso_kg * 50 }
+pub fn paseos_semana(por_dia: i64) -> i64 { por_dia * 7 }

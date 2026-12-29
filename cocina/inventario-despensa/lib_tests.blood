@@ -1,0 +1,6 @@
+namespace inventario_despensa
+test "caso real inventario-despensa" {
+let stock: Vec<i64> = [5, 1, 8, 0]
+ assert total(stock) == 14
+ assert bajos(stock, 2) == 2
+}

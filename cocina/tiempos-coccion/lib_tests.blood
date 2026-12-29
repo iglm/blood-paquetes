@@ -1,0 +1,6 @@
+namespace tiempos_coccion
+test "caso real tiempos-coccion" {
+assert total(15, 45, 10) == 70
+ assert horas(70) == 1
+ assert resto(70) == 10
+}

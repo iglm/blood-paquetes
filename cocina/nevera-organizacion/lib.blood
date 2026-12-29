@@ -1,0 +1,6 @@
+// Organización de nevera: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace nevera_organizacion
+pub fn libre(capacidad: i64, usado: i64) -> i64 { capacidad - usado }
+pub fn cabe(capacidad: i64, usado: i64, nuevo: i64) -> bool { usado + nuevo <= capacidad }
+pub fn ocupacion_pct(capacidad: i64, usado: i64) -> i64 { usado * 100 / capacidad }

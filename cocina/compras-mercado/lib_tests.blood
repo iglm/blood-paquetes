@@ -1,0 +1,6 @@
+namespace compras_mercado
+test "caso real compras-mercado" {
+let precios: Vec<i64> = [12000, 8000, 5000]
+ assert total(precios) == 25000
+ assert dentro(30000, 25000) == true
+}

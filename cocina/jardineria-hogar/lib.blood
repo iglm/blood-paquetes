@@ -1,0 +1,6 @@
+// Jardinería en casa: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace jardineria_hogar
+pub fn toca_riego(dia: i64, cada: i64) -> bool { dia % cada == 0 }
+pub fn agua_ml(plantas: i64, por_planta: i64) -> i64 { plantas * por_planta }
+pub fn abono_g(m2: i64) -> i64 { m2 * 50 }

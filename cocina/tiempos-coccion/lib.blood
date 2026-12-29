@@ -1,0 +1,6 @@
+// Tiempos de cocción: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace tiempos_coccion
+pub fn total(prep: i64, coccion: i64, reposo: i64) -> i64 { prep + coccion + reposo }
+pub fn horas(minutos: i64) -> i64 { minutos / 60 }
+pub fn resto(minutos: i64) -> i64 { minutos % 60 }

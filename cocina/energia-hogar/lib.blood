@@ -1,0 +1,5 @@
+// Energía del hogar: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace energia_hogar
+pub fn kwh(vatios: i64, horas: i64) -> i64 { vatios * horas / 1000 }
+pub fn costo(kwh_mes: i64, precio: i64) -> i64 { kwh_mes * precio }

@@ -1,0 +1,6 @@
+// Conservación de alimentos: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace conservacion_alimentos
+pub fn dias_restantes(limite: i64, hoy: i64) -> i64 { limite - hoy }
+pub fn vencido(limite: i64, hoy: i64) -> bool { hoy > limite }
+pub fn nevera_segura(grados: i64) -> bool { grados <= 4 }

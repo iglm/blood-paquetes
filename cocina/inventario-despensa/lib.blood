@@ -1,0 +1,7 @@
+// Inventario de despensa: cocina/hogar, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace inventario_despensa
+pub fn total(stock: Vec<i64>) -> i64 { let s: i64 = 0; let i: u64 = 0
+ while i < stock.len { s += stock[i]; i += 1 }; s }
+pub fn bajos(stock: Vec<i64>, minimo: i64) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < stock.len { if stock[i] < minimo { c += 1 }; i += 1 }; c }

@@ -1,0 +1,6 @@
+namespace jardineria_hogar
+test "caso real jardineria-hogar" {
+assert toca_riego(9, 3) == true
+ assert agua_ml(12, 250) == 3000
+ assert abono_g(4) == 200
+}

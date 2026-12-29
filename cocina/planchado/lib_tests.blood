@@ -1,0 +1,7 @@
+namespace planchado
+test "caso real planchado" {
+assert temperatura(1) == 110
+ assert temperatura(3) == 200
+ assert vapor(2) == true
+ assert vapor(1) == false
+}
