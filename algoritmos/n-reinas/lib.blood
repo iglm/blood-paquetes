@@ -1,0 +1,18 @@
+// N reinas: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace n_reinas
+pub fn seguro(reinas: Vec<i64>, fila: u64, col: i64) -> bool {
+ let i: u64 = 0
+ while i < fila { if reinas[i] == col { return false }
+  let dc = reinas[i] - col; let df = fila - i
+  if dc == df { return false }
+  if dc + df == 0 { return false }
+  i += 1 }
+ true }
+pub fn contar(n: u64, fila: u64, mut reinas: Vec<i64>) -> u64 {
+ if fila == n { return 1 }
+ let total: u64 = 0; let col: i64 = 0
+ while col < n { if seguro(reinas, fila, col) { reinas[fila] = col; total += contar(n, fila + 1, mut reinas) }; col += 1 }
+ total }
+pub fn soluciones(n: u64) -> u64 { let r: Vec<i64> = []; let i: u64 = 0
+ while i < n { r.push(-1); i += 1 }; contar(n, 0, mut r) }

@@ -1,0 +1,13 @@
+// Programación dinámica: mochila: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace dp_mochila
+pub fn mochila(pesos: Vec<u64>, valores: Vec<i64>, capacidad: u64) -> i64 {
+ let dp: Vec<i64> = []; let c: u64 = 0
+ while c <= capacidad { dp.push(0); c += 1 }
+ let i: u64 = 0
+ while i < pesos.len { let w = capacidad
+  while w >= pesos[i] { let cand = dp[w - pesos[i]] + valores[i]
+   if cand > dp[w] { dp[w] = cand }
+   if w == 0 { break }; w -= 1 }
+  i += 1 }
+ dp[capacidad] }

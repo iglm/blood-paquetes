@@ -1,0 +1,10 @@
+// Grafos DFS: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace grafos_dfs
+pub struct Arista { desde: u64, hasta: u64, peso: i64 }
+pub fn vecinos(aristas: Vec<Arista>, nodo: u64) -> Vec<u64> { let r: Vec<u64> = []; let i: u64 = 0
+ while i < aristas.len { if aristas[i].desde == nodo { r.push(aristas[i].hasta) }; i += 1 }; r }
+pub fn dfs(aristas: Vec<Arista>, u: u64, mut vistos: Vec<bool>, mut orden: Vec<u64>) -> Vec<u64> {
+ vistos[u] = true; orden.push(u); let vs = vecinos(aristas, u); let i: u64 = 0
+ while i < vs.len { if vistos[vs[i]] == false { dfs(aristas, vs[i], mut vistos, mut orden) }; i += 1 }
+ orden }

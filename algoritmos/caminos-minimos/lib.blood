@@ -1,0 +1,13 @@
+// Caminos mínimos (Bellman-Ford): algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace caminos_minimos
+pub struct Arista { desde: u64, hasta: u64, peso: i64 }
+pub fn bellman_ford(aristas: Vec<Arista>, inicio: u64, total: u64) -> Vec<i64> {
+ let dist: Vec<i64> = []; let i: u64 = 0
+ while i < total { dist.push(1000000000); i += 1 }
+ dist[inicio] = 0; let ronda: u64 = 0
+ while ronda + 1 < total { let e: u64 = 0
+  while e < aristas.len { let nd = dist[aristas[e].desde] + aristas[e].peso
+   if nd < dist[aristas[e].hasta] { dist[aristas[e].hasta] = nd }; e += 1 }
+  ronda += 1 }
+ dist }

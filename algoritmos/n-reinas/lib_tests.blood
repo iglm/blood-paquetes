@@ -1,0 +1,5 @@
+namespace n_reinas
+test "caso real n-reinas" {
+ assert soluciones(4) == 2
+ assert soluciones(1) == 1
+}

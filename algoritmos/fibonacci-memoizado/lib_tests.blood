@@ -1,0 +1,5 @@
+namespace fibonacci_memoizado
+test "caso real fibonacci-memoizado" {
+ assert fib(0) == 0
+ assert fib(10) == 55
+}

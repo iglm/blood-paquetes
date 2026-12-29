@@ -1,0 +1,12 @@
+// Búsqueda por interpolación: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace busqueda_interpolacion
+pub fn buscar(v: Vec<i64>, x: i64) -> i64 {
+ let lo: u64 = 0; let hi = v.len
+ while lo < hi { if v[lo] > x { return -1 }
+  if v[hi - 1] < x { return -1 }
+  if v[hi - 1] == v[lo] { if v[lo] == x { return lo }; return -1 }
+  let pos = lo + (hi - 1 - lo) * (x - v[lo]) / (v[hi - 1] - v[lo])
+  if v[pos] == x { return pos }
+  if v[pos] < x { lo = pos + 1 } else { hi = pos } }
+ -1 }

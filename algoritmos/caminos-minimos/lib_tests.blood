@@ -1,0 +1,6 @@
+namespace caminos_minimos
+test "caso real caminos-minimos" {
+ let a: Vec<Arista> = [Arista { desde: 0, hasta: 1, peso: 2 }, Arista { desde: 1, hasta: 2, peso: -1 }]
+ let d = bellman_ford(a, 0, 3)
+ assert d[2] == 1
+}

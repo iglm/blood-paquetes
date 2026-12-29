@@ -1,0 +1,9 @@
+// Búsqueda binaria: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace busqueda_binaria
+pub fn buscar(v: Vec<i64>, x: i64) -> i64 {
+ let lo: u64 = 0; let hi = v.len
+ while lo < hi { let mid = (lo + hi) / 2
+  if v[mid] == x { return mid }
+  if v[mid] < x { lo = mid + 1 } else { hi = mid } }
+ -1 }

@@ -1,0 +1,4 @@
+namespace dp_mochila
+test "caso real dp-mochila" {
+ assert mochila([2, 3, 4], [3, 4, 5], 5) == 7
+}

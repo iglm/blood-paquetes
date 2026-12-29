@@ -1,0 +1,5 @@
+namespace busqueda_interpolacion
+test "caso real busqueda-interpolacion" {
+ assert buscar([0, 10, 20, 30, 40], 30) == 3
+ assert buscar([0, 10], 5) == -1
+}

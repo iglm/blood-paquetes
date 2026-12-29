@@ -1,0 +1,6 @@
+namespace ordenamiento_seleccion
+test "caso real ordenamiento-seleccion" {
+ let v = ordenar([3, 3, 1, 8])
+ assert v[0] == 1
+ assert ordenado(v) == true
+}

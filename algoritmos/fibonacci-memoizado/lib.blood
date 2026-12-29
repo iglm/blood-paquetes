@@ -1,0 +1,7 @@
+// Fibonacci memoizado: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace fibonacci_memoizado
+pub fn fib(n: u64) -> u64 {
+ let memo: Vec<u64> = [0, 1]; let i: u64 = 2
+ while i <= n { memo.push(memo[i - 1] + memo[i - 2]); i += 1 }
+ memo[n] }

@@ -1,0 +1,10 @@
+// Quicksort: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace quicksort
+pub fn ordenar(mut v: Vec<i64>) -> Vec<i64> { rapido(mut v, 0, v.len) }
+pub fn rapido(mut v: Vec<i64>, lo: u64, hi: u64) -> Vec<i64> {
+ if hi - lo < 2 { return v }
+ let pivote = v[hi - 1]; let i = lo; let j = lo
+ while j + 1 < hi { if v[j] <= pivote { let t = v[i]; v[i] = v[j]; v[j] = t; i += 1 }; j += 1 }
+ let t = v[i]; v[i] = v[hi - 1]; v[hi - 1] = t
+ rapido(mut v, lo, i); rapido(mut v, i + 1, hi); v }

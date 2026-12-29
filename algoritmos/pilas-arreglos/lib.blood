@@ -1,0 +1,8 @@
+// Pilas con arreglos: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace pilas_arreglos
+pub struct Pila { items: Vec<i64> }
+pub fn nueva() -> Pila { Pila { items: [] } }
+pub fn empujar(mut p: Pila, x: i64) { p.items.push(x) }
+pub fn sacar(mut p: Pila) -> i64 { if p.items.len == 0 { return -1 }; let x = p.items[p.items.len - 1]; p.items.truncate(p.items.len - 1); x }
+pub fn cima(p: Pila) -> i64 { if p.items.len == 0 { return -1 }; p.items[p.items.len - 1] }

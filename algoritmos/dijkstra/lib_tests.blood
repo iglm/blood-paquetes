@@ -1,0 +1,6 @@
+namespace dijkstra
+test "caso real dijkstra" {
+ let a: Vec<Arista> = [Arista { desde: 0, hasta: 1, peso: 5 }, Arista { desde: 0, hasta: 2, peso: 1 }, Arista { desde: 2, hasta: 1, peso: 1 }]
+ let d = dijkstra(a, 0, 3)
+ assert d[1] == 2
+}

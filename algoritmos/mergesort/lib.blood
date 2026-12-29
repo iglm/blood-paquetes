@@ -1,0 +1,13 @@
+// Mergesort: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace mergesort
+pub fn ordenar(v: Vec<i64>) -> Vec<i64> {
+ if v.len < 2 { return v }
+ let mitad = v.len / 2; let izq: Vec<i64> = []; let der: Vec<i64> = []; let i: u64 = 0
+ while i < v.len { if i < mitad { izq.push(v[i]) } else { der.push(v[i]) }; i += 1 }
+ mezclar(ordenar(izq), ordenar(der)) }
+pub fn mezclar(a: Vec<i64>, b: Vec<i64>) -> Vec<i64> {
+ let r: Vec<i64> = []; let i: u64 = 0; let j: u64 = 0
+ while i < a.len { if j >= b.len { r.push(a[i]); i += 1 } else { if a[i] <= b[j] { r.push(a[i]); i += 1 } else { r.push(b[j]); j += 1 } } }
+ while j < b.len { r.push(b[j]); j += 1 }
+ r }

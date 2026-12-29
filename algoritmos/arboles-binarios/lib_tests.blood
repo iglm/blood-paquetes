@@ -1,0 +1,11 @@
+namespace arboles_binarios
+test "caso real arboles-binarios" {
+ let a = nuevo()
+ a.nodos.push(Nodo { valor: 5, izq: 1, der: 2 })
+ a.nodos.push(Nodo { valor: 3, izq: -1, der: -1 })
+ a.nodos.push(Nodo { valor: 8, izq: -1, der: -1 })
+ a.raiz = 0
+ assert altura(a, 0) == 2
+ assert contiene(a, 0, 8) == true
+ assert contiene(a, 0, 4) == false
+}

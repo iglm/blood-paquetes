@@ -1,0 +1,7 @@
+namespace ordenamiento_insercion
+test "caso real ordenamiento-insercion" {
+ let v = ordenar([9, 2, 7, 2])
+ assert v[0] == 2
+ assert v[3] == 9
+ assert ordenado(v) == true
+}

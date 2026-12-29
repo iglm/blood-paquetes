@@ -1,0 +1,4 @@
+// Paquete busqueda-lineal de blood-paquetes, ola 3.
+// Sintaxis package.blood por verificar contra Blood 0.0.26 en verificación en frío.
+package "busqueda-lineal"
+version "0.1.0"

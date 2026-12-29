@@ -1,0 +1,9 @@
+namespace pilas_arreglos
+test "caso real pilas-arreglos" {
+ let p = nueva()
+ empujar(mut p, 1)
+ empujar(mut p, 2)
+ assert cima(p) == 2
+ assert sacar(mut p) == 2
+ assert sacar(mut p) == 1
+}

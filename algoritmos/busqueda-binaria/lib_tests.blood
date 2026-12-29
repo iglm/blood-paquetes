@@ -1,0 +1,5 @@
+namespace busqueda_binaria
+test "caso real busqueda-binaria" {
+ assert buscar([1, 3, 5, 7, 9], 7) == 3
+ assert buscar([1, 3], 2) == -1
+}

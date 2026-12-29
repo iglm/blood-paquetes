@@ -1,0 +1,16 @@
+// Dijkstra: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace dijkstra
+pub struct Arista { desde: u64, hasta: u64, peso: i64 }
+pub fn dijkstra(aristas: Vec<Arista>, inicio: u64, total: u64) -> Vec<i64> {
+ let dist: Vec<i64> = []; let hecho: Vec<bool> = []; let i: u64 = 0
+ while i < total { dist.push(1000000000); hecho.push(false); i += 1 }
+ dist[inicio] = 0; let paso: u64 = 0
+ while paso < total { let u: i64 = -1; let mejor: i64 = 1000000000; let k: u64 = 0
+  while k < total { if hecho[k] == false { if dist[k] < mejor { mejor = dist[k]; u = k } }; k += 1 }
+  if u < 0 { break }
+  hecho[u] = true; let e: u64 = 0
+  while e < aristas.len { if aristas[e].desde == u { let nd = dist[u] + aristas[e].peso
+    if nd < dist[aristas[e].hasta] { dist[aristas[e].hasta] = nd } }; e += 1 }
+  paso += 1 }
+ dist }

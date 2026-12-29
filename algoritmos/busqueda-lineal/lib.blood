@@ -1,0 +1,9 @@
+// Búsqueda lineal: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace busqueda_lineal
+pub fn buscar(v: Vec<i64>, x: i64) -> i64 {
+ let i: u64 = 0
+ while i < v.len { if v[i] == x { return i }; i += 1 }
+ -1 }
+pub fn contar(v: Vec<i64>, x: i64) -> u64 { let c: u64 = 0; let i: u64 = 0
+ while i < v.len { if v[i] == x { c += 1 }; i += 1 }; c }

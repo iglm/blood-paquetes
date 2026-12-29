@@ -1,0 +1,7 @@
+namespace ordenamiento_burbuja
+test "caso real ordenamiento-burbuja" {
+ let v = ordenar([5, 1, 4, 1, 3])
+ assert v[0] == 1
+ assert v[4] == 5
+ assert ordenado(v) == true
+}

@@ -1,0 +1,6 @@
+namespace busqueda_lineal
+test "caso real busqueda-lineal" {
+ assert buscar([10, 20, 30], 20) == 1
+ assert buscar([10], 99) == -1
+ assert contar([2, 2, 3], 2) == 2
+}

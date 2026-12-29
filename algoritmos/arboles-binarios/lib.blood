@@ -1,0 +1,13 @@
+// Árboles binarios: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace arboles_binarios
+pub struct Nodo { valor: i64, izq: i64, der: i64 }
+pub struct Arbol { nodos: Vec<Nodo>, raiz: i64 }
+pub fn nuevo() -> Arbol { Arbol { nodos: [], raiz: -1 } }
+pub fn altura(a: Arbol, i: i64) -> u64 { if i < 0 { return 0 }
+ let hi = altura(a, a.nodos[i].izq); let hd = altura(a, a.nodos[i].der)
+ if hi > hd { return hi + 1 }; hd + 1 }
+pub fn contiene(a: Arbol, i: i64, x: i64) -> bool { if i < 0 { return false }
+ if a.nodos[i].valor == x { return true }
+ if x < a.nodos[i].valor { return contiene(a, a.nodos[i].izq, x) }
+ contiene(a, a.nodos[i].der, x) }

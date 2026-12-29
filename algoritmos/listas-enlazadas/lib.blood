@@ -1,0 +1,9 @@
+// Listas enlazadas conceptuales: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace listas_enlazadas
+pub struct Nodo { valor: i64, siguiente: i64 }
+pub struct Lista { nodos: Vec<Nodo>, cabeza: i64 }
+pub fn nueva() -> Lista { Lista { nodos: [], cabeza: -1 } }
+pub fn insertar_cabeza(mut l: Lista, x: i64) { l.nodos.push(Nodo { valor: x, siguiente: l.cabeza }); l.cabeza = l.nodos.len - 1 }
+pub fn suma(l: Lista) -> i64 { let s: i64 = 0; let i = l.cabeza
+ while i >= 0 { s += l.nodos[i].valor; i = l.nodos[i].siguiente }; s }

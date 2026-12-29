@@ -1,0 +1,7 @@
+namespace quicksort
+test "caso real quicksort" {
+ let v = ordenar([7, 2, 9, 4, 2])
+ assert v[0] == 2
+ assert v[2] == 4
+ assert v[4] == 9
+}

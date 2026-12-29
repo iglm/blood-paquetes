@@ -1,0 +1,11 @@
+// Torres de Hanói: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace torres_hanoi
+pub struct Movimiento { disco: u64, desde: u64, hasta: u64 }
+pub fn hanoi(n: u64, desde: u64, hasta: u64, aux: u64, mut r: Vec<Movimiento>) -> Vec<Movimiento> {
+ if n == 0 { return r }
+ hanoi(n - 1, desde, aux, hasta, mut r)
+ r.push(Movimiento { disco: n, desde: desde, hasta: hasta })
+ hanoi(n - 1, aux, hasta, desde, mut r); r }
+pub fn total_movimientos(n: u64) -> u64 { let r: u64 = 1; let i: u64 = 0
+ while i < n { r = r * 2; i += 1 }; r - 1 }

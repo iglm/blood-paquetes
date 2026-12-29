@@ -1,0 +1,10 @@
+// Recorridos de árbol: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace recorridos_arbol
+pub struct Nodo { valor: i64, izq: i64, der: i64 }
+pub fn inorden(nodos: Vec<Nodo>, i: i64, mut r: Vec<i64>) -> Vec<i64> {
+ if i < 0 { return r }
+ inorden(nodos, nodos[i].izq, mut r); r.push(nodos[i].valor); inorden(nodos, nodos[i].der, mut r); r }
+pub fn preorden(nodos: Vec<Nodo>, i: i64, mut r: Vec<i64>) -> Vec<i64> {
+ if i < 0 { return r }
+ r.push(nodos[i].valor); preorden(nodos, nodos[i].izq, mut r); preorden(nodos, nodos[i].der, mut r); r }

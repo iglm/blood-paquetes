@@ -1,0 +1,13 @@
+// Grafos BFS: algoritmo/estructura clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace grafos_bfs
+pub struct Arista { desde: u64, hasta: u64, peso: i64 }
+pub fn vecinos(aristas: Vec<Arista>, nodo: u64) -> Vec<u64> { let r: Vec<u64> = []; let i: u64 = 0
+ while i < aristas.len { if aristas[i].desde == nodo { r.push(aristas[i].hasta) }; i += 1 }; r }
+pub fn bfs(aristas: Vec<Arista>, inicio: u64, total: u64) -> Vec<i64> {
+ let dist: Vec<i64> = []; let i: u64 = 0
+ while i < total { dist.push(-1); i += 1 }
+ let cola: Vec<u64> = [inicio]; dist[inicio] = 0; let cabeza: u64 = 0
+ while cabeza < cola.len { let u = cola[cabeza]; cabeza += 1; let vs = vecinos(aristas, u); let j: u64 = 0
+  while j < vs.len { if dist[vs[j]] < 0 { dist[vs[j]] = dist[u] + 1; cola.push(vs[j]) }; j += 1 } }
+ dist }

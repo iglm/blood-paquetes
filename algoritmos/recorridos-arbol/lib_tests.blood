@@ -1,0 +1,7 @@
+namespace recorridos_arbol
+test "caso real recorridos-arbol" {
+ let n: Vec<Nodo> = [Nodo { valor: 2, izq: 1, der: 2 }, Nodo { valor: 1, izq: -1, der: -1 }, Nodo { valor: 3, izq: -1, der: -1 }]
+ let r = inorden(n, 0, [])
+ assert r[0] == 1
+ assert r[2] == 3
+}

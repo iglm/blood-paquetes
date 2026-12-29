@@ -1,0 +1,6 @@
+namespace grafos_bfs
+test "caso real grafos-bfs" {
+ let a: Vec<Arista> = [Arista { desde: 0, hasta: 1, peso: 1 }, Arista { desde: 1, hasta: 2, peso: 1 }]
+ let d = bfs(a, 0, 3)
+ assert d[2] == 2
+}

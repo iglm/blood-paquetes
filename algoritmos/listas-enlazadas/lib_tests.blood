@@ -1,0 +1,7 @@
+namespace listas_enlazadas
+test "caso real listas-enlazadas" {
+ let l = nueva()
+ insertar_cabeza(mut l, 3)
+ insertar_cabeza(mut l, 4)
+ assert suma(l) == 7
+}

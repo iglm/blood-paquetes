@@ -1,0 +1,6 @@
+namespace torres_hanoi
+test "caso real torres-hanoi" {
+ let m = hanoi(3, 0, 2, 1, [])
+ assert m.len == 7
+ assert total_movimientos(3) == 7
+}

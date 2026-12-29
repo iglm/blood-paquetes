@@ -1,0 +1,7 @@
+namespace grafos_dfs
+test "caso real grafos-dfs" {
+ let a: Vec<Arista> = [Arista { desde: 0, hasta: 1, peso: 1 }, Arista { desde: 0, hasta: 2, peso: 1 }]
+ let o = dfs(a, 0, [false, false, false], [])
+ assert o.len == 3
+ assert o[0] == 0
+}

@@ -1,0 +1,6 @@
+namespace mergesort
+test "caso real mergesort" {
+ let v = ordenar([6, 1, 5, 1])
+ assert v[0] == 1
+ assert v[3] == 6
+}
