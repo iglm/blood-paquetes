@@ -1,0 +1,2 @@
+// Costos por labor: costo total de labor. Datos genéricos y públicos, sin datos privados.
+fn costo_labor(jornales: f64, valor_jornal: f64) -> f64 { jornales * valor_jornal }

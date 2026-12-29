@@ -1,0 +1,2 @@
+// Poda y renovación: plantas a renovar. Datos genéricos y públicos, sin datos privados.
+fn plantas_a_renovar(total: f64, fraccion: f64) -> f64 { total * fraccion }

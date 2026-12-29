@@ -1,0 +1,2 @@
+// Calendario agrícola: mes de cosecha principal. Datos genéricos y públicos, sin datos privados.
+fn es_cosecha_principal(mes: i64) -> bool { mes >= 9 && mes <= 12 }

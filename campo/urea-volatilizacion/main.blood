@@ -1,0 +1,2 @@
+// Urea y volatilización: nitrógeno efectivo. Datos genéricos y públicos, sin datos privados.
+fn nitrogeno_efectivo(urea_kg: f64, perdida: f64) -> f64 { urea_kg * 0.46 * (1.0 - perdida) }

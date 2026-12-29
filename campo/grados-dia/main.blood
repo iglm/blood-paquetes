@@ -1,0 +1,2 @@
+// Grados día: grados día acumulados. Datos genéricos y públicos, sin datos privados.
+fn grados_dia(tmax: f64, tmin: f64, base: f64) -> f64 { (tmax + tmin) / 2.0 - base }

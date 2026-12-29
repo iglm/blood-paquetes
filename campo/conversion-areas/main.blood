@@ -1,0 +1,2 @@
+// Conversión de áreas: fanegada a hectáreas. Datos genéricos y públicos, sin datos privados.
+fn fanegada_a_hectareas(f: f64) -> f64 { f * 0.64 }

@@ -1,0 +1,2 @@
+// Evapotranspiración simple: ETc con Kc. Datos genéricos y públicos, sin datos privados.
+fn etc(eto: f64, kc: f64) -> f64 { eto * kc }

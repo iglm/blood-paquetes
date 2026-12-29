@@ -1,0 +1,2 @@
+// Humedad del grano: peso corregido a 12 por ciento. Datos genéricos y públicos, sin datos privados.
+fn peso_corregido(peso: f64, humedad: f64) -> f64 { peso * (100.0 - humedad) / 88.0 }

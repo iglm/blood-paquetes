@@ -1,0 +1,2 @@
+// Rendimiento: factor de rendimiento. Datos genéricos y públicos, sin datos privados.
+fn factor(cereza_kg: f64, pergamino_kg: f64) -> f64 { cereza_kg / pergamino_kg }

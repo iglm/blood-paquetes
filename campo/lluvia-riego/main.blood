@@ -1,0 +1,2 @@
+// Lluvia y riego: lámina faltante. Datos genéricos y públicos, sin datos privados.
+fn lamina_faltante(requerida_mm: f64, lluvia_mm: f64) -> f64 { requerida_mm - lluvia_mm }

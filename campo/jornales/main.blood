@@ -1,0 +1,2 @@
+// Jornales: jornales por hectárea. Datos genéricos y públicos, sin datos privados.
+fn jornales_totales(por_ha: f64, hectareas: f64) -> f64 { por_ha * hectareas }

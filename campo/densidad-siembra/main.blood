@@ -1,0 +1,2 @@
+// Densidad de siembra: plantas por hectárea. Datos genéricos y públicos, sin datos privados.
+fn plantas_por_hectarea(dist_filas: f64, dist_plantas: f64) -> f64 { 10000.0 / (dist_filas * dist_plantas) }

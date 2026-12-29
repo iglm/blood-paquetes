@@ -1,0 +1,2 @@
+// Viáticos: viáticos por días. Datos genéricos y públicos, sin datos privados.
+fn viaticos(dias: f64, valor_dia: f64) -> f64 { dias * valor_dia }

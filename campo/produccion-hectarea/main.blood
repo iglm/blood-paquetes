@@ -1,0 +1,2 @@
+// Producción por hectárea: cargas por hectárea. Datos genéricos y públicos, sin datos privados.
+fn cargas_por_hectarea(kilos: f64, hectareas: f64) -> f64 { kilos / 125.0 / hectareas }

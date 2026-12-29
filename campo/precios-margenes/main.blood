@@ -1,0 +1,2 @@
+// Precios y márgenes: margen por carga. Datos genéricos y públicos, sin datos privados.
+fn margen(precio_carga: f64, costo_carga: f64) -> f64 { precio_carga - costo_carga }

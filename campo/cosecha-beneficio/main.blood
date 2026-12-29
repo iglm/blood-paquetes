@@ -1,0 +1,2 @@
+// Cosecha y beneficio: pergamino seco estimado. Datos genéricos y públicos, sin datos privados.
+fn pergamino_seco(cereza_kg: f64) -> f64 { cereza_kg * 0.20 }

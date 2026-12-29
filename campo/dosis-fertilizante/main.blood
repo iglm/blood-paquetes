@@ -1,0 +1,2 @@
+// Dosis de fertilizante: gramos por planta a kilos por hectárea. Datos genéricos y públicos, sin datos privados.
+fn kilos_por_hectarea(gramos: f64, plantas: f64) -> f64 { gramos * plantas / 1000.0 }

@@ -1,0 +1,2 @@
+// Análisis de suelo básico: materia orgánica estimada. Datos genéricos y públicos, sin datos privados.
+fn materia_organica(carbono: f64) -> f64 { carbono * 1.724 }

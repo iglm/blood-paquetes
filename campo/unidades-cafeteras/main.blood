@@ -1,0 +1,2 @@
+// Unidades cafeteras: arroba a kilos. Datos genéricos y públicos, sin datos privados.
+fn arroba_a_kilos(arrobas: f64) -> f64 { arrobas * 12.5 }
