@@ -1,0 +1,32 @@
+namespace transporte_barcos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn knots_to_kmh(knots: f64) -> f64 {
+    knots * 1.852
+}
+
+pub fn kmh_to_knots(speed_kmh: f64) -> f64 {
+    speed_kmh / 1.852
+}
+
+pub fn crossing_hours(distance_nmi: f64, speed_knots: f64) -> f64 {
+    distance_nmi / speed_knots
+}
+
+pub fn ferry_fare_total(passengers: f64, fare_each: f64, vehicle_fee: f64) -> f64 {
+    passengers * fare_each + vehicle_fee
+}
+
+pub fn distance_in_hours(speed_knots: f64, hours: f64) -> f64 {
+    speed_knots * hours
+}
+
+pub fn fuel_per_nmi(liters: f64, distance_nmi: f64) -> f64 {
+    liters / distance_nmi
+}

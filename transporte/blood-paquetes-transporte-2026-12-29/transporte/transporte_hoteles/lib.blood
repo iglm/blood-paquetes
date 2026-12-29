@@ -1,0 +1,32 @@
+namespace transporte_hoteles
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn nights(checkin_day: f64, checkout_day: f64) -> f64 {
+    checkout_day - checkin_day
+}
+
+pub fn stay_subtotal(nights_value: f64, price_per_night: f64) -> f64 {
+    nights_value * price_per_night
+}
+
+pub fn stay_total(subtotal: f64, tax_ratio: f64, fees: f64) -> f64 {
+    subtotal * (1.0 + tax_ratio) + fees
+}
+
+pub fn per_person_per_night(total: f64, people: f64, nights_value: f64) -> f64 {
+    total / (people * nights_value)
+}
+
+pub fn cancellation_fee(total: f64, fee_ratio: f64) -> f64 {
+    total * fee_ratio
+}
+
+pub fn deposit_due(total: f64, deposit_ratio: f64) -> f64 {
+    total * deposit_ratio
+}

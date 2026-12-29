@@ -1,0 +1,16 @@
+namespace transporte_carros
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_carros" {
+    assert close(next_service_km(40000.0, 10000.0), 50000.0)
+    assert close(km_overdue(52000.0, 50000.0), 2000.0)
+    assert close(km_overdue(48000.0, 50000.0), 0.0)
+    assert rotation_due(10000.0, 10000.0) == true
+    assert rotation_due(8000.0, 10000.0) == false
+    assert close(total_cost_per_km(600.0, 100.0, 80.0), 780.0)
+    assert close(annual_running_cost(15000.0, 780.0), 11700000.0)
+    assert close(service_budget_monthly(1200000.0), 100000.0)
+}

@@ -1,0 +1,32 @@
+namespace transporte_rutas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn driving_hours(distance_km: f64, speed_kmh: f64) -> f64 {
+    distance_km / speed_kmh
+}
+
+pub fn total_route_hours(distance_km: f64, speed_kmh: f64, stops: f64, minutes_per_stop: f64) -> f64 {
+    driving_hours(distance_km, speed_kmh) + stops * minutes_per_stop / 60.0
+}
+
+pub fn stops_needed(distance_km: f64, interval_km: f64) -> f64 {
+    distance_km / interval_km
+}
+
+pub fn fuel_stops(distance_km: f64, range_km_value: f64) -> f64 {
+    distance_km / range_km_value - 1.0
+}
+
+pub fn route_total_cost(fuel: f64, tolls: f64, other: f64) -> f64 {
+    fuel + tolls + other
+}
+
+pub fn cost_per_km(total: f64, distance_km: f64) -> f64 {
+    total / distance_km
+}

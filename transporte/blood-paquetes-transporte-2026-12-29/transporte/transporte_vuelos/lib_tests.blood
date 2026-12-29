@@ -1,0 +1,15 @@
+namespace transporte_vuelos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_vuelos" {
+    assert close(total_travel_minutes(120.0, 90.0, 180.0), 390.0)
+    assert close(layover_minutes(600.0, 720.0), 120.0)
+    assert meets_min_connection(90.0, 60.0) == true
+    assert meets_min_connection(45.0, 60.0) == false
+    assert close(connection_slack(120.0, 60.0), 60.0)
+    assert close(flying_minutes(390.0, 90.0), 300.0)
+    assert close(layover_share(90.0, 390.0), 0.23076923076923078)
+}

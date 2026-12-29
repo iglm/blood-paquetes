@@ -1,0 +1,34 @@
+namespace transporte_seguridad_vial
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn reaction_distance_m(speed_kmh: f64, reaction_seconds: f64) -> f64 {
+    speed_kmh / 3.6 * reaction_seconds
+}
+
+pub fn braking_distance_m(speed_kmh: f64, friction: f64) -> f64 {
+    let v: f64 = speed_kmh / 3.6
+    v * v / (2.0 * friction * 9.80665)
+}
+
+pub fn stopping_distance_m(speed_kmh: f64, reaction_seconds: f64, friction: f64) -> f64 {
+    reaction_distance_m(speed_kmh, reaction_seconds) + braking_distance_m(speed_kmh, friction)
+}
+
+pub fn following_gap_m(speed_kmh: f64, gap_seconds: f64) -> f64 {
+    speed_kmh / 3.6 * gap_seconds
+}
+
+pub fn kinetic_energy_ratio(speed_a: f64, speed_b: f64) -> f64 {
+    (speed_a / speed_b) * (speed_a / speed_b)
+}
+
+pub fn speed_after_braking_kmh(speed_kmh: f64, friction: f64, distance_m: f64) -> f64 {
+    let v: f64 = speed_kmh / 3.6
+    std.f64.sqrt(v * v - 2.0 * friction * 9.80665 * distance_m) * 3.6
+}

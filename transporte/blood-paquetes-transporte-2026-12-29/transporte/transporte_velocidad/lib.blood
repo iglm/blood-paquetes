@@ -1,0 +1,36 @@
+namespace transporte_velocidad
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn average_speed_kmh(distance_km: f64, hours: f64) -> f64 {
+    distance_km / hours
+}
+
+pub fn travel_hours(distance_km: f64, speed_kmh: f64) -> f64 {
+    distance_km / speed_kmh
+}
+
+pub fn distance_at_speed_km(speed_kmh: f64, hours: f64) -> f64 {
+    speed_kmh * hours
+}
+
+pub fn kmh_to_ms(speed_kmh: f64) -> f64 {
+    speed_kmh / 3.6
+}
+
+pub fn ms_to_kmh(speed_ms: f64) -> f64 {
+    speed_ms * 3.6
+}
+
+pub fn kmh_to_mph(speed_kmh: f64) -> f64 {
+    speed_kmh / 1.609344
+}
+
+pub fn pace_min_per_km(speed_kmh: f64) -> f64 {
+    60.0 / speed_kmh
+}

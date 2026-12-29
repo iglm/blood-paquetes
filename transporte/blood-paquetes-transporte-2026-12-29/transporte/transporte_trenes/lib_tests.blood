@@ -1,0 +1,14 @@
+namespace transporte_trenes
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_trenes" {
+    assert close(rail_fare_total(2.0, 80000.0), 160000.0)
+    assert close(pass_break_even_trips(400000.0, 80000.0), 5.0)
+    assert close(average_speed_with_stops(300.0, 2.5, 0.5), 100.0)
+    assert close(platform_slack_minutes(600.0, 660.0, 15.0), 45.0)
+    assert close(fare_per_km_rail(80000.0, 400.0), 200.0)
+    assert close(pass_savings(6.0, 80000.0, 400000.0), 80000.0)
+}

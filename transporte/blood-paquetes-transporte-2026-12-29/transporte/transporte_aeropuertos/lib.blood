@@ -1,0 +1,32 @@
+namespace transporte_aeropuertos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn is_uppercase_letter(code: f64) -> bool {
+    code >= 65.0 && code <= 90.0
+}
+
+pub fn is_three_letter_code(a: f64, b: f64, c: f64) -> bool {
+    is_uppercase_letter(a) && is_uppercase_letter(b) && is_uppercase_letter(c)
+}
+
+pub fn code_checksum(a: f64, b: f64, c: f64) -> f64 {
+    a + b + c
+}
+
+pub fn timezone_diff_hours(offset_a: f64, offset_b: f64) -> f64 {
+    offset_b - offset_a
+}
+
+pub fn arrival_local_hour(departure_hour: f64, flight_hours: f64, tz_diff: f64) -> f64 {
+    departure_hour + flight_hours + tz_diff
+}
+
+pub fn checkin_deadline_minutes(departure_minute: f64, minutes_before: f64) -> f64 {
+    departure_minute - minutes_before
+}

@@ -1,0 +1,14 @@
+namespace transporte_seguridad_vial
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_seguridad_vial" {
+    assert close(reaction_distance_m(72.0, 1.0), 20.0)
+    assert close(braking_distance_m(72.0, 0.7), 29.134748942226526)
+    assert close(stopping_distance_m(72.0, 1.0, 0.7), 49.13474894222652)
+    assert close(following_gap_m(72.0, 2.0), 40.0)
+    assert close(kinetic_energy_ratio(100.0, 50.0), 4.0)
+    assert close(speed_after_braking_kmh(72.0, 0.7, 10.0), 58.349648019503945)
+}

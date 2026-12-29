@@ -1,0 +1,16 @@
+namespace transporte_aeropuertos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_aeropuertos" {
+    assert is_uppercase_letter(65.0) == true
+    assert is_uppercase_letter(97.0) == false
+    assert is_three_letter_code(66.0, 79.0, 71.0) == true
+    assert is_three_letter_code(66.0, 111.0, 71.0) == false
+    assert close(code_checksum(66.0, 79.0, 71.0), 216.0)
+    assert close(timezone_diff_hours(-5.0, 1.0), 6.0)
+    assert close(arrival_local_hour(10.0, 9.0, 6.0), 25.0)
+    assert close(checkin_deadline_minutes(600.0, 180.0), 420.0)
+}

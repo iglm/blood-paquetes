@@ -1,0 +1,32 @@
+namespace transporte_distancias
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn km_to_miles(km: f64) -> f64 {
+    km / 1.609344
+}
+
+pub fn miles_to_km(miles: f64) -> f64 {
+    miles * 1.609344
+}
+
+pub fn km_to_nautical_miles(km: f64) -> f64 {
+    km / 1.852
+}
+
+pub fn nautical_miles_to_km(nmi: f64) -> f64 {
+    nmi * 1.852
+}
+
+pub fn route_distance_km(a: f64, b: f64, c: f64) -> f64 {
+    a + b + c
+}
+
+pub fn detour_ratio(route_km: f64, straight_km: f64) -> f64 {
+    route_km / straight_km
+}

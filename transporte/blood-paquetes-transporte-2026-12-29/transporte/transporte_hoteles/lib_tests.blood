@@ -1,0 +1,14 @@
+namespace transporte_hoteles
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_hoteles" {
+    assert close(nights(10.0, 14.0), 4.0)
+    assert close(stay_subtotal(4.0, 200000.0), 800000.0)
+    assert close(stay_total(800000.0, 0.19, 20000.0), 972000.0)
+    assert close(per_person_per_night(800000.0, 2.0, 4.0), 100000.0)
+    assert close(cancellation_fee(800000.0, 0.5), 400000.0)
+    assert close(deposit_due(800000.0, 0.25), 200000.0)
+}

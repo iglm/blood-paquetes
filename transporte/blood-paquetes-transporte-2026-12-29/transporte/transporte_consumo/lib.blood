@@ -1,0 +1,32 @@
+namespace transporte_consumo
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn liters_for_trip(distance_km: f64, liters_per_100km: f64) -> f64 {
+    distance_km * liters_per_100km / 100.0
+}
+
+pub fn consumption_per_100km(liters: f64, distance_km: f64) -> f64 {
+    liters * 100.0 / distance_km
+}
+
+pub fn km_per_liter(distance_km: f64, liters: f64) -> f64 {
+    distance_km / liters
+}
+
+pub fn range_km(tank_liters: f64, liters_per_100km: f64) -> f64 {
+    tank_liters * 100.0 / liters_per_100km
+}
+
+pub fn fuel_cost(distance_km: f64, liters_per_100km: f64, price_per_liter: f64) -> f64 {
+    liters_for_trip(distance_km, liters_per_100km) * price_per_liter
+}
+
+pub fn emissions_kg(liters: f64, kg_per_liter: f64) -> f64 {
+    liters * kg_per_liter
+}

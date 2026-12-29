@@ -1,0 +1,15 @@
+namespace transporte_distancias
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_distancias" {
+    assert close(km_to_miles(1.609344), 1.0)
+    assert close(km_to_miles(100.0), 62.13711922373339)
+    assert close(miles_to_km(10.0), 16.09344)
+    assert close(km_to_nautical_miles(18.52), 10.0)
+    assert close(nautical_miles_to_km(10.0), 18.52)
+    assert close(route_distance_km(120.0, 80.0, 50.0), 250.0)
+    assert close(detour_ratio(250.0, 200.0), 1.25)
+}

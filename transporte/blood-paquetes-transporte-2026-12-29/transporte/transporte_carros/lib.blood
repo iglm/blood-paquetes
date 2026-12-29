@@ -1,0 +1,36 @@
+namespace transporte_carros
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn next_service_km(last_service_km: f64, interval_km: f64) -> f64 {
+    last_service_km + interval_km
+}
+
+pub fn km_overdue(current_km: f64, due_km: f64) -> f64 {
+    if current_km > due_km {
+        current_km - due_km
+    } else {
+        0.0
+    }
+}
+
+pub fn rotation_due(since_rotation_km: f64, interval_km: f64) -> bool {
+    since_rotation_km >= interval_km
+}
+
+pub fn total_cost_per_km(fuel_per_km: f64, maintenance_per_km: f64, tires_per_km: f64) -> f64 {
+    fuel_per_km + maintenance_per_km + tires_per_km
+}
+
+pub fn annual_running_cost(km_per_year: f64, cost_per_km_value: f64) -> f64 {
+    km_per_year * cost_per_km_value
+}
+
+pub fn service_budget_monthly(annual_cost: f64) -> f64 {
+    annual_cost / 12.0
+}

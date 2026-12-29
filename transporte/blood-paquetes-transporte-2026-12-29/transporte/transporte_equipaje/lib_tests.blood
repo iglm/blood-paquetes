@@ -1,0 +1,16 @@
+namespace transporte_equipaje
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_equipaje" {
+    assert close(total_weight_kg(10.0, 8.0, 5.0), 23.0)
+    assert close(excess_kg(26.0, 23.0), 3.0)
+    assert close(excess_kg(20.0, 23.0), 0.0)
+    assert close(excess_fee(3.0, 20000.0), 60000.0)
+    assert close(volume_liters(70.0, 45.0, 25.0), 78.75)
+    assert fits_weight_limit(23.0, 23.0) == true
+    assert fits_weight_limit(24.0, 23.0) == false
+    assert close(linear_cm(70.0, 45.0, 25.0), 140.0)
+}

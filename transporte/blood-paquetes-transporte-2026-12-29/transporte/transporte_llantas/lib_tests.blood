@@ -1,0 +1,15 @@
+namespace transporte_llantas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_llantas" {
+    assert close(sidewall_mm(205.0, 55.0), 112.75)
+    assert close(overall_diameter_mm(16.0, 205.0, 55.0), 631.9)
+    assert close(circumference_m(631.9), 1.9851723978033902)
+    assert close(revolutions_per_km(631.9), 503.73458804208053)
+    assert close(diameter_change_ratio(650.0, 625.0), 0.04)
+    assert close(psi_to_bar(29.0075476), 2.0)
+    assert close(bar_to_psi(2.0), 29.0075476)
+}

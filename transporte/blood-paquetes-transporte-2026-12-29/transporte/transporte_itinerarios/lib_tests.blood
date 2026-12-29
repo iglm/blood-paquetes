@@ -1,0 +1,15 @@
+namespace transporte_itinerarios
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_itinerarios" {
+    assert close(trip_days(10.0, 14.0), 5.0)
+    assert close(trip_nights(5.0), 4.0)
+    assert close(slack_minutes(600.0, 480.0), 120.0)
+    assert close(buffer_ratio(120.0, 480.0), 0.25)
+    assert activities_fit(480.0, 600.0) == true
+    assert activities_fit(700.0, 600.0) == false
+    assert close(minutes_per_activity(480.0, 4.0), 120.0)
+}

@@ -1,0 +1,32 @@
+namespace transporte_trenes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn rail_fare_total(passengers: f64, fare_each: f64) -> f64 {
+    passengers * fare_each
+}
+
+pub fn pass_break_even_trips(pass_price: f64, fare_each: f64) -> f64 {
+    pass_price / fare_each
+}
+
+pub fn average_speed_with_stops(distance_km: f64, moving_hours: f64, stop_hours: f64) -> f64 {
+    distance_km / (moving_hours + stop_hours)
+}
+
+pub fn platform_slack_minutes(arrival_minute: f64, departure_minute: f64, transfer_minutes: f64) -> f64 {
+    departure_minute - arrival_minute - transfer_minutes
+}
+
+pub fn fare_per_km_rail(fare: f64, distance_km: f64) -> f64 {
+    fare / distance_km
+}
+
+pub fn pass_savings(trips: f64, fare_each: f64, pass_price: f64) -> f64 {
+    trips * fare_each - pass_price
+}

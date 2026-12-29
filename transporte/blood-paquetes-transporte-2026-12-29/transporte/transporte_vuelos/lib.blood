@@ -1,0 +1,32 @@
+namespace transporte_vuelos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn total_travel_minutes(leg1: f64, layover: f64, leg2: f64) -> f64 {
+    leg1 + layover + leg2
+}
+
+pub fn layover_minutes(arrival_minute: f64, departure_minute: f64) -> f64 {
+    departure_minute - arrival_minute
+}
+
+pub fn meets_min_connection(layover: f64, minimum: f64) -> bool {
+    layover >= minimum
+}
+
+pub fn connection_slack(layover: f64, minimum: f64) -> f64 {
+    layover - minimum
+}
+
+pub fn flying_minutes(total: f64, layover: f64) -> f64 {
+    total - layover
+}
+
+pub fn layover_share(layover: f64, total: f64) -> f64 {
+    layover / total
+}

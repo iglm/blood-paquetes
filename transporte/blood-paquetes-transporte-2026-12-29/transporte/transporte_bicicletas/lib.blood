@@ -1,0 +1,32 @@
+namespace transporte_bicicletas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn gear_ratio(chainring_teeth: f64, cog_teeth: f64) -> f64 {
+    chainring_teeth / cog_teeth
+}
+
+pub fn development_meters(ratio: f64, wheel_circumference_m: f64) -> f64 {
+    ratio * wheel_circumference_m
+}
+
+pub fn speed_kmh_at_cadence(development_m: f64, cadence_rpm: f64) -> f64 {
+    development_m * cadence_rpm * 60.0 / 1000.0
+}
+
+pub fn cadence_for_speed(speed_kmh: f64, development_m: f64) -> f64 {
+    speed_kmh * 1000.0 / (development_m * 60.0)
+}
+
+pub fn ride_hours(distance_km: f64, speed_kmh: f64) -> f64 {
+    distance_km / speed_kmh
+}
+
+pub fn energy_kcal(hours: f64, kcal_per_hour: f64) -> f64 {
+    hours * kcal_per_hour
+}

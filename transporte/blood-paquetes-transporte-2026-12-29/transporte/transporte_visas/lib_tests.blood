@@ -1,0 +1,16 @@
+namespace transporte_visas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "transporte_visas" {
+    assert close(stay_days(100.0, 109.0), 10.0)
+    assert close(days_left(90.0, 30.0), 60.0)
+    assert close(overstay_days(95.0, 90.0), 5.0)
+    assert close(overstay_days(80.0, 90.0), 0.0)
+    assert close(entries_remaining(2.0, 1.0), 1.0)
+    assert close(window_used_ratio(90.0, 180.0), 0.5)
+    assert within_limit(90.0, 90.0) == true
+    assert within_limit(91.0, 90.0) == false
+}

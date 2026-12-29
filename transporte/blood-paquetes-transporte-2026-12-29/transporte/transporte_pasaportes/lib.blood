@@ -1,0 +1,32 @@
+namespace transporte_pasaportes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn days_remaining(expiry_day: f64, today_day: f64) -> f64 {
+    expiry_day - today_day
+}
+
+pub fn meets_validity_rule(expiry_day: f64, travel_day: f64, required_days: f64) -> bool {
+    expiry_day - travel_day >= required_days
+}
+
+pub fn validity_used_ratio(issued_day: f64, today_day: f64, expiry_day: f64) -> f64 {
+    (today_day - issued_day) / (expiry_day - issued_day)
+}
+
+pub fn pages_remaining(total_pages: f64, used_pages: f64) -> f64 {
+    total_pages - used_pages
+}
+
+pub fn renew_by_day(expiry_day: f64, required_days: f64) -> f64 {
+    expiry_day - required_days
+}
+
+pub fn is_expired(expiry_day: f64, today_day: f64) -> bool {
+    today_day > expiry_day
+}

@@ -1,0 +1,36 @@
+namespace transporte_visas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn stay_days(entry_day: f64, exit_day: f64) -> f64 {
+    exit_day - entry_day + 1.0
+}
+
+pub fn days_left(allowed_days: f64, used_days: f64) -> f64 {
+    allowed_days - used_days
+}
+
+pub fn overstay_days(used_days: f64, allowed_days: f64) -> f64 {
+    if used_days > allowed_days {
+        used_days - allowed_days
+    } else {
+        0.0
+    }
+}
+
+pub fn entries_remaining(allowed_entries: f64, used_entries: f64) -> f64 {
+    allowed_entries - used_entries
+}
+
+pub fn window_used_ratio(used_days: f64, window_days: f64) -> f64 {
+    used_days / window_days
+}
+
+pub fn within_limit(used_days: f64, allowed_days: f64) -> bool {
+    used_days <= allowed_days
+}

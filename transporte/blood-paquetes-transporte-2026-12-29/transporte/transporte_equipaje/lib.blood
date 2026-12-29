@@ -1,0 +1,36 @@
+namespace transporte_equipaje
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn total_weight_kg(a: f64, b: f64, c: f64) -> f64 {
+    a + b + c
+}
+
+pub fn excess_kg(weight_kg: f64, limit_kg: f64) -> f64 {
+    if weight_kg > limit_kg {
+        weight_kg - limit_kg
+    } else {
+        0.0
+    }
+}
+
+pub fn excess_fee(excess: f64, fee_per_kg: f64) -> f64 {
+    excess * fee_per_kg
+}
+
+pub fn volume_liters(length_cm: f64, width_cm: f64, height_cm: f64) -> f64 {
+    length_cm * width_cm * height_cm / 1000.0
+}
+
+pub fn fits_weight_limit(weight_kg: f64, limit_kg: f64) -> bool {
+    weight_kg <= limit_kg
+}
+
+pub fn linear_cm(length_cm: f64, width_cm: f64, height_cm: f64) -> f64 {
+    length_cm + width_cm + height_cm
+}

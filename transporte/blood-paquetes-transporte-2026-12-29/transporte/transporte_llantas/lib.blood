@@ -1,0 +1,36 @@
+namespace transporte_llantas
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn sidewall_mm(width_mm: f64, aspect_ratio: f64) -> f64 {
+    width_mm * aspect_ratio / 100.0
+}
+
+pub fn overall_diameter_mm(rim_inches: f64, width_mm: f64, aspect_ratio: f64) -> f64 {
+    rim_inches * 25.4 + 2.0 * sidewall_mm(width_mm, aspect_ratio)
+}
+
+pub fn circumference_m(diameter_mm: f64) -> f64 {
+    3.141592653589793 * diameter_mm / 1000.0
+}
+
+pub fn revolutions_per_km(diameter_mm: f64) -> f64 {
+    1000.0 / circumference_m(diameter_mm)
+}
+
+pub fn diameter_change_ratio(new_mm: f64, old_mm: f64) -> f64 {
+    new_mm / old_mm - 1.0
+}
+
+pub fn psi_to_bar(psi: f64) -> f64 {
+    psi / 14.5037738
+}
+
+pub fn bar_to_psi(bar: f64) -> f64 {
+    bar * 14.5037738
+}

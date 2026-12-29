@@ -1,0 +1,32 @@
+namespace transporte_peajes
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn total_tolls(count: f64, price_each: f64) -> f64 {
+    count * price_each
+}
+
+pub fn round_trip_tolls(count: f64, price_each: f64) -> f64 {
+    2.0 * total_tolls(count, price_each)
+}
+
+pub fn toll_cost_per_km(total: f64, distance_km: f64) -> f64 {
+    total / distance_km
+}
+
+pub fn toll_share_per_person(total: f64, people: f64) -> f64 {
+    total / people
+}
+
+pub fn tolls_with_discount(total: f64, discount_ratio: f64) -> f64 {
+    total * (1.0 - discount_ratio)
+}
+
+pub fn tolls_share_of_trip(tolls: f64, trip_total: f64) -> f64 {
+    tolls / trip_total
+}

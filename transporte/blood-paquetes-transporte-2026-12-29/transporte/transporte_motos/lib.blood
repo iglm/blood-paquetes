@@ -1,0 +1,32 @@
+namespace transporte_motos
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn km_since_service(current_km: f64, last_service_km: f64) -> f64 {
+    current_km - last_service_km
+}
+
+pub fn km_until_service(interval_km: f64, since_km: f64) -> f64 {
+    interval_km - since_km
+}
+
+pub fn service_due(since_km: f64, interval_km: f64) -> bool {
+    since_km >= interval_km
+}
+
+pub fn maintenance_cost_per_km(service_cost: f64, interval_km: f64) -> f64 {
+    service_cost / interval_km
+}
+
+pub fn services_per_year(km_per_year: f64, interval_km: f64) -> f64 {
+    km_per_year / interval_km
+}
+
+pub fn annual_maintenance_cost(km_per_year: f64, interval_km: f64, service_cost: f64) -> f64 {
+    services_per_year(km_per_year, interval_km) * service_cost
+}

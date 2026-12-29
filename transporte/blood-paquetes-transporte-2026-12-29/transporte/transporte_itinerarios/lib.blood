@@ -1,0 +1,32 @@
+namespace transporte_itinerarios
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub fn trip_days(start_day: f64, end_day: f64) -> f64 {
+    end_day - start_day + 1.0
+}
+
+pub fn trip_nights(days: f64) -> f64 {
+    days - 1.0
+}
+
+pub fn slack_minutes(available: f64, planned: f64) -> f64 {
+    available - planned
+}
+
+pub fn buffer_ratio(slack: f64, planned: f64) -> f64 {
+    slack / planned
+}
+
+pub fn activities_fit(planned_minutes: f64, available_minutes: f64) -> bool {
+    planned_minutes <= available_minutes
+}
+
+pub fn minutes_per_activity(total_minutes: f64, activities: f64) -> f64 {
+    total_minutes / activities
+}
