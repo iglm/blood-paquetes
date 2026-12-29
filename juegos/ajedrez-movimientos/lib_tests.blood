@@ -1,0 +1,9 @@
+namespace ajedrez_movimientos
+test "caso real ajedrez-movimientos" {
+assert torre(0, 0, 0, 7) == true
+ assert alfil(0, 0, 3, 3) == true
+ assert caballo(0, 0, 2, 1) == true
+ assert caballo(0, 0, 2, 2) == false
+ assert reina(4, 4, 4, 0) == true
+ assert dentro(8, 0) == false
+}

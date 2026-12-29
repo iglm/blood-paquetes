@@ -1,0 +1,8 @@
+// Damas: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace damas
+pub fn abs(x: i64) -> i64 { if x < 0 { return 0 - x }; x }
+pub fn dentro(fila: i64, col: i64) -> bool { fila >= 0 && fila < 8 && col >= 0 && col < 8 }
+pub fn paso(f1: i64, c1: i64, f2: i64, c2: i64, direccion: i64) -> bool { dentro(f2, c2) && f2 - f1 == direccion && abs(c2 - c1) == 1 }
+pub fn captura(f1: i64, c1: i64, f2: i64, c2: i64) -> bool { dentro(f2, c2) && abs(f2 - f1) == 2 && abs(c2 - c1) == 2 }
+pub fn corona(fila: i64, direccion: i64) -> bool { (direccion == 1 && fila == 7) || (direccion == 0 - 1 && fila == 0) }

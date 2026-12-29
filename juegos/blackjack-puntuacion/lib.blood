@@ -1,0 +1,9 @@
+// Blackjack, puntuación: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace blackjack_puntuacion
+pub fn puntos(carta: i64) -> i64 { if carta > 10 { return 10 }; carta }
+pub fn valor(mano: Vec<i64>) -> i64 { let total: i64 = 0; let ases: i64 = 0; let i: u64 = 0
+ while i < mano.len { total += puntos(mano[i]); if mano[i] == 11 { ases += 1 }; i += 1 }
+ while total > 21 && ases > 0 { total -= 10; ases -= 1 }; total }
+pub fn es_blackjack(mano: Vec<i64>) -> bool { mano.len == 2 && valor(mano) == 21 }
+pub fn se_paso(mano: Vec<i64>) -> bool { valor(mano) > 21 }

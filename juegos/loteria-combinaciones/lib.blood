@@ -1,0 +1,11 @@
+// Lotería, combinaciones: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace loteria_combinaciones
+pub fn combinaciones(n: i64, k: i64) -> i64 { if k < 0 || k > n { return 0 }
+ let kk = k; if n - k < kk { kk = n - k }
+ let r: i64 = 1; let i: i64 = 1
+ while i <= kk { r = r * (n - kk + i) / i; i += 1 }; r }
+pub fn contiene(v: Vec<i64>, x: i64) -> bool { let i: u64 = 0
+ while i < v.len { if v[i] == x { return true }; i += 1 }; false }
+pub fn aciertos(boleto: Vec<i64>, sorteo: Vec<i64>) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < boleto.len { if contiene(sorteo, boleto[i]) { c += 1 }; i += 1 }; c }

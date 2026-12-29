@@ -1,0 +1,9 @@
+namespace poker_manos
+test "caso real poker-manos" {
+let mano: Vec<i64> = [14, 14, 14, 9, 9]
+ assert es_full(mano) == true
+ assert pares(mano) == 1
+ let mano2: Vec<i64> = [7, 7, 7, 7, 2]
+ assert es_poker(mano2) == true
+ assert max_repeticion(mano2) == 4
+}

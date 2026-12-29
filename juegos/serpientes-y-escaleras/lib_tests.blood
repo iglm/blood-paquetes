@@ -1,0 +1,8 @@
+namespace serpientes_y_escaleras
+test "caso real serpientes-y-escaleras" {
+assert mover(0, 4) == 25
+ assert mover(13, 3) == 6
+ assert mover(97, 3) == 100
+ assert gano(100) == true
+ assert mover(99, 4) == 97
+}

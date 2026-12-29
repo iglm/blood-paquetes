@@ -1,0 +1,8 @@
+// Cartas y baraja: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace cartas_baraja
+pub fn palo(carta: i64) -> i64 { carta / 13 }
+pub fn rango(carta: i64) -> i64 { carta % 13 + 1 }
+pub fn es_roja(carta: i64) -> bool { palo(carta) == 1 || palo(carta) == 2 }
+pub fn es_figura(carta: i64) -> bool { rango(carta) >= 11 }
+pub fn total() -> i64 { 52 }

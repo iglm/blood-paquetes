@@ -1,0 +1,11 @@
+// Ahorcado: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace ahorcado
+pub fn contiene(v: Vec<i64>, x: i64) -> bool { let i: u64 = 0
+ while i < v.len { if v[i] == x { return true }; i += 1 }; false }
+pub fn aciertos(palabra: Vec<i64>, intentos: Vec<i64>) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < palabra.len { if contiene(intentos, palabra[i]) { c += 1 }; i += 1 }; c }
+pub fn errores(palabra: Vec<i64>, intentos: Vec<i64>) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < intentos.len { if contiene(palabra, intentos[i]) == false { c += 1 }; i += 1 }; c }
+pub fn gano(palabra: Vec<i64>, intentos: Vec<i64>) -> bool { aciertos(palabra, intentos) == palabra.len }
+pub fn perdio(palabra: Vec<i64>, intentos: Vec<i64>, maximo: i64) -> bool { errores(palabra, intentos) >= maximo }

@@ -1,0 +1,8 @@
+namespace laberintos
+test "caso real laberintos" {
+let celdas: Vec<bool> = [false, true, false, false, true, false, false, false, false]
+ assert paso_valido(celdas, 3, 0, 3) == true
+ assert paso_valido(celdas, 3, 0, 1) == false
+ assert salidas(celdas, 3, 6) == 2
+ assert es_callejon(celdas, 3, 2) == true
+}

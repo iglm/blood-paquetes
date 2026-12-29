@@ -1,0 +1,9 @@
+// Parqués, reglas: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace parques_reglas
+pub fn puede_salir(dado: i64) -> bool { dado == 6 }
+pub fn es_seguro(casilla: i64) -> bool { casilla % 17 == 5 || casilla % 17 == 12 }
+pub fn captura(mia: i64, rival: i64) -> bool { mia == rival && es_seguro(mia) == false }
+pub fn llega_meta(pos: i64, dado: i64, meta: i64) -> bool { pos + dado == meta }
+pub fn se_pasa(pos: i64, dado: i64, meta: i64) -> bool { pos + dado > meta }
+pub fn turno_extra(dado: i64) -> bool { dado == 6 }

@@ -1,0 +1,10 @@
+namespace cartas_baraja
+test "caso real cartas-baraja" {
+assert total() == 52
+ assert rango(0) == 1
+ assert palo(51) == 3
+ assert rango(51) == 13
+ assert es_figura(51) == true
+ assert es_roja(13) == true
+ assert es_roja(0) == false
+}

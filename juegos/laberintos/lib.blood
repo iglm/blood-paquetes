@@ -1,0 +1,15 @@
+// Laberintos: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace laberintos
+pub fn libre(celdas: Vec<bool>, ancho: i64, idx: i64) -> bool { idx >= 0 && idx < celdas.len && celdas[idx] == false }
+pub fn paso_valido(celdas: Vec<bool>, ancho: i64, desde: i64, hasta: i64) -> bool { if libre(celdas, ancho, hasta) == false { return false }
+ let df = hasta / ancho - desde / ancho; let dc = hasta % ancho - desde % ancho
+ let adf = df; if adf < 0 { adf = 0 - adf }
+ let adc = dc; if adc < 0 { adc = 0 - adc }
+ adf + adc == 1 }
+pub fn salidas(celdas: Vec<bool>, ancho: i64, idx: i64) -> i64 { let c: i64 = 0
+ if libre(celdas, ancho, idx - ancho) { c += 1 }
+ if libre(celdas, ancho, idx + ancho) { c += 1 }
+ if idx % ancho > 0 && libre(celdas, ancho, idx - 1) { c += 1 }
+ if idx % ancho + 1 < ancho && libre(celdas, ancho, idx + 1) { c += 1 }; c }
+pub fn es_callejon(celdas: Vec<bool>, ancho: i64, idx: i64) -> bool { salidas(celdas, ancho, idx) == 1 }

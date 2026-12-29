@@ -1,0 +1,12 @@
+// Rompecabezas deslizante: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace rompecabezas_deslizante
+pub fn posicion_cero(t: Vec<i64>) -> i64 { let i: u64 = 0
+ while i < t.len { if t[i] == 0 { return i }; i += 1 }; 0 - 1 }
+pub fn abs(x: i64) -> i64 { if x < 0 { return 0 - x }; x }
+pub fn movimiento_valido(t: Vec<i64>, ancho: i64, idx: i64) -> bool { let z = posicion_cero(t)
+ let df = abs(idx / ancho - z / ancho); let dc = abs(idx % ancho - z % ancho)
+ df + dc == 1 }
+pub fn resuelto(t: Vec<i64>) -> bool { let i: u64 = 0
+ while i + 1 < t.len { if t[i] != i + 1 { return false }; i += 1 }
+ t[t.len - 1] == 0 }

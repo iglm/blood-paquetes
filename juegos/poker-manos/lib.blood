@@ -1,0 +1,11 @@
+// Póker, manos: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace poker_manos
+pub fn repeticiones(mano: Vec<i64>, rango: i64) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < mano.len { if mano[i] == rango { c += 1 }; i += 1 }; c }
+pub fn max_repeticion(mano: Vec<i64>) -> i64 { let m: i64 = 0; let i: u64 = 0
+ while i < mano.len { let r = repeticiones(mano, mano[i]); if r > m { m = r }; i += 1 }; m }
+pub fn pares(mano: Vec<i64>) -> i64 { let p: i64 = 0; let r: i64 = 2
+ while r <= 14 { if repeticiones(mano, r) == 2 { p += 1 }; r += 1 }; p }
+pub fn es_poker(mano: Vec<i64>) -> bool { max_repeticion(mano) == 4 }
+pub fn es_full(mano: Vec<i64>) -> bool { max_repeticion(mano) == 3 && pares(mano) == 1 }

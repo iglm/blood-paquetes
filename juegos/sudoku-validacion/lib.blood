@@ -1,0 +1,14 @@
+// Sudoku, validación: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace sudoku_validacion
+pub fn grupo_valido(g: Vec<i64>) -> bool { let i: u64 = 0
+ while i < g.len { if g[i] < 0 || g[i] > 9 { return false }
+  let j: u64 = i + 1
+  while j < g.len { if g[i] != 0 && g[i] == g[j] { return false }; j += 1 }
+  i += 1 }; true }
+pub fn fila(t: Vec<i64>, f: i64) -> Vec<i64> { let r: Vec<i64> = []; let c: i64 = 0
+ while c < 9 { r.push(t[f * 9 + c]); c += 1 }; r }
+pub fn columna(t: Vec<i64>, c: i64) -> Vec<i64> { let r: Vec<i64> = []; let f: i64 = 0
+ while f < 9 { r.push(t[f * 9 + c]); f += 1 }; r }
+pub fn filas_validas(t: Vec<i64>) -> bool { let f: i64 = 0
+ while f < 9 { if grupo_valido(fila(t, f)) == false { return false }; f += 1 }; true }

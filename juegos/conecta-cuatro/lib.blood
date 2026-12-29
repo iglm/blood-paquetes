@@ -1,0 +1,12 @@
+// Conecta cuatro: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace conecta_cuatro
+pub fn en(t: Vec<i64>, fila: i64, col: i64) -> i64 { if fila < 0 || fila >= 6 || col < 0 || col >= 7 { return 0 }; t[fila * 7 + col] }
+pub fn direccion(t: Vec<i64>, fila: i64, col: i64, df: i64, dc: i64, jugador: i64) -> bool { let i: i64 = 0
+ while i < 4 { if en(t, fila + df * i, col + dc * i) != jugador { return false }; i += 1 }; true }
+pub fn gano(t: Vec<i64>, jugador: i64) -> bool { let f: i64 = 0
+ while f < 6 { let c: i64 = 0
+  while c < 7 { if direccion(t, f, c, 0, 1, jugador) || direccion(t, f, c, 1, 0, jugador) || direccion(t, f, c, 1, 1, jugador) || direccion(t, f, c, 1, 0 - 1, jugador) { return true }
+   c += 1 }
+  f += 1 }; false }
+pub fn columna_llena(t: Vec<i64>, col: i64) -> bool { en(t, 0, col) != 0 }

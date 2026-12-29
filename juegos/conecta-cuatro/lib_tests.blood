@@ -1,0 +1,7 @@
+namespace conecta_cuatro
+test "caso real conecta-cuatro" {
+let t: Vec<i64> = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2]
+ assert gano(t, 1) == true
+ assert gano(t, 2) == false
+ assert columna_llena(t, 0) == false
+}

@@ -1,0 +1,10 @@
+namespace bingo
+test "caso real bingo" {
+let carton: Vec<i64> = [3, 17, 42, 58, 71]
+ let sorteados: Vec<i64> = [42, 3, 71, 17, 58, 9]
+ assert es_bingo(carton, sorteados) == true
+ assert faltan(carton, sorteados) == 0
+ let sorteados2: Vec<i64> = [3, 17]
+ assert aciertos(carton, sorteados2) == 2
+ assert faltan(carton, sorteados2) == 3
+}

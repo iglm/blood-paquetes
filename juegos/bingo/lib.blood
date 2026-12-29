@@ -1,0 +1,9 @@
+// Bingo: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace bingo
+pub fn contiene(v: Vec<i64>, x: i64) -> bool { let i: u64 = 0
+ while i < v.len { if v[i] == x { return true }; i += 1 }; false }
+pub fn aciertos(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < carton.len { if contiene(sorteados, carton[i]) { c += 1 }; i += 1 }; c }
+pub fn es_bingo(carton: Vec<i64>, sorteados: Vec<i64>) -> bool { aciertos(carton, sorteados) == carton.len }
+pub fn faltan(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { carton.len - aciertos(carton, sorteados) }

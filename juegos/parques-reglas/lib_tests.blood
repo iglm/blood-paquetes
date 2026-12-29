@@ -1,0 +1,9 @@
+namespace parques_reglas
+test "caso real parques-reglas" {
+assert puede_salir(6) == true
+ assert puede_salir(5) == false
+ assert captura(20, 20) == true
+ assert captura(22, 22) == false
+ assert llega_meta(64, 4, 68) == true
+ assert se_pasa(66, 4, 68) == true
+}

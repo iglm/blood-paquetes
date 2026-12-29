@@ -1,0 +1,10 @@
+namespace sopa_de_letras
+test "caso real sopa-de-letras" {
+let letras: Vec<i64> = [7, 1, 20, 15, 19, 9, 14, 5, 12, 1, 2, 3]
+ let gato: Vec<i64> = [7, 1, 20, 15]
+ assert buscar_horizontal(letras, 4, gato) == 0
+ let no: Vec<i64> = [26, 26]
+ assert buscar_horizontal(letras, 4, no) == 0 - 1
+ let vert: Vec<i64> = [7, 19, 12]
+ assert buscar_vertical(letras, 4, vert) == 0
+}

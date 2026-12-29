@@ -1,0 +1,9 @@
+namespace domino
+test "caso real domino" {
+let f = Ficha { a: 6, b: 3 }
+ assert encaja(f, 3) == true
+ assert otro_extremo(f, 3) == 6
+ assert puntos(f) == 9
+ assert es_doble(f) == false
+ assert total_fichas(6) == 28
+}

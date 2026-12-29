@@ -1,0 +1,8 @@
+// Dados: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace dados
+pub fn siguiente(semilla: i64) -> i64 { (semilla * 1103515245 + 12345) % 2147483648 }
+pub fn valor(semilla: i64, caras: i64) -> i64 { siguiente(semilla) % caras + 1 }
+pub fn es_valido(v: i64, caras: i64) -> bool { v >= 1 && v <= caras }
+pub fn suma(a: i64, b: i64) -> i64 { a + b }
+pub fn es_doble(a: i64, b: i64) -> bool { a == b }

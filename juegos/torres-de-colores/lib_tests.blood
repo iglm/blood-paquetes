@@ -1,0 +1,10 @@
+namespace torres_de_colores
+test "caso real torres-de-colores" {
+let torre: Vec<i64> = [2, 2, 2]
+ assert puede_poner(torre, 2, 4) == true
+ assert puede_poner(torre, 3, 4) == false
+ assert seguidos_arriba(torre) == 3
+ let torre2: Vec<i64> = [5, 5, 5, 5]
+ assert completa(torre2, 4) == true
+ assert arriba(torre2) == 5
+}

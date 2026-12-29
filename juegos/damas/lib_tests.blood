@@ -1,0 +1,8 @@
+namespace damas
+test "caso real damas" {
+assert paso(2, 1, 3, 2, 1) == true
+ assert paso(2, 1, 3, 2, 0 - 1) == false
+ assert captura(2, 1, 4, 3) == true
+ assert corona(7, 1) == true
+ assert corona(6, 1) == false
+}

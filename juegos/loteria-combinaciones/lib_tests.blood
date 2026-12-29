@@ -1,0 +1,8 @@
+namespace loteria_combinaciones
+test "caso real loteria-combinaciones" {
+assert combinaciones(49, 6) == 13983816
+ assert combinaciones(10, 3) == 120
+ let boleto: Vec<i64> = [4, 8, 15, 16, 23, 42]
+ let sorteo: Vec<i64> = [42, 4, 9, 15, 30, 31]
+ assert aciertos(boleto, sorteo) == 3
+}

@@ -1,0 +1,11 @@
+// Serpientes y escaleras: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace serpientes_y_escaleras
+pub fn destino(pos: i64) -> i64 { if pos == 4 { return 25 }; if pos == 11 { return 28 }
+ if pos == 21 { return 42 }; if pos == 46 { return 67 }; if pos == 62 { return 81 }
+ if pos == 16 { return 6 }; if pos == 47 { return 26 }; if pos == 49 { return 11 }
+ if pos == 56 { return 53 }; if pos == 64 { return 60 }; if pos == 87 { return 24 }
+ if pos == 95 { return 75 }; if pos == 98 { return 78 }; pos }
+pub fn mover(pos: i64, dado: i64) -> i64 { let n = pos + dado
+ if n > 100 { n = 200 - n }; destino(n) }
+pub fn gano(pos: i64) -> bool { pos == 100 }

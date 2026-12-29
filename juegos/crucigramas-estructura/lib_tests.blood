@@ -1,0 +1,9 @@
+namespace crucigramas_estructura
+test "caso real crucigramas-estructura" {
+let celdas: Vec<bool> = [false, false, false, true, false, false, false, false, false]
+ assert cabe_horizontal(celdas, 3, 0, 3) == true
+ assert cabe_horizontal(celdas, 3, 2, 2) == false
+ assert cabe_vertical(celdas, 3, 0, 3) == true
+ assert cabe_vertical(celdas, 3, 1, 3) == false
+ assert blancas(celdas) == 8
+}

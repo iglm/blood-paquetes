@@ -1,0 +1,9 @@
+namespace sudoku_validacion
+test "caso real sudoku-validacion" {
+let g: Vec<i64> = [5, 3, 0, 0, 7, 0, 0, 0, 0]
+ assert grupo_valido(g) == true
+ let g2: Vec<i64> = [5, 3, 5, 0, 7, 0, 0, 0, 0]
+ assert grupo_valido(g2) == false
+ let g3: Vec<i64> = [1, 2, 3, 4, 5, 6, 7, 8, 10]
+ assert grupo_valido(g3) == false
+}

@@ -1,0 +1,8 @@
+namespace dados
+test "caso real dados" {
+assert es_valido(valor(42, 6), 6) == true
+ assert valor(42, 6) == valor(42, 6)
+ assert suma(3, 4) == 7
+ assert es_doble(5, 5) == true
+ assert es_doble(5, 2) == false
+}

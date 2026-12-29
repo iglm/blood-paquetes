@@ -1,0 +1,10 @@
+// Ajedrez, movimientos: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace ajedrez_movimientos
+pub fn dentro(fila: i64, col: i64) -> bool { fila >= 0 && fila < 8 && col >= 0 && col < 8 }
+pub fn abs(x: i64) -> i64 { if x < 0 { return 0 - x }; x }
+pub fn torre(f1: i64, c1: i64, f2: i64, c2: i64) -> bool { dentro(f2, c2) && (f1 == f2 || c1 == c2) && (f1 != f2 || c1 != c2) }
+pub fn alfil(f1: i64, c1: i64, f2: i64, c2: i64) -> bool { dentro(f2, c2) && abs(f2 - f1) == abs(c2 - c1) && f1 != f2 }
+pub fn caballo(f1: i64, c1: i64, f2: i64, c2: i64) -> bool { let df = abs(f2 - f1); let dc = abs(c2 - c1)
+ dentro(f2, c2) && ((df == 2 && dc == 1) || (df == 1 && dc == 2)) }
+pub fn reina(f1: i64, c1: i64, f2: i64, c2: i64) -> bool { torre(f1, c1, f2, c2) || alfil(f1, c1, f2, c2) }

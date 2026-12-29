@@ -1,0 +1,14 @@
+// Sopa de letras: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace sopa_de_letras
+pub fn buscar_horizontal(letras: Vec<i64>, ancho: i64, palabra: Vec<i64>) -> i64 { let i: u64 = 0
+ while i < letras.len { let col = i % ancho
+  if col + palabra.len <= ancho { let ok = true; let j: u64 = 0
+   while j < palabra.len { if letras[i + j] != palabra[j] { ok = false }; j += 1 }
+   if ok { return i } }
+  i += 1 }; 0 - 1 }
+pub fn buscar_vertical(letras: Vec<i64>, ancho: i64, palabra: Vec<i64>) -> i64 { let i: u64 = 0
+ while i < letras.len { let ok = true; let j: u64 = 0
+  while j < palabra.len { let p = i + j * ancho
+   if p >= letras.len || letras[p] != palabra[j] { ok = false }; j += 1 }
+  if ok { return i }; i += 1 }; 0 - 1 }

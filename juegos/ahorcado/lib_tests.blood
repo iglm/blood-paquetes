@@ -1,0 +1,8 @@
+namespace ahorcado
+test "caso real ahorcado" {
+let palabra: Vec<i64> = [7, 1, 20, 15]
+ let intentos: Vec<i64> = [7, 1, 20, 15, 26]
+ assert gano(palabra, intentos) == true
+ assert errores(palabra, intentos) == 1
+ assert perdio(palabra, intentos, 6) == false
+}

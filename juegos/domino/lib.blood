@@ -1,0 +1,9 @@
+// Dominó: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace domino
+pub struct Ficha { a: i64, b: i64 }
+pub fn es_doble(f: Ficha) -> bool { f.a == f.b }
+pub fn puntos(f: Ficha) -> i64 { f.a + f.b }
+pub fn encaja(f: Ficha, extremo: i64) -> bool { f.a == extremo || f.b == extremo }
+pub fn otro_extremo(f: Ficha, extremo: i64) -> i64 { if f.a == extremo { return f.b }; f.a }
+pub fn total_fichas(maximo: i64) -> i64 { (maximo + 1) * (maximo + 2) / 2 }

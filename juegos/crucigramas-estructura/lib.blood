@@ -1,0 +1,13 @@
+// Crucigramas, estructura: juego/lógica clásica, implementación propia.
+// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+namespace crucigramas_estructura
+pub fn es_negra(celdas: Vec<bool>, idx: i64) -> bool { celdas[idx] }
+pub fn cabe_horizontal(celdas: Vec<bool>, ancho: i64, idx: i64, largo: i64) -> bool { let col = idx % ancho
+ if col + largo > ancho { return false }
+ let i: i64 = 0
+ while i < largo { if celdas[idx + i] { return false }; i += 1 }; true }
+pub fn cabe_vertical(celdas: Vec<bool>, ancho: i64, idx: i64, largo: i64) -> bool { let i: i64 = 0
+ while i < largo { let p = idx + i * ancho; if p >= celdas.len { return false }
+  if celdas[p] { return false }; i += 1 }; true }
+pub fn blancas(celdas: Vec<bool>) -> i64 { let c: i64 = 0; let i: u64 = 0
+ while i < celdas.len { if celdas[i] == false { c += 1 }; i += 1 }; c }
