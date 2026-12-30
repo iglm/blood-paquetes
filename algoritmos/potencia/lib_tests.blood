@@ -1,0 +1,7 @@
+namespace potencia
+
+test "casos conocidos potencia" {
+    assert potencia(2, 10) == 1024
+    assert potencia(3, 0) == 1
+    assert potencia(5, 3) == 125
+}
