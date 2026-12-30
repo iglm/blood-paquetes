@@ -1,2 +1,51 @@
-// celula
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_celula
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 3/r (sphere)
+pub fn sphere_surface_volume(radius_um: f64) -> f64 fails { Error } {
+    if radius_um <= 0.0 {
+        fail .Invalid
+    }
+    3.0 / radius_um
+}
+
+/// (4/3)π r³
+pub fn sphere_volume_um3(radius_um: f64) -> f64 fails { Error } {
+    if radius_um <= 0.0 {
+        fail .Invalid
+    }
+    4.1887902047863905 * radius_um * radius_um * radius_um
+}
+
+/// x²/(2D)
+pub fn diffusion_time_s(distance_um: f64, diffusion_um2_s: f64) -> f64 fails { Error } {
+    if diffusion_um2_s <= 0.0 {
+        fail .Invalid
+    }
+    distance_um * distance_um / (2.0 * diffusion_um2_s)
+}
+
+/// i·C·R·T (van't Hoff, R=8.314)
+pub fn osmotic_pressure_kpa(vant_hoff: f64, molarity: f64, temp_k: f64) -> f64 fails { Error } {
+    if temp_k <= 0.0 {
+        fail .Invalid
+    }
+    vant_hoff * molarity * 8.314 * temp_k
+}
+
+/// 6/side (cube)
+pub fn cube_surface_volume(side_um: f64) -> f64 fails { Error } {
+    if side_um <= 0.0 {
+        fail .Invalid
+    }
+    6.0 / side_um
+}
