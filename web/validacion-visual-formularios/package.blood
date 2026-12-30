@@ -1,5 +1,5 @@
 Package {
-    name: "validacion_visual_formularios"
-    version: "0.1.0"
-    caps: []
+name: "validacion-visual-formularios"
+version: "0.1.0"
+caps: []
 }
