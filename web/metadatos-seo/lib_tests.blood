@@ -1,0 +1,6 @@
+test "metadatos-seo conocido" {
+assert metadatos_seo.densidad(5.0, 100.0) == 5.0
+}
+test "metadatos-seo refuerzo casa" {
+assert metadatos_seo.titulo_ok(60.0) == 1.0
+}
