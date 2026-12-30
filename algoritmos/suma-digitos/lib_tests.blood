@@ -1,0 +1,7 @@
+namespace suma_digitos
+
+test "casos conocidos suma-digitos" {
+    assert suma_digitos(12345) == 15
+    assert suma_digitos(0) == 0
+    assert suma_digitos(999) == 27
+}
