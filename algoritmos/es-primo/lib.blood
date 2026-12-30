@@ -1,0 +1,17 @@
+// es-primo: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace es_primo
+
+pub fn es_primo(n: i64) -> i64 {
+    if n < 2 {
+        return 0
+    }
+    let d: i64 = 2
+    while d * d <= n {
+        if n % d == 0 {
+            return 0
+        }
+        d += 1
+    }
+    1
+}
