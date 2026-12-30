@@ -1,0 +1,5 @@
+namespace velocidad_lectura
+
+test "caso 1" { assert palabras_por_minuto(600.0, 3.0) == 200.0 }
+test "caso 2" { assert palabras_por_minuto(450.0, 3.0) == 150.0 }
+test "caso 3" { assert palabras_por_minuto(1000.0, 4.0) == 250.0 }
