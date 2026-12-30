@@ -1,0 +1,6 @@
+namespace adler_suma
+
+test "a de suma 10 es 11" { assert adler_a(10) == 11 }
+test "b acumula a" { assert adler_b(0, 11) == 11 }
+test "valor combina b y a" { assert valor(11, 11) == 720907 }
+test "a envuelve modulo 65521" { assert adler_a(65520) == 0 }
