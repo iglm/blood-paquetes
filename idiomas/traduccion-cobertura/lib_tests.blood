@@ -1,0 +1,5 @@
+namespace traduccion_cobertura
+
+test "caso 1" { assert cobertura_traduccion(90.0, 100.0) == 90.0 }
+test "caso 2" { assert cobertura_traduccion(75.0, 150.0) == 50.0 }
+test "caso 3" { assert cobertura_traduccion(200.0, 200.0) == 100.0 }
