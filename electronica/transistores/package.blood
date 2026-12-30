@@ -1,5 +1,5 @@
 Package {
-    name: "transistores"
+    name: "electronica_transistores"
     version: "0.1.0"
     caps: []
 }
