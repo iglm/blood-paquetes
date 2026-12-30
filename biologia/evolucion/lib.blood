@@ -1,2 +1,51 @@
-// evolucion
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_evolucion
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 2p(1−p) (Hardy-Weinberg)
+pub fn hw_heterozygote_freq(p: f64) -> f64 fails { Error } {
+    if p < 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    2.0 * p * (1.0 - p)
+}
+
+/// p² (Hardy-Weinberg)
+pub fn hw_homozygote_freq(p: f64) -> f64 fails { Error } {
+    if p < 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    p * p
+}
+
+/// p·wA/(p·wA+q·wB)
+pub fn allele_after_selection(p: f64, w_a: f64, w_b: f64) -> f64 fails { Error } {
+    if p < 0.0 || p > 1.0 || p * w_a + (1.0 - p) * w_b <= 0.0 {
+        fail .Invalid
+    }
+    p * w_a / (p * w_a + (1.0 - p) * w_b)
+}
+
+/// √(μ/s) (recessive)
+pub fn mutation_selection_balance(mu: f64, s: f64) -> f64 fails { Error } {
+    if s <= 0.0 || mu < 0.0 {
+        fail .Invalid
+    }
+    std.f64.sqrt(mu / s)
+}
+
+/// p(1−p)/(2Ne)
+pub fn drift_variance(p: f64, ne: f64) -> f64 fails { Error } {
+    if ne <= 0.0 || p < 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    p * (1.0 - p) / (2.0 * ne)
+}
