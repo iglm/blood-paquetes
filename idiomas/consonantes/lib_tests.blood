@@ -1,0 +1,5 @@
+namespace consonantes
+
+test "cafe tiene 2" { assert contar_consonantes("cafe") == 2 }
+test "banana tiene 3" { assert contar_consonantes("banana") == 3 }
+test "solo vocales 0" { assert contar_consonantes("aeiou") == 0 }
