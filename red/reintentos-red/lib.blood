@@ -1,4 +1,53 @@
-// reintentos-red: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_reintentos_red
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// base*2^attempt
+pub fn backoff_delay(base: f64, attempt: f64) -> f64 fails { Error } {
+    if base < 0.0 || attempt < 0.0 {
+        fail .Invalid
+    }
+    base * std.f64.pow(2.0, attempt)
+}
+
+/// min(cap, base*2^attempt)
+pub fn capped_backoff_delay(base: f64, attempt: f64, cap: f64) -> f64 fails { Error } {
+    if base < 0.0 || attempt < 0.0 || cap < 0.0 {
+        fail .Invalid
+    }
+    std.f64.min(cap, base * std.f64.pow(2.0, attempt))
+}
+
+/// base*(2^n-1) geometric series
+pub fn total_backoff_wait(base: f64, attempts: f64) -> f64 fails { Error } {
+    if base < 0.0 || attempts < 0.0 {
+        fail .Invalid
+    }
+    base * (std.f64.pow(2.0, attempts) - 1.0)
+}
+
+/// 1-(1-p)^n
+pub fn retry_success_probability(p: f64, attempts: f64) -> f64 fails { Error } {
+    if p < 0.0 || p > 1.0 || attempts < 0.0 {
+        fail .Invalid
+    }
+    1.0 - std.f64.pow(1.0 - p, attempts)
+}
+
+/// 1/p expected attempts
+pub fn expected_attempts(p: f64) -> f64 fails { Error } {
+    if p <= 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    1.0 / p
 }
