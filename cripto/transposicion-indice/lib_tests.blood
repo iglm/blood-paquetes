@@ -1,0 +1,4 @@
+namespace transposicion_indice
+
+test "primero de 10 va al 9" { assert indice(0.0, 10.0) == 9.0 }
+test "ultimo de 10 va al 0" { assert indice(9.0, 10.0) == 0.0 }
