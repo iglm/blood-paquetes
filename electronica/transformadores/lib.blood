@@ -1,2 +1,52 @@
-// transformadores
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_transformadores
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// Np/Ns turns ratio
+pub fn transformer_turns_ratio(primary_turns: f64, secondary_turns: f64) -> f64 fails { Error } {
+    if primary_turns <= 0.0 || secondary_turns <= 0.0 {
+        fail .Invalid
+    }
+    primary_turns / secondary_turns
+}
+
+/// Vp*Ns/Np secondary V
+pub fn transformer_secondary_v(primary_v: f64, primary_turns: f64, secondary_turns: f64) -> f64 fails { Error } {
+    if primary_v < 0.0 || primary_turns <= 0.0 || secondary_turns <= 0.0 {
+        fail .Invalid
+    }
+    primary_v * secondary_turns / primary_turns
+}
+
+/// ratio^2*Rload reflected ohm
+pub fn reflected_impedance_ohm(turns_ratio: f64, load_ohms: f64) -> f64 fails { Error } {
+    if turns_ratio <= 0.0 || load_ohms < 0.0 {
+        fail .Invalid
+    }
+    turns_ratio * turns_ratio * load_ohms
+}
+
+/// 100*out/(out+losses) %
+pub fn transformer_efficiency_percent(out_watts: f64, loss_watts: f64) -> f64 fails { Error } {
+    if out_watts < 0.0 || loss_watts < 0.0 || out_watts + loss_watts <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * out_watts / (out_watts + loss_watts)
+}
+
+/// I^2*Rwinding W copper loss
+pub fn copper_loss_w(amps: f64, winding_ohms: f64) -> f64 fails { Error } {
+    if amps < 0.0 || winding_ohms < 0.0 {
+        fail .Invalid
+    }
+    amps * amps * winding_ohms
+}
