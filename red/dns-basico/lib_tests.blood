@@ -1,0 +1,19 @@
+namespace red_dns_basico
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_dns_basico" {
+    assert close(wire_name_len(10.0, 3.0)?, 14.0)
+    assert close(wire_name_len(3.0, 1.0)?, 5.0)
+    assert close(dns_query_bytes(14.0)?, 30.0)
+    assert close(dns_query_bytes(30.0)?, 46.0)
+    assert close(amplification_factor(512.0, 64.0)?, 8.0)
+    assert close(amplification_factor(128.0, 64.0)?, 2.0)
+    assert close(ttl_hours(86400.0)?, 24.0)
+    assert close(ttl_hours(300.0)?, 0.08333333333333333)
+    assert close(compression_saving_bytes(14.0, 4.0)?, 36.0)
+    assert close(compression_saving_bytes(14.0, 1.0)?, 0.0)
+}
