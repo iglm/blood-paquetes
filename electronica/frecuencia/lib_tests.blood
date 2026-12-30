@@ -1,0 +1,19 @@
+namespace electronica_frecuencia
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_frecuencia" {
+    assert close(period_s(60.0)?, 0.016666666666666666)
+    assert close(period_s(1000.0)?, 0.001)
+    assert close(angular_freq_rad_s(60.0)?, 376.99111843077515)
+    assert close(angular_freq_rad_s(50.0)?, 314.1592653589793)
+    assert close(wavelength_m(100000000.0)?, 2.99792458)
+    assert close(wavelength_m(2400000000.0)?, 0.12491352416666666)
+    assert close(beat_freq_hz(440.0, 442.0)?, 2.0)
+    assert close(beat_freq_hz(1000.0, 990.0)?, 10.0)
+    assert close(q_factor(1000000.0, 10000.0)?, 100.0)
+    assert close(q_factor(100.0, 5.0)?, 20.0)
+}
