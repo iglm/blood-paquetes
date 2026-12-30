@@ -1,2 +1,52 @@
-// sensores
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_sensores
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// R0*exp(B*(1/T-1/T0)) ohm thermistor
+pub fn thermistor_ohm(r0: f64, beta: f64, temp_k: f64, t0_k: f64) -> f64 fails { Error } {
+    if r0 <= 0.0 || beta <= 0.0 || temp_k <= 0.0 || t0_k <= 0.0 {
+        fail .Invalid
+    }
+    r0 * std.f64.exp(beta * (1.0 / temp_k - 1.0 / t0_k))
+}
+
+/// R0*(1+alpha*dT) ohm RTD
+pub fn rtd_ohm(r0: f64, alpha: f64, delta_c: f64) -> f64 fails { Error } {
+    if r0 <= 0.0 || alpha < 0.0 {
+        fail .Invalid
+    }
+    r0 * (1.0 + alpha * delta_c)
+}
+
+/// V*Rsensor/(Rfixed+Rsensor) divider
+pub fn sensor_divider_v(supply_v: f64, r_fixed: f64, r_sensor: f64) -> f64 fails { Error } {
+    if supply_v < 0.0 || r_fixed < 0.0 || r_sensor <= 0.0 {
+        fail .Invalid
+    }
+    supply_v * r_sensor / (r_fixed + r_sensor)
+}
+
+/// Vref/2^bits V per LSB
+pub fn adc_lsb_v(vref: f64, bits: f64) -> f64 fails { Error } {
+    if vref <= 0.0 || bits <= 0.0 {
+        fail .Invalid
+    }
+    vref / std.f64.pow(2.0, bits)
+}
+
+/// 0.5*Vref/2^bits V max quantization error
+pub fn adc_quant_error_v(vref: f64, bits: f64) -> f64 fails { Error } {
+    if vref <= 0.0 || bits <= 0.0 {
+        fail .Invalid
+    }
+    0.5 * vref / std.f64.pow(2.0, bits)
+}
