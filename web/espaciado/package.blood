@@ -1,5 +1,5 @@
 Package {
-    name: "espaciado"
-    version: "0.1.0"
-    caps: []
+name: "espaciado"
+version: "0.1.0"
+caps: []
 }
