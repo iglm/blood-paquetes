@@ -1,4 +1,53 @@
-// tiempos-espera: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_tiempos_espera
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// (7/8)*SRTT + (1/8)*sample
+pub fn srtt_update(srtt: f64, sample: f64) -> f64 fails { Error } {
+    if srtt < 0.0 || sample < 0.0 {
+        fail .Invalid
+    }
+    0.875 * srtt + 0.125 * sample
+}
+
+/// (3/4)*RTTVAR + (1/4)*|SRTT-sample|
+pub fn rttvar_update(rttvar: f64, srtt: f64, sample: f64) -> f64 fails { Error } {
+    if rttvar < 0.0 || srtt < 0.0 || sample < 0.0 {
+        fail .Invalid
+    }
+    0.75 * rttvar + 0.25 * std.f64.abs(srtt - sample)
+}
+
+/// SRTT + 4*RTTVAR
+pub fn rto(srtt: f64, rttvar: f64) -> f64 fails { Error } {
+    if srtt < 0.0 || rttvar < 0.0 {
+        fail .Invalid
+    }
+    srtt + 4.0 * rttvar
+}
+
+/// max(0, deadline - now)
+pub fn deadline_remaining(deadline: f64, now: f64) -> f64 fails { Error } {
+    if deadline < 0.0 || now < 0.0 {
+        fail .Invalid
+    }
+    std.f64.max(0.0, deadline - now)
+}
+
+/// exp(-timeout/mean) exponential tail
+pub fn exponential_timeout_probability(timeout: f64, mean_latency: f64) -> f64 fails { Error } {
+    if timeout < 0.0 || mean_latency <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.exp(0.0 - timeout / mean_latency)
 }
