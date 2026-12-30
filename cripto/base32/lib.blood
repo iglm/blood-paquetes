@@ -1,4 +1,33 @@
-// base32: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+// base32 RFC 4648 real sobre texto. Muse 6 aporto alfabeto e indice;
+// la casa completo la codificacion de cadena el 2026-12-30.
+// Real RFC 4648 base32 over text. Muse 6 supplied alphabet/index;
+// the house completed string encoding on 2026-12-30.
+namespace base32
+pub fn alfabeto() -> str { "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567" }
+pub fn simbolo(i: u64) -> str {
+    let a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    let b = std.bytes.Bytes.new();
+    b.push_byte(a.byte(i % 32));
+    b.into_str_lossy()
+}
+pub fn codificar(s: str) -> str {
+    let a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    let out = std.bytes.Bytes.new();
+    let buffer: u64 = 0;
+    let bits: u64 = 0;
+    for i in 0..s.len {
+        buffer = (buffer << 8) | s.byte(i).to_u64();
+        bits = bits + 8;
+        while bits >= 5 {
+            bits = bits - 5;
+            out.push_byte(a.byte((buffer >> bits) & 31));
+        }
+    }
+    if bits > 0 {
+        out.push_byte(a.byte((buffer << (5 - bits)) & 31));
+    }
+    while out.len() % 8 != 0 {
+        out.push_byte('=');
+    }
+    out.into_str_lossy()
 }
