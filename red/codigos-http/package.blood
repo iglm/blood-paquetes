@@ -1,5 +1,5 @@
 Package {
-    name: "codigos_http"
+    name: "red_codigos_http"
     version: "0.1.0"
     caps: []
 }
