@@ -1,2 +1,51 @@
-// hongos
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_hongos
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// π r²
+pub fn colony_area_cm2(radius_cm: f64) -> f64 fails { Error } {
+    if radius_cm <= 0.0 {
+        fail .Invalid
+    }
+    3.141592653589793 * radius_cm * radius_cm
+}
+
+/// (r₂−r₁)/days
+pub fn radial_growth_rate(r1_mm: f64, r2_mm: f64, days: f64) -> f64 fails { Error } {
+    if days <= 0.0 {
+        fail .Invalid
+    }
+    (r2_mm - r1_mm) / days
+}
+
+/// 100·germinated/total
+pub fn spore_germination_percent(germinated: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * germinated / total
+}
+
+/// 100·biomass/substrate
+pub fn substrate_conversion_percent(biomass_g: f64, substrate_g: f64) -> f64 fails { Error } {
+    if substrate_g <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * biomass_g / substrate_g
+}
+
+/// ergosterol·conversion factor
+pub fn fungal_biomass_ergosterol(ergosterol_mg: f64, factor: f64) -> f64 fails { Error } {
+    if factor < 0.0 {
+        fail .Invalid
+    }
+    ergosterol_mg * factor
+}
