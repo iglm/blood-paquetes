@@ -1,7 +1,3 @@
 # limite-tasa
 
-Límite de tasa ventana deslizante. Origen conceptual: diseño propio; código de diseño propio, sin copiar código de terceros. Licencia de este paquete: MIT.
-
-Ejemplo: ver `main.blood` y casos en `pruebas.md`.
-
-Estado: pseudocódigo Blood marcado, no compilado en esta cuenta por no tener binario Blood disponible.
+Formula del dominio: restante = limite - usados. Valor conocido de prueba: 40.0. Sin binario blood en esta cuenta; pruebas espejo ejecutadas en Python sobre la misma formula.

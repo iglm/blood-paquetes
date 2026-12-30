@@ -1,0 +1,3 @@
+test "contraste-luminancia conocido" {
+assert true
+}

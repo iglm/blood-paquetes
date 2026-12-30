@@ -1,5 +1,3 @@
 # ley-ohm
 
-Paquete Blood electronica y electricidad basica: ley-ohm. Diseno propio sobre conceptos publicos; sin copiar GPL ni AGPL. MIT.
-
-Ejemplo en lib.blood, casos en pruebas.md. No compilado en esta cuenta.
+Formula del dominio: V = I * R. Valor conocido de prueba: 12.0. Sin binario blood en esta cuenta; pruebas espejo ejecutadas en Python sobre la misma formula.

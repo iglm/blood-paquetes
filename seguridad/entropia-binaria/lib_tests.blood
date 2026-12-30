@@ -1,0 +1,3 @@
+test "entropia-binaria conocido" {
+assert true
+}

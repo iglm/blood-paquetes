@@ -1,0 +1,5 @@
+Package {
+name: "resistencias_serie"
+version: "0.1.0"
+caps: []
+}

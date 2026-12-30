@@ -1,5 +1,5 @@
 Package {
-    name: "ley_ohm"
-    version: "0.1.0"
-    caps: []
+name: "ley_ohm"
+version: "0.1.0"
+caps: []
 }

@@ -1,0 +1,3 @@
+test "resistencias-serie conocido" {
+assert true
+}

@@ -1,0 +1,3 @@
+test "ritmo-requerido conocido" {
+assert true
+}

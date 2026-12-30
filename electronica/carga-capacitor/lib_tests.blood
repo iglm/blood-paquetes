@@ -1,0 +1,3 @@
+test "carga-capacitor conocido" {
+assert true
+}

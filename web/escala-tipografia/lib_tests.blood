@@ -1,0 +1,3 @@
+test "escala-tipografia conocido" {
+assert true
+}

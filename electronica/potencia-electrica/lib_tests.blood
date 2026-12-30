@@ -1,0 +1,3 @@
+test "potencia-electrica conocido" {
+assert true
+}

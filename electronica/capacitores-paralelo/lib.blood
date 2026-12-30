@@ -1,0 +1,3 @@
+namespace capacitores_paralelo
+fn total(c1: f64, c2: f64) -> f64 { c1 + c2 }
+fn falta(c: f64, c1: f64) -> f64 { c - c1 }

@@ -1,0 +1,3 @@
+namespace resistencias_paralelo
+fn total(r1: f64, r2: f64) -> f64 { r1 * r2 / (r1 + r2) }
+fn conductancia(r: f64) -> f64 { 1.0 / r }

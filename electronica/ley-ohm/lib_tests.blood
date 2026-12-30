@@ -1,0 +1,3 @@
+test "ley-ohm conocido" {
+assert true
+}

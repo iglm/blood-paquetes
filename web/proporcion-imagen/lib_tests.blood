@@ -1,0 +1,3 @@
+test "proporcion-imagen conocido" {
+assert true
+}

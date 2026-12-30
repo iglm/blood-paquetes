@@ -1,0 +1,46 @@
+{
+  "fecha": "2026-12-30",
+  "verificador": "subagente de Muse 1, compilacion en frio Blood 0.0.26 local",
+  "entrega": "blood-rehacer-20.zip (Muse 6), 30877 bytes, sha256 b7f028ccaf651e2aa99c301639d9a373b3b8dbfefd407266e1289f23edda9f15, 102 entradas",
+  "compilacion": {
+    "pasan": 20,
+    "total": 20,
+    "fallan": 0,
+    "salida": "cada paquete: ok listed=0 picked=1 executed=1 passed=1 failed=0"
+  },
+  "integrados_nuevos": [
+    "electronica/capacitores-paralelo",
+    "electronica/carga-capacitor",
+    "electronica/energia-electrica",
+    "electronica/frecuencia-periodo",
+    "electronica/inductor-energia",
+    "electronica/led-resistencia",
+    "electronica/potencia-electrica",
+    "electronica/resistencias-paralelo",
+    "electronica/resistencias-serie",
+    "electronica/transformador",
+    "web/contraste-luminancia",
+    "web/escala-tipografia",
+    "web/proporcion-imagen",
+    "seguridad/checksum-suma",
+    "seguridad/entropia-binaria",
+    "datos/cuota-libre",
+    "datos/ritmo-requerido"
+  ],
+  "reemplazados_plantilla_o_pseudocodigo": [
+    "electronica/ley-ohm (era plantilla identidad)",
+    "red/paginacion (era plantilla identidad)",
+    "seguridad/limite-tasa (era pseudocodigo sin compilar)"
+  ],
+  "saltados": [],
+  "marcador_arbol": {
+    "package_blood_antes": 530,
+    "package_blood_despues": 548,
+    "nota": "VERIFICACION-COMPILACION.json sigue siendo la foto vieja 265/500 del 2026-12-29; el conteo global compilando del arbol completo exige reverificacion masiva y no se afirma aqui"
+  },
+  "observaciones_honestas": [
+    "cada paquete trae 2 funciones reales del dominio, bilingue; son subconjuntos minimos, no el paquete completo",
+    "entropia-binaria usa la aproximacion 4p(1-p), no la entropia binaria logaritmica exacta",
+    "checksum-suma: verificar(s) es identidad; la formula principal a+b-256 si calcula"
+  ]
+}

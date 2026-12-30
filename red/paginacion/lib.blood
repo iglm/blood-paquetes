@@ -1,4 +1,3 @@
-// paginacion: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
-}
+namespace paginacion
+fn desplazamiento(pagina: f64, por: f64) -> f64 { (pagina - 1.0) * por }
+fn pagina(off: f64, por: f64) -> f64 { off / por + 1.0 }

@@ -1,0 +1,5 @@
+Package {
+name: "entropia_binaria"
+version: "0.1.0"
+caps: []
+}

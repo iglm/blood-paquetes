@@ -1,0 +1,3 @@
+namespace cuota_libre
+fn libre(uso: f64) -> f64 { 100.0 - uso }
+fn uso(libre: f64) -> f64 { 100.0 - libre }

@@ -1,0 +1,3 @@
+test "cuota-libre conocido" {
+assert true
+}

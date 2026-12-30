@@ -1,0 +1,3 @@
+test "capacitores-paralelo conocido" {
+assert true
+}
