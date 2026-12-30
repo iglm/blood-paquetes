@@ -1,0 +1,6 @@
+test "bordes-redondeados conocido" {
+assert bordes_redondeados.radio_porcentaje(25.0, 100.0) == 25.0
+}
+test "bordes-redondeados refuerzo casa" {
+assert bordes_redondeados.radio_desde_porcentaje(25.0, 100.0) == 25.0
+}
