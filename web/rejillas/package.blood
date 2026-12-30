@@ -1,5 +1,5 @@
 Package {
-    name: "rejillas"
-    version: "0.1.0"
-    caps: []
+name: "rejillas"
+version: "0.1.0"
+caps: []
 }
