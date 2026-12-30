@@ -1,2 +1,52 @@
-// baterias
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_baterias
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// V*Ah Wh
+pub fn battery_energy_wh(volts: f64, amp_hours: f64) -> f64 fails { Error } {
+    if volts <= 0.0 || amp_hours <= 0.0 {
+        fail .Invalid
+    }
+    volts * amp_hours
+}
+
+/// V*Ah/W h
+pub fn battery_runtime_h(volts: f64, amp_hours: f64, load_watts: f64) -> f64 fails { Error } {
+    if volts <= 0.0 || amp_hours <= 0.0 || load_watts <= 0.0 {
+        fail .Invalid
+    }
+    volts * amp_hours / load_watts
+}
+
+/// C-rate*Ah A
+pub fn battery_c_rate_amps(c_rate: f64, amp_hours: f64) -> f64 fails { Error } {
+    if c_rate <= 0.0 || amp_hours <= 0.0 {
+        fail .Invalid
+    }
+    c_rate * amp_hours
+}
+
+/// cells*Vcell
+pub fn battery_series_voltage(cells: f64, cell_volts: f64) -> f64 fails { Error } {
+    if cells <= 0.0 || cell_volts <= 0.0 {
+        fail .Invalid
+    }
+    cells * cell_volts
+}
+
+/// Ah/(A*efficiency) h
+pub fn battery_charge_time_h(amp_hours: f64, charge_amps: f64, efficiency: f64) -> f64 fails { Error } {
+    if amp_hours <= 0.0 || charge_amps <= 0.0 || efficiency <= 0.0 || efficiency > 1.0 {
+        fail .Invalid
+    }
+    amp_hours / (charge_amps * efficiency)
+}
