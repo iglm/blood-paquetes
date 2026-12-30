@@ -1,0 +1,12 @@
+namespace ruleta_pago
+test "ruleta valores conocidos" {
+ assert pago_pleno(100, 7) == 3500
+ assert pago_pleno(100, 37) == 0
+ assert es_rojo(7) == true
+ assert es_rojo(8) == false
+ assert pago_color(100, 7, true) == 100
+ assert pago_color(100, 0, true) == 0
+ assert pago_paridad(100, 8, true) == 100
+ assert docena(30) == 3
+ assert pago_docena(100, 30, 3) == 200
+}
