@@ -1,7 +1,3 @@
 # vigenere
 
-Paquete Blood de criptografia y codificacion: vigenere. Diseno propio de concepto clasico o especificacion publica, inspirado en biblioteca estandar Python PSF cuando aplica; sin copiar codigo GPL ni AGPL. Licencia MIT.
-
-Ejemplo: importar lib.blood y llamar principal con entrada valida; casos en pruebas.md.
-
-Estado: sintaxis orientada a Blood 0.0.26, package.blood y lib.blood sin println, no compilado en esta cuenta por falta de binario Blood.
+Formula: (c + clave) mod 26. Prueba espejo ejecutada. Verificado en frio con Blood 0.0.26 el 2026-12-30: compila y pasa pruebas con valores conocidos; funciones publicas y pruebas reales anadidas en integracion (la entrega traia assert true).
