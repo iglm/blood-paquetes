@@ -1,4 +1,42 @@
-// base58: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+// base58 real (alfabeto Bitcoin) sobre texto. Muse 6 aporto alfabeto
+// e indice; la casa completo la codificacion el 2026-12-30.
+// Real base58 (Bitcoin alphabet) over text. Muse 6 supplied alphabet
+// and index; the house completed encoding on 2026-12-30.
+namespace base58
+pub fn alfabeto() -> str { "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz" }
+pub fn simbolo(i: u64) -> str {
+    let a = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    let b = std.bytes.Bytes.new();
+    b.push_byte(a.byte(i % 58));
+    b.into_str_lossy()
+}
+pub fn codificar(s: str) -> str {
+    let a = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    let ceros: u64 = 0;
+    while ceros < s.len && s.byte(ceros).to_u64() == 0 {
+        ceros = ceros + 1;
+    }
+    let digitos = Vec<u64>.new();
+    for i in 0..s.len {
+        let acarreo: u64 = s.byte(i).to_u64();
+        for j in 0..digitos.len() {
+            acarreo = acarreo + 256 * digitos[j];
+            digitos[j] = acarreo % 58;
+            acarreo = acarreo / 58;
+        }
+        while acarreo > 0 {
+            digitos.push(acarreo % 58);
+            acarreo = acarreo / 58;
+        }
+    }
+    let out = std.bytes.Bytes.new();
+    for i in 0..ceros {
+        out.push_byte('1');
+    }
+    let k: u64 = digitos.len();
+    while k > 0 {
+        k = k - 1;
+        out.push_byte(a.byte(digitos[k]));
+    }
+    out.into_str_lossy()
 }
