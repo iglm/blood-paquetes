@@ -1,5 +1,5 @@
 Package {
-    name: "diodos"
+    name: "electronica_diodos"
     version: "0.1.0"
     caps: []
 }
