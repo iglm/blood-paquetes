@@ -1,0 +1,6 @@
+test "open-graph conocido" {
+assert open_graph.proporcion(1910.0, 1000.0) == 1.91
+}
+test "open-graph refuerzo casa" {
+assert open_graph.alto_ideal(191.0) == 100.0
+}
