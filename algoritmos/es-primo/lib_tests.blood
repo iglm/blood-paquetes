@@ -1,0 +1,9 @@
+namespace es_primo
+
+test "casos conocidos es-primo" {
+    assert es_primo(17) == 1
+    assert es_primo(18) == 0
+    assert es_primo(2) == 1
+    assert es_primo(1) == 0
+    assert es_primo(97) == 1
+}
