@@ -1,0 +1,5 @@
+namespace frecuencia_letras
+
+test "25 de 100 es 0.25" { assert frecuencia(25.0, 100.0) == 0.25 }
+test "0 de 100 es 0" { assert frecuencia(0.0, 100.0) == 0.0 }
+test "todo es 1" { assert frecuencia(100.0, 100.0) == 1.0 }
