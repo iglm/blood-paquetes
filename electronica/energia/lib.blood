@@ -1,2 +1,52 @@
-// energia
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_energia
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// W*h/1000 kWh
+pub fn energy_kwh(watts: f64, hours: f64) -> f64 fails { Error } {
+    if watts < 0.0 || hours < 0.0 {
+        fail .Invalid
+    }
+    watts * hours / 1000.0
+}
+
+/// kWh*price
+pub fn energy_cost(watts: f64, hours: f64, price_per_kwh: f64) -> f64 fails { Error } {
+    if watts < 0.0 || hours < 0.0 || price_per_kwh < 0.0 {
+        fail .Invalid
+    }
+    watts * hours / 1000.0 * price_per_kwh
+}
+
+/// kWh*kgCO2/kWh
+pub fn energy_co2_kg(watts: f64, hours: f64, kg_per_kwh: f64) -> f64 fails { Error } {
+    if watts < 0.0 || hours < 0.0 || kg_per_kwh < 0.0 {
+        fail .Invalid
+    }
+    watts * hours / 1000.0 * kg_per_kwh
+}
+
+/// 100*out/in %
+pub fn conversion_efficiency_percent(out_watts: f64, in_watts: f64) -> f64 fails { Error } {
+    if in_watts <= 0.0 || out_watts < 0.0 {
+        fail .Invalid
+    }
+    100.0 * out_watts / in_watts
+}
+
+/// investment/(monthly saving*12) years
+pub fn payback_years(investment: f64, monthly_saving: f64) -> f64 fails { Error } {
+    if investment < 0.0 || monthly_saving <= 0.0 {
+        fail .Invalid
+    }
+    investment / (monthly_saving * 12.0)
+}
