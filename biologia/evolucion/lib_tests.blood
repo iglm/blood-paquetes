@@ -1,0 +1,14 @@
+namespace biologia_evolucion
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_evolucion" {
+    assert close(hw_heterozygote_freq(0.6)?, 0.48)
+    assert close(hw_heterozygote_freq(0.5)?, 0.5)
+    assert close(hw_homozygote_freq(0.6)?, 0.36)
+    assert close(allele_after_selection(0.5, 1.0, 0.8)?, 0.5555555555555556)
+    assert close(mutation_selection_balance(1e-05, 0.1)?, 0.01)
+    assert close(drift_variance(0.5, 50.0)?, 0.0025)
+}
