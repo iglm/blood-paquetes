@@ -1,2 +1,51 @@
-// genetica-mendeliana
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_genetica_mendeliana
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 100·p(mother)·p(father)
+pub fn recessive_offspring_percent(p_mother: f64, p_father: f64) -> f64 fails { Error } {
+    if p_mother < 0.0 || p_mother > 1.0 || p_father < 0.0 || p_father > 1.0 {
+        fail .Invalid
+    }
+    100.0 * p_mother * p_father
+}
+
+/// 100·(1−p(mother)·p(father))
+pub fn dominant_offspring_percent(p_mother: f64, p_father: f64) -> f64 fails { Error } {
+    if p_mother < 0.0 || p_mother > 1.0 || p_father < 0.0 || p_father > 1.0 {
+        fail .Invalid
+    }
+    100.0 * (1.0 - p_mother * p_father)
+}
+
+/// Σ(O−E)²/E (2 classes)
+pub fn chi_square_two(o1: f64, e1: f64, o2: f64, e2: f64) -> f64 fails { Error } {
+    if e1 <= 0.0 || e2 <= 0.0 {
+        fail .Invalid
+    }
+    (o1 - e1) * (o1 - e1) / e1 + (o2 - e2) * (o2 - e2) / e2
+}
+
+/// 100·recombinants/total
+pub fn recombination_percent(recombinants: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * recombinants / total
+}
+
+/// −50·ln(1−2r) cM (Haldane)
+pub fn haldane_map_distance_cm(r: f64) -> f64 fails { Error } {
+    if r < 0.0 || r >= 0.5 {
+        fail .Invalid
+    }
+    0.0 - 50.0 * std.f64.ln(1.0 - 2.0 * r)
+}
