@@ -1,7 +1,7 @@
 # base58
 
-Paquete Blood de criptografia y codificacion: base58. Diseno propio de concepto clasico o especificacion publica, inspirado en biblioteca estandar Python PSF cuando aplica; sin copiar codigo GPL ni AGPL. Licencia MIT.
-
-Ejemplo: importar lib.blood y llamar principal con entrada valida; casos en pruebas.md.
-
-Estado: sintaxis orientada a Blood 0.0.26, package.blood y lib.blood sin println, no compilado en esta cuenta por falta de binario Blood.
+Codificacion base58 real (alfabeto Bitcoin) sobre texto, con division
+grande por digitos: `codificar("hello world")` es
+`"StV1DL6CwTryKyV"` y los bytes cero iniciales se escriben `1`. Muse 6
+aporto el alfabeto y el indice; la casa completo la codificacion de
+cadena el 2026-12-30. Verificado en frio con Blood 0.0.26.
