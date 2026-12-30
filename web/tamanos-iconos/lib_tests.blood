@@ -1,0 +1,6 @@
+test "tamanos-iconos conocido" {
+assert tamanos_iconos.pixeles(24.0, 2.0) == 48.0
+}
+test "tamanos-iconos refuerzo casa" {
+assert tamanos_iconos.escala(16.0, 1.5) == 24.0
+}
