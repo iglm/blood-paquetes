@@ -1,0 +1,11 @@
+namespace base32
+test "base32 valores RFC 4648" {
+assert base32.codificar("") == ""
+assert base32.codificar("f") == "MY======"
+assert base32.codificar("fo") == "MZXQ===="
+assert base32.codificar("foo") == "MZXW6==="
+assert base32.codificar("foob") == "MZXW6YQ="
+assert base32.codificar("fooba") == "MZXW6YTB"
+assert base32.codificar("foobar") == "MZXW6YTBOI======"
+assert base32.simbolo(12) == "M"
+}
