@@ -1,2 +1,5 @@
-package "ciclo-biologico-agua"
-version "0.1.0"
+Package {
+    name: "biologia_ciclo_biologico_agua"
+    version: "0.1.0"
+    caps: []
+}
