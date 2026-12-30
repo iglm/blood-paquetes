@@ -1,0 +1,7 @@
+namespace crc8
+test "crc8 polinomio 7 valores conocidos" {
+assert crc8.crc_texto("") == 0
+assert crc8.crc_texto("A") == 192
+assert crc8.crc_texto("123456789") == 244
+assert crc8.polinomio() == 7
+}
