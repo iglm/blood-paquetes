@@ -1,0 +1,18 @@
+namespace red_webhooks
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_webhooks" {
+    assert close(webhook_delivery_percent(970.0, 1000.0)?, 97.0)
+    assert close(webhook_delivery_percent(3.0, 4.0)?, 75.0)
+    assert close(hmac_sha256_hex_len(), 64.0)
+    assert close(webhook_expected_attempts(0.8)?, 1.25)
+    assert close(webhook_expected_attempts(0.5)?, 2.0)
+    assert close(webhook_dead_letter_percent(3.0, 1000.0)?, 0.3)
+    assert close(webhook_dead_letter_percent(1.0, 8.0)?, 12.5)
+    assert close(webhook_payload_overhead_percent(200.0, 800.0)?, 20.0)
+    assert close(webhook_payload_overhead_percent(100.0, 100.0)?, 50.0)
+}
