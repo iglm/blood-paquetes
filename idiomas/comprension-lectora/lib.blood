@@ -1,0 +1,4 @@
+// comprension-lectora: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace comprension_lectora
+
+pub fn comprension_pct(respuestas_correctas: f64, preguntas: f64) -> f64 { respuestas_correctas / preguntas * 100.0 }
