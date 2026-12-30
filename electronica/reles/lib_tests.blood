@@ -1,0 +1,19 @@
+namespace electronica_reles
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_reles" {
+    assert close(relay_coil_amps(12.0, 400.0)?, 0.03)
+    assert close(relay_coil_amps(24.0, 800.0)?, 0.03)
+    assert close(relay_coil_power_w(12.0, 400.0)?, 0.36)
+    assert close(relay_coil_power_w(5.0, 125.0)?, 0.2)
+    assert close(relay_contact_load_percent(6.0, 10.0)?, 60.0)
+    assert close(relay_contact_load_percent(3.0, 16.0)?, 18.75)
+    assert close(relay_suppression_energy_j(0.5, 0.03)?, 0.000225)
+    assert close(relay_suppression_energy_j(1.0, 0.05)?, 0.0012500000000000002)
+    assert close(relay_operate_margin_percent(12.0, 9.0)?, 33.33333333333333)
+    assert close(relay_operate_margin_percent(24.0, 18.0)?, 33.33333333333333)
+}
