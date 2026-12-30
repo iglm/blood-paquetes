@@ -1,0 +1,19 @@
+namespace red_mime
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_mime" {
+    assert close(mime_base64_bytes(57.0)?, 78.0)
+    assert close(mime_base64_bytes(114.0)?, 156.0)
+    assert close(multipart_overhead_bytes(2.0, 20.0)?, 80.0)
+    assert close(multipart_overhead_bytes(1.0, 10.0)?, 34.0)
+    assert close(quoted_printable_worst_bytes(100.0)?, 300.0)
+    assert close(quoted_printable_worst_bytes(1.0)?, 3.0)
+    assert close(mime_overhead_percent(136.0, 100.0)?, 36.0)
+    assert close(mime_overhead_percent(200.0, 100.0)?, 100.0)
+    assert close(avg_part_bytes(1000.0, 4.0)?, 250.0)
+    assert close(avg_part_bytes(100.0, 3.0)?, 33.333333333333336)
+}
