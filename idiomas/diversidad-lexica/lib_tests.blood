@@ -1,0 +1,5 @@
+namespace diversidad_lexica
+
+test "caso 1" { assert diversidad_lexica(80.0, 100.0) == 0.8 }
+test "caso 2" { assert diversidad_lexica(50.0, 200.0) == 0.25 }
+test "caso 3" { assert diversidad_lexica(100.0, 100.0) == 1.0 }
