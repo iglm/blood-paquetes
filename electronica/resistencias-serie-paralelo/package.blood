@@ -1,5 +1,5 @@
 Package {
-    name: "resistencias_serie_paralelo"
+    name: "electronica_resistencias_serie_paralelo"
     version: "0.1.0"
     caps: []
 }
