@@ -1,0 +1,11 @@
+// potencia: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace potencia
+
+pub fn potencia(base: i64, exponente: u64) -> i64 {
+    let r: i64 = 1
+    for _ in 0..exponente {
+        r *= base
+    }
+    r
+}
