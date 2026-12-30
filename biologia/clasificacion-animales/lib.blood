@@ -1,2 +1,51 @@
-// clasificacion-animales
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_clasificacion_animales
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 100·endemic/total
+pub fn endemic_percent(endemic: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * endemic / total
+}
+
+/// species/genera
+pub fn species_per_genus(species: f64, genera: f64) -> f64 fails { Error } {
+    if genera <= 0.0 {
+        fail .Invalid
+    }
+    species / genera
+}
+
+/// 3.4·mass^0.75 (Kleiber)
+pub fn kleiber_bmr_w(mass_kg: f64) -> f64 fails { Error } {
+    if mass_kg <= 0.0 {
+        fail .Invalid
+    }
+    3.4 * std.f64.pow(mass_kg, 0.75)
+}
+
+/// 241·mass^−0.25
+pub fn heart_rate_bpm(mass_kg: f64) -> f64 fails { Error } {
+    if mass_kg <= 0.0 {
+        fail .Invalid
+    }
+    241.0 * std.f64.pow(mass_kg, 0.0 - 0.25)
+}
+
+/// 100·brain/body
+pub fn brain_body_percent(brain_g: f64, body_g: f64) -> f64 fails { Error } {
+    if body_g <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * brain_g / body_g
+}
