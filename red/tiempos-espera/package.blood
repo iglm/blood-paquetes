@@ -1,5 +1,5 @@
 Package {
-    name: "tiempos_espera"
+    name: "red_tiempos_espera"
     version: "0.1.0"
     caps: []
 }
