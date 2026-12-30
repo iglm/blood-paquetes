@@ -1,4 +1,53 @@
-// ip-cidr: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_ip_cidr
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// 2^(32-prefix)
+pub fn cidr_total_addresses(prefix: f64) -> f64 fails { Error } {
+    if prefix < 0.0 || prefix > 32.0 {
+        fail .Invalid
+    }
+    std.f64.pow(2.0, 32.0 - prefix)
+}
+
+/// 2^(32-prefix) - 2 (network and broadcast)
+pub fn cidr_usable_hosts(prefix: f64) -> f64 fails { Error } {
+    if prefix < 0.0 || prefix > 30.0 {
+        fail .Invalid
+    }
+    std.f64.pow(2.0, 32.0 - prefix) - 2.0
+}
+
+/// 2^(new - old)
+pub fn subnet_count(old_prefix: f64, new_prefix: f64) -> f64 fails { Error } {
+    if new_prefix < old_prefix || new_prefix > 32.0 || old_prefix < 0.0 {
+        fail .Invalid
+    }
+    std.f64.pow(2.0, new_prefix - old_prefix)
+}
+
+/// 100*usable/total %
+pub fn cidr_usable_percent(prefix: f64) -> f64 fails { Error } {
+    if prefix < 0.0 || prefix > 30.0 {
+        fail .Invalid
+    }
+    100.0 * (std.f64.pow(2.0, 32.0 - prefix) - 2.0) / std.f64.pow(2.0, 32.0 - prefix)
+}
+
+/// 32 - prefix host bits
+pub fn host_bits(prefix: f64) -> f64 fails { Error } {
+    if prefix < 0.0 || prefix > 32.0 {
+        fail .Invalid
+    }
+    32.0 - prefix
 }
