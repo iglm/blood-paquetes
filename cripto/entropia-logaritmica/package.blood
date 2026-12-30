@@ -1,0 +1,5 @@
+Package {
+name: "entropia_logaritmica"
+version: "0.1.0"
+caps: []
+}
