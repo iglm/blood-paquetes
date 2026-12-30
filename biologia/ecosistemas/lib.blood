@@ -1,2 +1,48 @@
-// ecosistemas
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_ecosistemas
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// GPP − autotrophic respiration
+pub fn net_primary_production(gpp: f64, autotrophic_respiration: f64) -> f64 {
+    gpp - autotrophic_respiration
+}
+
+/// 100·NPP/GPP
+pub fn npp_gpp_percent(npp: f64, gpp: f64) -> f64 fails { Error } {
+    if gpp <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * npp / gpp
+}
+
+/// M₀·exp(−k·years) (Olson)
+pub fn litter_mass_remaining(m0: f64, k_year: f64, years: f64) -> f64 fails { Error } {
+    if k_year < 0.0 || years < 0.0 {
+        fail .Invalid
+    }
+    m0 * std.f64.exp(0.0 - k_year * years)
+}
+
+/// ln2/k
+pub fn litter_half_life_years(k_year: f64) -> f64 fails { Error } {
+    if k_year <= 0.0 {
+        fail .Invalid
+    }
+    0.6931471805599453 / k_year
+}
+
+/// NPP/standing biomass
+pub fn standing_crop_turnover(npp: f64, biomass: f64) -> f64 fails { Error } {
+    if biomass <= 0.0 {
+        fail .Invalid
+    }
+    npp / biomass
+}
