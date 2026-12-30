@@ -1,0 +1,7 @@
+namespace minimo_vector
+
+test "casos conocidos minimo-vector" {
+    assert minimo_vector([3, 9, 4]) == 3
+    assert minimo_vector([-5, -1, -9]) == -9
+    assert minimo_vector([7]) == 7
+}
