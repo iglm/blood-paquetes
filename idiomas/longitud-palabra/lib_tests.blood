@@ -1,0 +1,5 @@
+namespace longitud_palabra
+
+test "caso 1" { assert longitud_media_palabra(500.0, 100.0) == 5.0 }
+test "caso 2" { assert longitud_media_palabra(450.0, 100.0) == 4.5 }
+test "caso 3" { assert longitud_media_palabra(600.0, 100.0) == 6.0 }
