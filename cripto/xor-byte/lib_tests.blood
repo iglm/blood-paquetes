@@ -1,0 +1,5 @@
+namespace xor_byte
+
+test "5 xor 3 es 6" { assert mezclar(5, 3) == 6 }
+test "255 xor 15 es 240" { assert mezclar(255, 15) == 240 }
+test "xor consigo mismo es 0" { assert mezclar(42, 42) == 0 }
