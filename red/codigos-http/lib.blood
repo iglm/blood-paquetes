@@ -1,4 +1,53 @@
-// codigos-http: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_codigos_http
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// floor(code/100) (1 to 5)
+pub fn status_class(code: f64) -> f64 fails { Error } {
+    if code < 100.0 || code > 599.0 {
+        fail .Invalid
+    }
+    std.f64.floor(code / 100.0)
+}
+
+/// 100*2xx/total %
+pub fn success_percent(ok: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 || ok < 0.0 || ok > total {
+        fail .Invalid
+    }
+    100.0 * ok / total
+}
+
+/// 100*(4xx+5xx)/total %
+pub fn error_percent(client_errors: f64, server_errors: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 || client_errors < 0.0 || server_errors < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (client_errors + server_errors) / total
+}
+
+/// 100*5xx/total %
+pub fn server_error_percent(server_errors: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 || server_errors < 0.0 {
+        fail .Invalid
+    }
+    100.0 * server_errors / total
+}
+
+/// 100*retryable (408, 429, 5xx)/total %
+pub fn retryable_percent(retryable: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 || retryable < 0.0 {
+        fail .Invalid
+    }
+    100.0 * retryable / total
 }
