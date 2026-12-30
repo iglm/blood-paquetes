@@ -1,5 +1,5 @@
 Package {
-    name: "seguridad_electrica"
+    name: "electronica_seguridad_electrica"
     version: "0.1.0"
     caps: []
 }
