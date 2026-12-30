@@ -1,2 +1,5 @@
-package "ciclo-nitrogeno"
-version "0.1.0"
+Package {
+    name: "biologia_ciclo_nitrogeno"
+    version: "0.1.0"
+    caps: []
+}
