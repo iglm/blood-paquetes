@@ -1,0 +1,5 @@
+namespace repeticion_palabras
+
+test "caso 1" { assert tasa_repeticion(20.0, 100.0) == 20.0 }
+test "caso 2" { assert tasa_repeticion(5.0, 200.0) == 2.5 }
+test "caso 3" { assert tasa_repeticion(0.0, 100.0) == 0.0 }
