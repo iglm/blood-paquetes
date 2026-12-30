@@ -1,0 +1,2 @@
+namespace xor_byte
+pub fn mezclar(a: i64, b: i64) -> i64 { a ^ b }
