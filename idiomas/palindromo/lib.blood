@@ -1,0 +1,20 @@
+// palindromo: procesa texto str de verdad recorriendo bytes UTF-8.
+namespace palindromo
+
+priv fn es_vocal(b: u8) -> bool {
+    b == 97 || b == 101 || b == 105 || b == 111 || b == 117 || b == 65 || b == 69 || b == 73 || b == 79 || b == 85
+}
+priv fn es_letra(b: u8) -> bool {
+    (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+}
+
+pub fn es_palindromo(texto: str) -> u64 {
+    let n: u64 = texto.len()
+    let ok: u64 = 1
+    for i in 0..n / 2 {
+        if texto.byte(i) != texto.byte(n - 1 - i) {
+            ok = 0
+        }
+    }
+    ok
+}
