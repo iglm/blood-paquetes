@@ -1,0 +1,5 @@
+Package {
+name: "r-readr"
+version: "0.1.0"
+caps: []
+}
