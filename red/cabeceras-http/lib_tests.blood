@@ -1,0 +1,19 @@
+namespace red_cabeceras_http
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_cabeceras_http" {
+    assert close(header_line_bytes(4.0, 9.0)?, 17.0)
+    assert close(header_line_bytes(12.0, 30.0)?, 46.0)
+    assert close(headers_block_bytes(200.0, 8.0)?, 202.0)
+    assert close(headers_block_bytes(57.0, 3.0)?, 59.0)
+    assert close(avg_header_bytes(240.0, 8.0)?, 30.0)
+    assert close(avg_header_bytes(100.0, 3.0)?, 33.333333333333336)
+    assert close(headers_overhead_percent(200.0, 800.0)?, 20.0)
+    assert close(headers_overhead_percent(500.0, 500.0)?, 50.0)
+    assert close(hpack_saving_percent(50.0, 1.0)?, 98.0)
+    assert close(hpack_saving_percent(30.0, 10.0)?, 66.66666666666667)
+}
