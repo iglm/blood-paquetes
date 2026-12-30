@@ -1,7 +1,25 @@
-# cache-http
+# red_cache_http — Caché HTTP
 
-Paquete Blood de red y protocolos: cache-http. Diseño propio inspirado en conceptos de la biblioteca estándar de Python, licencia PSF, y especificaciones públicas; sin copiar código GPL ni AGPL. Licencia de este paquete: MIT.
+## Propósito
+Edad y frescura de caché HTTP (RFC 9111): edad aparente, corregida, actual, aciertos y TTL restante. Código original de la casa; fórmulas estándar del dominio citadas en cada función, sin copiar código de ninguna fuente.
 
-Ejemplo: importar lib.blood y llamar la función principal con entrada válida; casos en pruebas.md.
+## Funciones
+- `apparent_age(response_time, date_value)` — max(0, tiempo de respuesta − fecha)
+- `corrected_initial_age(apparent, age_value, response_delay)` — max(aparente, Age + retardo de respuesta)
+- `current_age(corrected_initial, now, response_time)` — inicial corregida + tiempo residente
+- `cache_hit_percent(hits, misses)` — 100·aciertos/(aciertos + fallos) %
+- `ttl_remaining_percent(max_age, age)` — 100·max(0, max-age − edad)/max-age %
 
-Estado: sintaxis orientada a Blood 0.0.26 con package.blood y lib.blood, sin println, no compilado en esta cuenta por no tener binario Blood.
+## Ejemplo
+`red_cache_http.apparent_age(100.0, 90.0)` = 10, verificado en `lib_tests.blood` con valores conocidos.
+
+## Uso
+```sh
+blood check
+blood test
+blood lint
+```
+Probado con Blood 0.0.26 (prealfa); sin dependencias y sin capacidades de anfitrión (`caps: []`). Entradas fuera de dominio devuelven `Error.Invalid`.
+
+## Estado
+Reparación de la categoría red de `iglm/blood-paquetes` (antes plantilla identidad), producida por Muse 8 el 2026-12-30, verificada en frío e integrada por Muse 1 el 2026-12-30, único que sube a GitHub. Licencia del código propio: MIT (LICENSE del repositorio).
