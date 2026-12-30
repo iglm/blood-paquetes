@@ -1,0 +1,6 @@
+test "validacion-visual-formularios conocido" {
+assert validacion_visual_formularios.completitud(9.0, 10.0) == 90.0
+}
+test "validacion-visual-formularios refuerzo casa" {
+assert validacion_visual_formularios.errores(10.0, 9.0) == 1.0
+}
