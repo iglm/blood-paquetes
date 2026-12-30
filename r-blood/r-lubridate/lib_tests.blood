@@ -1,0 +1,33 @@
+// Valores de calendario calculados a mano: 2024 bisiesto, 2025 no, 1900 no
+// (divisible por 100), 2000 sí (divisible por 400).
+// 1970-01-01 fue jueves; dia_semana(0) = 4 con domingo 0.
+// Floración día 0 más 210 días a cosecha = día 210.
+namespace r_lubridate
+
+test "bisiesto" { assert es_bisiesto(2024.0) == 1.0 }
+test "no bisiesto" { assert es_bisiesto(2025.0) == 0.0 }
+test "1900 no bisiesto" { assert es_bisiesto(1900.0) == 0.0 }
+test "2000 bisiesto" { assert es_bisiesto(2000.0) == 1.0 }
+test "dias anio bisiesto" { assert dias_anio(2024.0) == 366.0 }
+test "dias anio normal" { assert dias_anio(2025.0) == 365.0 }
+test "febrero bisiesto" { assert dias_mes(2024.0, 2.0) == 29.0 }
+test "febrero normal" { assert dias_mes(2025.0, 2.0) == 28.0 }
+test "abril 30" { assert dias_mes(2025.0, 4.0) == 30.0 }
+test "enero 31" { assert dias_mes(2025.0, 1.0) == 31.0 }
+test "dias entre" { assert dias_entre(100.0, 310.0) == 210.0 }
+test "sumar dias" { assert sumar_dias(100.0, 210.0) == 310.0 }
+test "cosecha" { assert fecha_cosecha(0.0, 210.0) == 210.0 }
+test "dia semana epoca" { assert dia_semana(0.0) == 4.0 }
+test "dia semana domingo" { assert dia_semana(3.0) == 0.0 }
+test "diferencia meses" { assert diferencia_meses(2025.0, 3.0, 2026.0, 5.0) == 14.0 }
+test "sumar meses total" { assert sumar_meses_total_meses(2025.0, 11.0, 3.0) == 24313.0 }
+test "anio desde total" { assert anio_desde_total_meses(24313.0) == 2026.0 }
+test "mes desde total" { assert mes_desde_total_meses(24313.0) == 2.0 }
+test "dia del anio" { assert dia_del_anio(2025.0, 3.0, 1.0) == 60.0 }
+test "dia del anio bisiesto" { assert dia_del_anio(2024.0, 12.0, 31.0) == 366.0 }
+test "trimestre mayo" { assert trimestre(5.0) == 2.0 }
+test "trimestre cuarto" { assert trimestre(11.0) == 4.0 }
+test "semestre junio" { assert semestre(6.0) == 1.0 }
+test "semestre segundo" { assert semestre(7.0) == 2.0 }
+test "dias restantes" { assert dias_restantes_anio(2025.0, 12.0, 31.0) == 0.0 }
+test "semanas entre" { assert semanas_entre(0.0, 210.0) == 30.0 }
