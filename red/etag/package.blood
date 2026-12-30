@@ -1,5 +1,5 @@
 Package {
-    name: "etag"
+    name: "red_etag"
     version: "0.1.0"
     caps: []
 }
