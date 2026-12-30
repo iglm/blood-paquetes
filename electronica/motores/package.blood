@@ -1,5 +1,5 @@
 Package {
-    name: "motores"
+    name: "electronica_motores"
     version: "0.1.0"
     caps: []
 }
