@@ -1,0 +1,5 @@
+Package {
+    name: "suma_digitos"
+    version: "0.1.0"
+    caps: []
+}
