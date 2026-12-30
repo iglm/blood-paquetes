@@ -1,0 +1,5 @@
+namespace sustitucion_atbash
+
+test "A va a Z" { assert sustituir(65.0) == 90.0 }
+test "Z va a A" { assert sustituir(90.0) == 65.0 }
+test "M va a N" { assert sustituir(77.0) == 78.0 }
