@@ -1,0 +1,28 @@
+// CRC-8 real, polinomio 0x07, inicial 0, sin reflexion ni xor final:
+// el chequeo de "123456789" es 0xF4. Muse 6 declaro el polinomio; la
+// casa completo el paso bit a bit el 2026-12-30 porque su paso
+// anterior se reducia a xor truncado.
+// Real CRC-8, polynomial 0x07, init 0, no reflection or final xor:
+// the check value of "123456789" is 0xF4. Muse 6 declared the
+// polynomial; the house completed the bit-by-bit step on 2026-12-30
+// because the previous step reduced to truncated xor.
+namespace crc8
+pub fn polinomio() -> u64 { 7 }
+pub fn paso(crc: u64, byte: u64) -> u64 {
+    let c: u64 = (crc ^ byte) & 255;
+    for i in 0..8 {
+        if c & 128 != 0 {
+            c = ((c << 1) ^ 7) & 255;
+        } else {
+            c = (c << 1) & 255;
+        }
+    }
+    c
+}
+pub fn crc_texto(s: str) -> u64 {
+    let c: u64 = 0;
+    for i in 0..s.len {
+        c = paso(c, s.byte(i).to_u64());
+    }
+    c
+}
