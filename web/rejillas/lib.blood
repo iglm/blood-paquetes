@@ -1,2 +1,2 @@
-// rejillas
-fn principal(entrada: String) -> String { entrada }
+namespace rejillas
+fn ancho_columna(total: f64, columnas: f64, hueco: f64) -> f64 { (total - hueco * (columnas - 1.0)) / columnas }
