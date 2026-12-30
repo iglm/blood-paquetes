@@ -1,2 +1,48 @@
-// respiracion
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_respiracion
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// VCO₂/VO₂
+pub fn respiratory_quotient(co2_ml_min: f64, o2_ml_min: f64) -> f64 fails { Error } {
+    if o2_ml_min <= 0.0 {
+        fail .Invalid
+    }
+    co2_ml_min / o2_ml_min
+}
+
+/// output·10·(CaO₂−CvO₂) (Fick)
+pub fn fick_vo2_ml_min(cardiac_output_l_min: f64, arterial_o2: f64, venous_o2: f64) -> f64 {
+    cardiac_output_l_min * 10.0 * (arterial_o2 - venous_o2)
+}
+
+/// (tidal − dead space)·rate
+pub fn alveolar_ventilation(tidal_ml: f64, dead_space_ml: f64, rate_min: f64) -> f64 fails { Error } {
+    if rate_min < 0.0 {
+        fail .Invalid
+    }
+    (tidal_ml - dead_space_ml) * rate_min
+}
+
+/// tidal·rate
+pub fn minute_ventilation(tidal_ml: f64, rate_min: f64) -> f64 fails { Error } {
+    if rate_min < 0.0 {
+        fail .Invalid
+    }
+    tidal_ml * rate_min
+}
+
+/// (PaCO₂−PeCO₂)/PaCO₂ (Bohr)
+pub fn bohr_dead_space_fraction(paco2: f64, peco2: f64) -> f64 fails { Error } {
+    if paco2 <= 0.0 {
+        fail .Invalid
+    }
+    (paco2 - peco2) / paco2
+}
