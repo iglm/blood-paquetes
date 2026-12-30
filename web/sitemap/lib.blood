@@ -1,2 +1,3 @@
-// sitemap
-fn principal(entrada: String) -> String { entrada }
+namespace sitemap
+fn archivos(urls: f64) -> f64 { (urls / 50000.0).ceil() }
+fn urls_por_archivo(urls: f64) -> f64 { urls / (urls / 50000.0).ceil() }
