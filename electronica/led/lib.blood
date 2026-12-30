@@ -1,2 +1,52 @@
-// led
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_led
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// (Vs-Vf)/I ohm
+pub fn led_series_resistor_ohm(supply_v: f64, forward_v: f64, amps: f64) -> f64 fails { Error } {
+    if amps <= 0.0 || supply_v <= forward_v {
+        fail .Invalid
+    }
+    (supply_v - forward_v) / amps
+}
+
+/// (Vs-Vf)*I W
+pub fn led_resistor_power_w(supply_v: f64, forward_v: f64, amps: f64) -> f64 fails { Error } {
+    if amps < 0.0 || supply_v < forward_v {
+        fail .Invalid
+    }
+    (supply_v - forward_v) * amps
+}
+
+/// lm/W efficacy
+pub fn led_efficacy_lm_w(lumens: f64, watts: f64) -> f64 fails { Error } {
+    if lumens < 0.0 || watts <= 0.0 {
+        fail .Invalid
+    }
+    lumens / watts
+}
+
+/// floor((Vs-margin)/Vf) LEDs in series
+pub fn led_max_series(supply_v: f64, forward_v: f64, margin_v: f64) -> f64 fails { Error } {
+    if forward_v <= 0.0 || supply_v <= margin_v {
+        fail .Invalid
+    }
+    std.f64.floor((supply_v - margin_v) / forward_v)
+}
+
+/// Ipeak*duty average A
+pub fn led_pwm_avg_amps(peak_amps: f64, duty: f64) -> f64 fails { Error } {
+    if peak_amps < 0.0 || duty < 0.0 || duty > 1.0 {
+        fail .Invalid
+    }
+    peak_amps * duty
+}
