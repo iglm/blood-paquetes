@@ -1,2 +1,3 @@
-// robots
-fn principal(entrada: String) -> String { entrada }
+namespace robots
+fn permitidas(total: i64, bloqueadas: i64) -> i64 { total - bloqueadas }
+fn tasa_permitida(permitidas: f64, total: f64) -> f64 { permitidas / total * 100.0 }
