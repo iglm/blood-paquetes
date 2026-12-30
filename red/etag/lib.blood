@@ -1,4 +1,53 @@
-// etag: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_etag
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// tag + quotes + W/ if weak
+pub fn etag_header_bytes(tag_len: f64, weak: f64) -> f64 fails { Error } {
+    if tag_len <= 0.0 || weak < 0.0 || weak > 1.0 {
+        fail .Invalid
+    }
+    tag_len + 2.0 + weak * 2.0
+}
+
+/// 100*(full - 304)/full %
+pub fn revalidation_saving_percent(full_bytes: f64, not_modified_bytes: f64) -> f64 fails { Error } {
+    if full_bytes <= 0.0 || not_modified_bytes < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (full_bytes - not_modified_bytes) / full_bytes
+}
+
+/// requests*(full - 304)
+pub fn bandwidth_saved_bytes(requests: f64, full_bytes: f64, not_modified_bytes: f64) -> f64 fails { Error } {
+    if requests < 0.0 || full_bytes < not_modified_bytes {
+        fail .Invalid
+    }
+    requests * (full_bytes - not_modified_bytes)
+}
+
+/// hex chars*4 bits
+pub fn etag_entropy_bits(hex_chars: f64) -> f64 fails { Error } {
+    if hex_chars < 0.0 {
+        fail .Invalid
+    }
+    hex_chars * 4.0
+}
+
+/// 100*304/total %
+pub fn not_modified_percent(not_modified: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 || not_modified < 0.0 || not_modified > total {
+        fail .Invalid
+    }
+    100.0 * not_modified / total
 }
