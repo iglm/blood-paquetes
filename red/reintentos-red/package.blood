@@ -1,5 +1,5 @@
 Package {
-    name: "reintentos_red"
+    name: "red_reintentos_red"
     version: "0.1.0"
     caps: []
 }
