@@ -1,0 +1,19 @@
+namespace electronica_seguridad_electrica
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_seguridad_electrica" {
+    assert close(body_current_ma(120.0, 1000.0)?, 120.0)
+    assert close(body_current_ma(230.0, 2000.0)?, 115.0)
+    assert close(touch_voltage_v(10.0, 5.0)?, 50.0)
+    assert close(touch_voltage_v(20.0, 2.5)?, 50.0)
+    assert close(earth_fault_amps(120.0, 1.0, 5.0)?, 20.0)
+    assert close(earth_fault_amps(230.0, 0.5, 10.0)?, 21.904761904761905)
+    assert close(let_through_i2t(100.0, 0.02)?, 200.0)
+    assert close(let_through_i2t(50.0, 0.1)?, 250.0)
+    assert close(rcd_threshold_percent(15.0)?, 50.0)
+    assert close(rcd_threshold_percent(30.0)?, 100.0)
+}
