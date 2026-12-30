@@ -1,0 +1,13 @@
+// maximo-vector: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace maximo_vector
+
+pub fn maximo_vector(vec: [i64]) -> i64 {
+    let m: i64 = vec[0]
+    for i in 1..vec.len() {
+        if vec[i] > m {
+            m = vec[i]
+        }
+    }
+    m
+}
