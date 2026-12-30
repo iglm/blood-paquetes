@@ -1,0 +1,418 @@
+namespace r_data_table
+
+// Educational subset inspired by the R data.table idiom
+// (DT[i, j, by], shift, frank, dcast-style pivoting). Original
+// house reimplementation from the operation definitions; no R or
+// data.table code is copied. R is GPL-licensed and data.table is
+// MPL-2.0; both are cited only as method and naming reference.
+// A table here is two parallel vectors: text keys and numeric
+// values, one entry per row. Groups keep order of first
+// appearance, as data.table by= does (keyby= would sort).
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+pub struct Table {
+    pub keys: Vec<str>
+    pub values: Vec<f64>
+}
+
+pub struct Pivot {
+    pub rows: Vec<str>
+    pub cols: Vec<str>
+    pub cells: Vec<Vec<f64>>
+}
+
+priv fn check_pair(keys: [str], values: [f64]) -> bool fails { Error } {
+    if keys.len() != values.len() {
+        fail .LengthMismatch
+    }
+    true
+}
+
+priv fn index_of(keys: [str], key: str) -> i64 {
+    for i in 0..keys.len() {
+        if keys[i] == key {
+            return i.to_i64()
+        }
+    }
+    0 - 1
+}
+
+/// Distinct keys in order of first appearance, R unique().
+pub fn dt_unique_keys(keys: [str]) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..keys.len() {
+        if index_of(out, keys[i]) < 0 {
+            out.push(keys[i].clone())
+        }
+    }
+    out
+}
+
+priv fn group_indices(keys: [str], values: [f64]) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let groups: Vec<str> = dt_unique_keys(keys)
+    let counts: Vec<f64> = []
+    for g in 0..groups.len() {
+        counts.push(0.0)
+    }
+    for i in 0..keys.len() {
+        let g: i64 = index_of(groups, keys[i])
+        counts[g.to_u64()] += 1.0
+    }
+    Table { keys: groups, values: counts }
+}
+
+/// Rows per group, data.table DT[, .N, by = key].
+pub fn dt_group_count(keys: [str], values: [f64]) -> Table fails { Error } {
+    group_indices(keys, values)?
+}
+
+/// Sum per group, DT[, sum(v), by = key].
+pub fn dt_group_sum(keys: [str], values: [f64]) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let groups: Vec<str> = dt_unique_keys(keys)
+    let sums: Vec<f64> = []
+    for g in 0..groups.len() {
+        sums.push(0.0)
+    }
+    for i in 0..keys.len() {
+        let g: i64 = index_of(groups, keys[i])
+        sums[g.to_u64()] += values[i]
+    }
+    Table { keys: groups, values: sums }
+}
+
+/// Mean per group, DT[, mean(v), by = key].
+pub fn dt_group_mean(keys: [str], values: [f64]) -> Table fails { Error } {
+    let sums: Table = dt_group_sum(keys, values)?
+    let counts: Table = dt_group_count(keys, values)?
+    let means: Vec<f64> = []
+    for g in 0..sums.keys.len() {
+        means.push(sums.values[g] / counts.values[g])
+    }
+    Table { keys: sums.keys, values: means }
+}
+
+/// Minimum per group, DT[, min(v), by = key].
+pub fn dt_group_min(keys: [str], values: [f64]) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let groups: Vec<str> = dt_unique_keys(keys)
+    let best: Vec<f64> = []
+    for g in 0..groups.len() {
+        best.push(0.0)
+    }
+    let seen: Vec<bool> = []
+    for g in 0..groups.len() {
+        seen.push(false)
+    }
+    for i in 0..keys.len() {
+        let g: u64 = index_of(groups, keys[i]).to_u64()
+        if seen[g] == false || values[i] < best[g] {
+            best[g] = values[i]
+            seen[g] = true
+        }
+    }
+    Table { keys: groups, values: best }
+}
+
+/// Maximum per group, DT[, max(v), by = key].
+pub fn dt_group_max(keys: [str], values: [f64]) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let groups: Vec<str> = dt_unique_keys(keys)
+    let best: Vec<f64> = []
+    for g in 0..groups.len() {
+        best.push(0.0)
+    }
+    let seen: Vec<bool> = []
+    for g in 0..groups.len() {
+        seen.push(false)
+    }
+    for i in 0..keys.len() {
+        let g: u64 = index_of(groups, keys[i]).to_u64()
+        if seen[g] == false || values[i] > best[g] {
+            best[g] = values[i]
+            seen[g] = true
+        }
+    }
+    Table { keys: groups, values: best }
+}
+
+/// Sample standard deviation per group (n - 1), DT[, sd(v), by].
+/// Declared difference: a one-row group yields 0.0 here, where R
+/// yields NA, because this subset has no NA.
+pub fn dt_group_sd(keys: [str], values: [f64]) -> Table fails { Error } {
+    let means: Table = dt_group_mean(keys, values)?
+    let counts: Table = dt_group_count(keys, values)?
+    let ss: Vec<f64> = []
+    for g in 0..means.keys.len() {
+        ss.push(0.0)
+    }
+    for i in 0..keys.len() {
+        let g: u64 = index_of(means.keys, keys[i]).to_u64()
+        let d: f64 = values[i] - means.values[g]
+        ss[g] += d * d
+    }
+    let out: Vec<f64> = []
+    for g in 0..means.keys.len() {
+        if counts.values[g] < 2.0 {
+            out.push(0.0)
+        } else {
+            out.push(std.f64.sqrt(ss[g] / (counts.values[g] - 1.0)))
+        }
+    }
+    Table { keys: means.keys, values: out }
+}
+
+/// Median per group, DT[, median(v), by = key].
+pub fn dt_group_median(keys: [str], values: [f64]) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let groups: Vec<str> = dt_unique_keys(keys)
+    let out: Vec<f64> = []
+    for g in 0..groups.len() {
+        let members: Vec<f64> = []
+        for i in 0..keys.len() {
+            if keys[i] == groups[g] {
+                members.push(values[i])
+            }
+        }
+        for a in 1..members.len() {
+            let key: f64 = members[a]
+            let b: u64 = a
+            while b > 0 {
+                if members[b - 1] <= key {
+                    break
+                }
+                members[b] = members[b - 1]
+                b -= 1
+            }
+            members[b] = key
+        }
+        let n: u64 = members.len()
+        if n % 2 == 1 {
+            out.push(members[n / 2])
+        } else {
+            out.push((members[n / 2 - 1] + members[n / 2]) / 2.0)
+        }
+    }
+    Table { keys: groups, values: out }
+}
+
+/// Rows whose value exceeds a threshold, DT[v > x].
+pub fn dt_filter_gt(keys: [str], values: [f64], threshold: f64) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let out_keys: Vec<str> = []
+    let out_values: Vec<f64> = []
+    for i in 0..keys.len() {
+        if values[i] > threshold {
+            out_keys.push(keys[i].clone())
+            out_values.push(values[i])
+        }
+    }
+    Table { keys: out_keys, values: out_values }
+}
+
+/// Rows of one key only, DT[key == "x"].
+pub fn dt_filter_key(keys: [str], values: [f64], key: str) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let out_keys: Vec<str> = []
+    let out_values: Vec<f64> = []
+    for i in 0..keys.len() {
+        if keys[i] == key {
+            out_keys.push(keys[i].clone())
+            out_values.push(values[i])
+        }
+    }
+    Table { keys: out_keys, values: out_values }
+}
+
+/// Stable order by value, setorder(DT, v) or setorder(DT, -v).
+pub fn dt_order_by_value(keys: [str], values: [f64], descending: bool) -> Table fails { Error } {
+    check_pair(keys, values)?
+    let out_keys: Vec<str> = []
+    let out_values: Vec<f64> = []
+    for i in 0..keys.len() {
+        out_keys.push(keys[i].clone())
+        out_values.push(values[i])
+    }
+    for a in 1..out_values.len() {
+        let key_v: f64 = out_values[a]
+        let key_k: str = out_keys[a].clone()
+        let b: u64 = a
+        while b > 0 {
+            let before: bool = if descending { out_values[b - 1] < key_v } else { out_values[b - 1] > key_v }
+            if before == false {
+                break
+            }
+            out_values[b] = out_values[b - 1]
+            out_keys[b] = out_keys[b - 1].clone()
+            b -= 1
+        }
+        out_values[b] = key_v
+        out_keys[b] = key_k
+    }
+    Table { keys: out_keys, values: out_values }
+}
+
+/// First n rows after ordering by value descending, head after
+/// setorder(DT, -v). n above the row count returns every row.
+pub fn dt_top_n(keys: [str], values: [f64], n: u64) -> Table fails { Error } {
+    let ordered: Table = dt_order_by_value(keys, values, true)?
+    let take: u64 = if n < ordered.keys.len() { n } else { ordered.keys.len() }
+    let out_keys: Vec<str> = []
+    let out_values: Vec<f64> = []
+    for i in 0..take {
+        out_keys.push(ordered.keys[i].clone())
+        out_values.push(ordered.values[i])
+    }
+    Table { keys: out_keys, values: out_values }
+}
+
+/// Running sum inside each group, aligned with the input rows,
+/// DT[, cumsum(v), by = key].
+pub fn dt_cumsum_by_group(keys: [str], values: [f64]) -> Vec<f64> fails { Error } {
+    check_pair(keys, values)?
+    let groups: Vec<str> = dt_unique_keys(keys)
+    let running: Vec<f64> = []
+    for g in 0..groups.len() {
+        running.push(0.0)
+    }
+    let out: Vec<f64> = []
+    for i in 0..keys.len() {
+        let g: u64 = index_of(groups, keys[i]).to_u64()
+        running[g] += values[i]
+        out.push(running[g])
+    }
+    out
+}
+
+/// Lag by one row with a declared fill, shift(v, fill = fill).
+/// Declared difference: data.table fills with NA by default;
+/// here the fill is an explicit argument.
+pub fn dt_shift(values: [f64], fill: f64) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..values.len() {
+        if i == 0 {
+            out.push(fill)
+        } else {
+            out.push(values[i - 1])
+        }
+    }
+    out
+}
+
+/// First differences, v - shift(v); length n - 1, as R diff().
+pub fn dt_diff(values: [f64]) -> Vec<f64> fails { Error } {
+    if values.len() < 2 {
+        fail .TooFew
+    }
+    let out: Vec<f64> = []
+    for i in 1..values.len() {
+        out.push(values[i] - values[i - 1])
+    }
+    out
+}
+
+/// Rolling mean over a trailing window, frollmean(v, window).
+/// Only complete windows are returned: length n - window + 1.
+pub fn dt_rolling_mean(values: [f64], window: u64) -> Vec<f64> fails { Error } {
+    if window == 0 || window > values.len() {
+        fail .Invalid
+    }
+    let out: Vec<f64> = []
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total += values[i]
+        if i >= window {
+            total -= values[i - window]
+        }
+        if i + 1 >= window {
+            out.push(total / window.to_f64())
+        }
+    }
+    out
+}
+
+/// Each value as a percentage of the total, 100 * v / sum(v).
+pub fn dt_share_of_total(values: [f64]) -> Vec<f64> fails { Error } {
+    if values.len() == 0 {
+        fail .TooFew
+    }
+    let total: f64 = 0.0
+    for i in 0..values.len() {
+        total += values[i]
+    }
+    if total == 0.0 {
+        fail .Invalid
+    }
+    let out: Vec<f64> = []
+    for i in 0..values.len() {
+        out.push(100.0 * values[i] / total)
+    }
+    out
+}
+
+/// Descending ranks with average ties, frank(-v) with the R
+/// default ties.method = "average". Largest value ranks 1.
+pub fn dt_rank_desc(values: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = []
+    for i in 0..values.len() {
+        let greater: f64 = 0.0
+        let tied: f64 = 0.0
+        for j in 0..values.len() {
+            if values[j] > values[i] {
+                greater += 1.0
+            } else if j != i && values[j] == values[i] {
+                tied += 1.0
+            }
+        }
+        out.push(greater + 1.0 + tied / 2.0)
+    }
+    out
+}
+
+/// Left join of summed right values onto left keys, in the
+/// spirit of DT[right, on = "key"] aggregated first. A left key
+/// absent on the right receives the declared fill instead of NA.
+pub fn dt_left_join_sum(left_keys: [str], right_keys: [str], right_values: [f64], fill: f64) -> Vec<f64> fails { Error } {
+    let sums: Table = dt_group_sum(right_keys, right_values)?
+    let out: Vec<f64> = []
+    for i in 0..left_keys.len() {
+        let g: i64 = index_of(sums.keys, left_keys[i])
+        if g < 0 {
+            out.push(fill)
+        } else {
+            out.push(sums.values[g.to_u64()])
+        }
+    }
+    out
+}
+
+/// Sum pivot, dcast(DT, row ~ col, value.var = "v", fun = sum).
+/// Absent row/column combinations are 0.0, declared, where
+/// dcast would put NA without a fill argument.
+pub fn dt_pivot_sum(row_keys: [str], col_keys: [str], values: [f64]) -> Pivot fails { Error } {
+    check_pair(row_keys, values)?
+    check_pair(col_keys, values)?
+    let rows: Vec<str> = dt_unique_keys(row_keys)
+    let cols: Vec<str> = dt_unique_keys(col_keys)
+    let cells: Vec<Vec<f64>> = []
+    for r in 0..rows.len() {
+        let row: Vec<f64> = []
+        for c in 0..cols.len() {
+            row.push(0.0)
+        }
+        cells.push(row)
+    }
+    for i in 0..values.len() {
+        let r: u64 = index_of(rows, row_keys[i]).to_u64()
+        let c: u64 = index_of(cols, col_keys[i]).to_u64()
+        cells[r][c] += values[i]
+    }
+    Pivot { rows: rows, cols: cols, cells: cells }
+}
