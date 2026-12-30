@@ -1,5 +1,5 @@
 Package {
-    name: "accesibilidad_aria"
-    version: "0.1.0"
-    caps: []
+name: "accesibilidad-aria"
+version: "0.1.0"
+caps: []
 }
