@@ -1,0 +1,6 @@
+test "accesibilidad-aria conocido" {
+assert accesibilidad_aria.area_objetivo(24.0, 24.0) == 576.0
+}
+test "accesibilidad-aria refuerzo casa" {
+assert accesibilidad_aria.cumple_minimo(24.0, 24.0) == 1.0
+}
