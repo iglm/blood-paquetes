@@ -1,0 +1,19 @@
+namespace red_tiempos_espera
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_tiempos_espera" {
+    assert close(srtt_update(100.0, 180.0)?, 110.0)
+    assert close(srtt_update(200.0, 200.0)?, 200.0)
+    assert close(rttvar_update(20.0, 100.0, 180.0)?, 35.0)
+    assert close(rttvar_update(20.0, 100.0, 100.0)?, 15.0)
+    assert close(rto(110.0, 35.0)?, 250.0)
+    assert close(rto(200.0, 0.0)?, 200.0)
+    assert close(deadline_remaining(1000.0, 250.0)?, 750.0)
+    assert close(deadline_remaining(1000.0, 1500.0)?, 0.0)
+    assert close(exponential_timeout_probability(300.0, 100.0)?, 0.049787068367863944)
+    assert close(exponential_timeout_probability(100.0, 100.0)?, 0.36787944117144233)
+}
