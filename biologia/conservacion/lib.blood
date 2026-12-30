@@ -1,2 +1,51 @@
-// conservacion
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_conservacion
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// (N₁/N₀)^(1/years) − 1
+pub fn population_growth_rate(n0: f64, n1: f64, years: f64) -> f64 fails { Error } {
+    if n0 <= 0.0 || n1 < 0.0 || years <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.pow(n1 / n0, 1.0 / years) - 1.0
+}
+
+/// 4·Nm·Nf/(Nm+Nf)
+pub fn effective_population_size(males: f64, females: f64) -> f64 fails { Error } {
+    if males + females <= 0.0 {
+        fail .Invalid
+    }
+    4.0 * males * females / (males + females)
+}
+
+/// 100·(initial−current)/initial
+pub fn habitat_loss_percent(initial_ha: f64, current_ha: f64) -> f64 fails { Error } {
+    if initial_ha <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * (initial_ha - current_ha) / initial_ha
+}
+
+/// c·area^z (species-area)
+pub fn species_area_expected(c: f64, area: f64, z: f64) -> f64 fails { Error } {
+    if area <= 0.0 {
+        fail .Invalid
+    }
+    c * std.f64.pow(area, z)
+}
+
+/// 1/(2Ne) (ΔF per generation)
+pub fn inbreeding_increase(ne: f64) -> f64 fails { Error } {
+    if ne <= 0.0 {
+        fail .Invalid
+    }
+    1.0 / (2.0 * ne)
+}
