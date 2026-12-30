@@ -1,0 +1,5 @@
+namespace mayusculas
+
+test "Cafe tiene 1" { assert contar_mayusculas("Cafe") == 1 }
+test "CAFE tiene 4" { assert contar_mayusculas("CAFE") == 4 }
+test "minusculas 0" { assert contar_mayusculas("cafe") == 0 }
