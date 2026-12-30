@@ -1,0 +1,6 @@
+namespace conteo_silabas
+
+test "cafe son 2" { assert contar_silabas("cafe") == 2 }
+test "banana son 3" { assert contar_silabas("banana") == 3 }
+test "diptongo cuenta un grupo" { assert contar_silabas("aire") == 2 }
+test "sin vocales es 0" { assert contar_silabas("sr") == 0 }
