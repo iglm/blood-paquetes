@@ -1,0 +1,28 @@
+// r_emmeans: medias marginales estimadas reimplementadas desde cero con
+// fórmulas públicas. emmeans y agricolae son GPL: cero código copiado.
+namespace r_emmeans
+
+pub fn media_tratamiento(suma: f64, n: f64) -> f64 { suma / n }
+pub fn media_marginal_2bloques(celda_b1: f64, celda_b2: f64) -> f64 { (celda_b1 + celda_b2) / 2.0 }
+pub fn media_marginal_3bloques(celda_b1: f64, celda_b2: f64, celda_b3: f64) -> f64 {
+    (celda_b1 + celda_b2 + celda_b3) / 3.0
+}
+pub fn error_estandar_media(mse: f64, n: f64) -> f64 { std.f64.sqrt(mse / n) }
+pub fn diferencia_medias(media_a: f64, media_b: f64) -> f64 { media_a - media_b }
+pub fn error_estandar_diferencia(mse: f64, n_a: f64, n_b: f64) -> f64 { std.f64.sqrt(mse * (1.0 / n_a + 1.0 / n_b)) }
+pub fn intervalo_inferior(media: f64, t_tabular: f64, error_estandar: f64) -> f64 { media - t_tabular * error_estandar }
+pub fn intervalo_superior(media: f64, t_tabular: f64, error_estandar: f64) -> f64 { media + t_tabular * error_estandar }
+pub fn contraste_lineal(coef_a: f64, media_a: f64, coef_b: f64, media_b: f64) -> f64 {
+    coef_a * media_a + coef_b * media_b
+}
+pub fn error_estandar_contraste(mse: f64, coef_a: f64, n_a: f64, coef_b: f64, n_b: f64) -> f64 {
+    std.f64.sqrt(mse * (coef_a * coef_a / n_a + coef_b * coef_b / n_b))
+}
+pub fn estadistico_t(estimacion: f64, error_estandar: f64) -> f64 { estimacion / error_estandar }
+pub fn misma_letra_lsd(diferencia_absoluta: f64, lsd: f64) -> f64 {
+    if diferencia_absoluta <= lsd { 1.0 } else { 0.0 }
+}
+pub fn media_general(suma_total: f64, n_total: f64) -> f64 { suma_total / n_total }
+pub fn efecto_tratamiento(media_tratamiento_valor: f64, media_general_valor: f64) -> f64 {
+    media_tratamiento_valor - media_general_valor
+}
