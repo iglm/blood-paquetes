@@ -1,2 +1,5 @@
-package "conservacion"
-version "0.1.0"
+Package {
+    name: "biologia_conservacion"
+    version: "0.1.0"
+    caps: []
+}
