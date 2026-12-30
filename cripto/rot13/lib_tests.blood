@@ -1,0 +1,5 @@
+namespace rot13
+
+test "A rota a N" { assert rotar(65.0) == 78.0 }
+test "N rota de vuelta a A" { assert rotar(78.0) == 65.0 }
+test "Z envuelve a M" { assert rotar(90.0) == 77.0 }
