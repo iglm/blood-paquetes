@@ -1,0 +1,6 @@
+test "espaciado conocido" {
+assert espaciado.rem(32.0) == 2.0
+}
+test "espaciado refuerzo casa" {
+assert espaciado.escala(8.0, 3.0) == 24.0
+}
