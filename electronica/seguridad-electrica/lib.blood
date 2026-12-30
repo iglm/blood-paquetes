@@ -1,2 +1,52 @@
-// seguridad-electrica
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_seguridad_electrica
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 1000*V/Rbody mA
+pub fn body_current_ma(volts: f64, body_ohms: f64) -> f64 fails { Error } {
+    if volts < 0.0 || body_ohms <= 0.0 {
+        fail .Invalid
+    }
+    1000.0 * volts / body_ohms
+}
+
+/// Ifault*Rearth touch V
+pub fn touch_voltage_v(fault_amps: f64, earth_ohms: f64) -> f64 fails { Error } {
+    if fault_amps < 0.0 || earth_ohms < 0.0 {
+        fail .Invalid
+    }
+    fault_amps * earth_ohms
+}
+
+/// V/(Rsource+Rearth) fault A
+pub fn earth_fault_amps(volts: f64, source_ohms: f64, earth_ohms: f64) -> f64 fails { Error } {
+    if volts < 0.0 || source_ohms + earth_ohms <= 0.0 {
+        fail .Invalid
+    }
+    volts / (source_ohms + earth_ohms)
+}
+
+/// I^2*t A2s let-through
+pub fn let_through_i2t(fault_amps: f64, seconds: f64) -> f64 fails { Error } {
+    if fault_amps < 0.0 || seconds < 0.0 {
+        fail .Invalid
+    }
+    fault_amps * fault_amps * seconds
+}
+
+/// 100*leakage/30 mA % of RCD threshold
+pub fn rcd_threshold_percent(leakage_ma: f64) -> f64 fails { Error } {
+    if leakage_ma < 0.0 {
+        fail .Invalid
+    }
+    100.0 * leakage_ma / 30.0
+}
