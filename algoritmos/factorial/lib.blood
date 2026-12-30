@@ -1,0 +1,11 @@
+// factorial: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace factorial
+
+pub fn factorial(n: u64) -> i64 {
+    let r: i64 = 1
+    for i in 2..n + 1 {
+        r *= i.to_i64()
+    }
+    r
+}
