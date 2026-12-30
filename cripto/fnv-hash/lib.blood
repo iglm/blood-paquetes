@@ -1,0 +1,2 @@
+namespace fnv_hash
+pub fn paso(hash: i64, byte: i64) -> i64 { ((hash ^ byte) * 16777619) % 4294967296 }
