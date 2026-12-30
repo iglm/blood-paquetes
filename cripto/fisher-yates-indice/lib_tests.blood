@@ -1,0 +1,5 @@
+namespace fisher_yates_indice
+
+test "mitad de 10 es 5" { assert indice(10.0, 0.5) == 5.0 }
+test "azar 0 da 0" { assert indice(10.0, 0.0) == 0.0 }
+test "azar cercano a 1 da ultimo indice" { assert indice(10.0, 0.99) == 9.0 }
