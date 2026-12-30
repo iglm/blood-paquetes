@@ -1,2 +1,52 @@
-// frecuencia
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_frecuencia
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 1/f s
+pub fn period_s(freq_hz: f64) -> f64 fails { Error } {
+    if freq_hz <= 0.0 {
+        fail .Invalid
+    }
+    1.0 / freq_hz
+}
+
+/// 2*pi*f rad/s
+pub fn angular_freq_rad_s(freq_hz: f64) -> f64 fails { Error } {
+    if freq_hz < 0.0 {
+        fail .Invalid
+    }
+    2.0 * 3.141592653589793 * freq_hz
+}
+
+/// c/f m
+pub fn wavelength_m(freq_hz: f64) -> f64 fails { Error } {
+    if freq_hz <= 0.0 {
+        fail .Invalid
+    }
+    299792458.0 / freq_hz
+}
+
+/// |f1-f2| Hz beat
+pub fn beat_freq_hz(f1: f64, f2: f64) -> f64 fails { Error } {
+    if f1 < 0.0 || f2 < 0.0 {
+        fail .Invalid
+    }
+    std.f64.abs(f1 - f2)
+}
+
+/// f0/bandwidth
+pub fn q_factor(center_hz: f64, bandwidth_hz: f64) -> f64 fails { Error } {
+    if center_hz <= 0.0 || bandwidth_hz <= 0.0 {
+        fail .Invalid
+    }
+    center_hz / bandwidth_hz
+}
