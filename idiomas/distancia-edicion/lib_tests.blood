@@ -1,0 +1,5 @@
+namespace distancia_edicion
+
+test "cafe contra casa son 2" { assert distancia_edicion_simple("cafe", "casa") == 2 }
+test "iguales es 0" { assert distancia_edicion_simple("cafe", "cafe") == 0 }
+test "longitud distinta suma" { assert distancia_edicion_simple("cafe", "cafes") == 1 }
