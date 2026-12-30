@@ -1,0 +1,5 @@
+namespace signos_puntuacion
+
+test "cafe coma te punto son 2" { assert contar_signos("cafe, te.") == 2 }
+test "pregunta y admiracion" { assert contar_signos("cafe? te!") == 2 }
+test "sin signos 0" { assert contar_signos("cafe") == 0 }
