@@ -1,0 +1,22 @@
+// acentuacion: procesa texto str de verdad recorriendo bytes UTF-8.
+namespace acentuacion
+
+priv fn es_vocal(b: u8) -> bool {
+    b == 97 || b == 101 || b == 105 || b == 111 || b == 117 || b == 65 || b == 69 || b == 73 || b == 79 || b == 85
+}
+priv fn es_letra(b: u8) -> bool {
+    (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+}
+
+pub fn contar_acentos(texto: str) -> u64 {
+    let n: u64 = 0
+    for i in 0..texto.len() {
+        if texto.byte(i) == 195 && i + 1 < texto.len() {
+            let s: u8 = texto.byte(i + 1)
+            if s == 161 || s == 169 || s == 173 || s == 179 || s == 186 || s == 129 || s == 137 || s == 141 || s == 147 || s == 154 {
+                n += 1
+            }
+        }
+    }
+    n
+}
