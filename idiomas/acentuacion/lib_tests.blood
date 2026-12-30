@@ -1,0 +1,5 @@
+namespace acentuacion
+
+test "cafe con acento es 1" { assert contar_acentos("caf\u{e9}") == 1 }
+test "sin acento es 0" { assert contar_acentos("cafe") == 0 }
+test "dos acentos" { assert contar_acentos("\u{e1}rbol \u{fa}til") == 2 }
