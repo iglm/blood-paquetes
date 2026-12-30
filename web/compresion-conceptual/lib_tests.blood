@@ -1,0 +1,6 @@
+test "compresion-conceptual conocido" {
+assert compresion_conceptual.razon(1000.0, 250.0) == 4.0
+}
+test "compresion-conceptual refuerzo casa" {
+assert compresion_conceptual.ahorro_pct(1000.0, 250.0) == 75.0
+}
