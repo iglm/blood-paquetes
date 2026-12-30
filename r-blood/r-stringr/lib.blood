@@ -1,0 +1,235 @@
+// r-stringr (subconjunto) sobre texto real UTF-8, Blood 0.0.26.
+// r-stringr (subset) over real UTF-8 text, Blood 0.0.26.
+// Semántica general: str es UTF-8; s.len cuenta bytes. Las funciones
+// con sufijo _chars y los anchos width cuentan caracteres (escalares
+// UTF-8), nunca bytes, y nunca cortan un escalar por la mitad.
+// General semantics: str is UTF-8; s.len counts bytes. Functions with
+// the _chars suffix and width arguments count characters (UTF-8
+// scalars), never bytes, and never split a scalar in half.
+namespace r_stringr
+
+/// Longitud en caracteres (escalares UTF-8), no en bytes: cuenta los
+/// bytes que no son de continuación, (b & 192) != 128.
+/// Length in characters (UTF-8 scalars), not bytes: counts bytes that
+/// are not continuation bytes, (b & 192) != 128.
+pub fn str_length_chars(s: str) -> u64 {
+    let total: u64 = 0;
+    for i in 0..s.len {
+        if (s.byte(i) & 192) != 128 {
+            total = total + 1;
+        }
+    }
+    total
+}
+
+/// Ocurrencias no solapadas de needle en s, según std.text.count;
+/// aguja vacía cuenta 0. Opera sobre texto, no sobre bytes sueltos.
+/// Non-overlapping occurrences of needle in s, per std.text.count;
+/// an empty needle counts 0. Works on text, not raw bytes.
+pub fn str_count(s: str, needle: str) -> u64 {
+    std.text.count(s, needle)
+}
+
+/// Verdadero si needle aparece en s, según std.text.contains.
+/// True if needle occurs in s, per std.text.contains.
+pub fn str_detect(s: str, needle: str) -> bool {
+    std.text.contains(s, needle)
+}
+
+/// Verdadero si s empieza con prefix, según std.text.starts_with.
+/// True if s starts with prefix, per std.text.starts_with.
+pub fn str_starts(s: str, prefix: str) -> bool {
+    std.text.starts_with(s, prefix)
+}
+
+/// Verdadero si s termina con suffix, según std.text.ends_with.
+/// True if s ends with suffix, per std.text.ends_with.
+pub fn str_ends(s: str, suffix: str) -> bool {
+    std.text.ends_with(s, suffix)
+}
+
+/// Reemplaza todas las ocurrencias de pattern por replacement, según
+/// std.text.replace; patrón vacío deja s sin cambio.
+/// Replaces every occurrence of pattern with replacement, per
+/// std.text.replace; an empty pattern leaves s unchanged.
+pub fn str_replace_all(s: str, pattern: str, replacement: str) -> str {
+    std.text.replace(s, pattern, replacement)
+}
+
+/// Elimina todas las ocurrencias de pattern; patrón vacío deja s sin
+/// cambio, por la semántica de std.text.replace.
+/// Removes every occurrence of pattern; an empty pattern leaves s
+/// unchanged, by std.text.replace semantics.
+pub fn str_remove_all(s: str, pattern: str) -> str {
+    std.text.replace(s, pattern, "")
+}
+
+/// Quita el espacio en blanco de ambos extremos, según std.text.trim;
+/// el interior no se toca.
+/// Trims whitespace from both ends, per std.text.trim; the interior
+/// is left untouched.
+pub fn str_trim(s: str) -> str {
+    std.text.trim(s)
+}
+
+/// Colapsa cada racha de espacio en blanco a un solo espacio y quita
+/// los extremos: split_whitespace unido con " ".
+/// Collapses each run of whitespace to a single space and trims the
+/// ends: split_whitespace joined with " ".
+pub fn str_squish(s: str) -> str {
+    std.text.join(std.text.split_whitespace(s), " ")
+}
+
+/// Minúsculas según std.text.lower; el alcance (ASCII o Unicode) es
+/// el de la std, no se promete más.
+/// Lowercase per std.text.lower; the scope (ASCII or Unicode) is the
+/// std's, nothing more is promised.
+pub fn str_to_lower(s: str) -> str {
+    std.text.lower(s)
+}
+
+/// Mayúsculas según std.text.upper; el alcance (ASCII o Unicode) es
+/// el de la std, no se promete más.
+/// Uppercase per std.text.upper; the scope (ASCII or Unicode) is the
+/// std's, nothing more is promised.
+pub fn str_to_upper(s: str) -> str {
+    std.text.upper(s)
+}
+
+/// Concatena a y b sin separador, según std.text.concat.
+/// Concatenates a and b with no separator, per std.text.concat.
+pub fn str_c(a: str, b: str) -> str {
+    std.text.concat(a, b)
+}
+
+/// Concatena a, sep y b en ese orden, sin recortar ninguno.
+/// Concatenates a, sep and b in that order, trimming none of them.
+pub fn str_c_sep(a: str, sep: str, b: str) -> str {
+    std.text.concat(std.text.concat(a, sep), b)
+}
+
+/// Repite s n veces según std.text.repeat; n = 0 da la cadena vacía.
+/// Repeats s n times per std.text.repeat; n = 0 gives the empty string.
+pub fn str_dup(s: str, n: u64) -> str {
+    std.text.repeat(s, n)
+}
+
+/// Rellena con espacios a la izquierda hasta width caracteres (no
+/// bytes); si s ya mide width o más, se devuelve sin cambio.
+/// Pads with spaces on the left up to width characters (not bytes);
+/// if s is already width or longer, it is returned unchanged.
+pub fn str_pad_left(s: str, width: u64) -> str {
+    let len: u64 = 0;
+    for i in 0..s.len {
+        if (s.byte(i) & 192) != 128 {
+            len = len + 1;
+        }
+    }
+    if len >= width {
+        s
+    } else {
+        let b = std.bytes.Bytes.new();
+        for i in 0..(width - len) {
+            b.push_byte(' ');
+        }
+        b.push_str(s);
+        b.into_str_lossy()
+    }
+}
+
+/// Rellena con espacios a la derecha hasta width caracteres (no
+/// bytes); si s ya mide width o más, se devuelve sin cambio.
+/// Pads with spaces on the right up to width characters (not bytes);
+/// if s is already width or longer, it is returned unchanged.
+pub fn str_pad_right(s: str, width: u64) -> str {
+    let len: u64 = 0;
+    for i in 0..s.len {
+        if (s.byte(i) & 192) != 128 {
+            len = len + 1;
+        }
+    }
+    if len >= width {
+        s
+    } else {
+        let b = std.bytes.Bytes.new();
+        b.push_str(s);
+        for i in 0..(width - len) {
+            b.push_byte(' ');
+        }
+        b.into_str_lossy()
+    }
+}
+
+/// Primeros width caracteres de s, sin romper UTF-8: el corte cae en
+/// un límite de escalar. width mayor que el largo devuelve s entera.
+/// First width characters of s, without breaking UTF-8: the cut lands
+/// on a scalar boundary. width past the length returns all of s.
+pub fn str_trunc_chars(s: str, width: u64) -> str {
+    let count: u64 = 0;
+    let end = s.len;
+    let found = false;
+    for i in 0..s.len {
+        if (s.byte(i) & 192) != 128 {
+            if count == width {
+                if found == false {
+                    end = i;
+                    found = true;
+                }
+            }
+            count = count + 1;
+        }
+    }
+    s[0..end].clone()
+}
+
+/// Subcadena por índices de caracteres 0-based, intervalo [start, end)
+/// acotado al largo real; end <= start o start fuera de rango da "".
+/// Substring by 0-based character indices, half-open [start, end)
+/// clamped to the real length; end <= start or start out of range
+/// gives "".
+pub fn str_sub_chars(s: str, start: u64, end: u64) -> str {
+    let count: u64 = 0;
+    let byte_start = s.len;
+    let byte_end = s.len;
+    let found_start = false;
+    let found_end = false;
+    for i in 0..s.len {
+        if (s.byte(i) & 192) != 128 {
+            if count == start {
+                if found_start == false {
+                    byte_start = i;
+                    found_start = true;
+                }
+            }
+            if count == end {
+                if found_end == false {
+                    byte_end = i;
+                    found_end = true;
+                }
+            }
+            count = count + 1;
+        }
+    }
+    if end <= start {
+        ""
+    } else {
+        s[byte_start..byte_end].clone()
+    }
+}
+
+/// Parte s por cada ocurrencia de sep, según std.text.split; el
+/// comportamiento con sep vacío es el de la std, no se promete otro.
+/// Splits s on every occurrence of sep, per std.text.split; empty-sep
+/// behavior is the std's, nothing else is promised.
+pub fn str_split(s: str, sep: str) -> Vec<str> {
+    std.text.split(s, sep)
+}
+
+/// Igualdad ignorando mayúsculas solo ASCII, según
+/// std.text.eq_ignore_ascii_case: "á" y "Á" no se igualan.
+/// Equality ignoring ASCII case only, per
+/// std.text.eq_ignore_ascii_case: "á" and "Á" do not match.
+pub fn str_equal_ignore_case(a: str, b: str) -> bool {
+    std.text.eq_ignore_ascii_case(a, b)
+}
+
