@@ -1,0 +1,14 @@
+// maximo-comun-divisor: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace maximo_comun_divisor
+
+pub fn mcd(a: i64, b: i64) -> i64 {
+    let x: i64 = a
+    let y: i64 = b
+    while y != 0 {
+        let r: i64 = x % y
+        x = y
+        y = r
+    }
+    x
+}
