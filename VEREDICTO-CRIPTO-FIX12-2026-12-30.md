@@ -1,0 +1,5 @@
+# Veredicto cripto fix12 Muse 6, 2026-12-30
+Entrega blood-cripto-fix12.zip 29491 bytes SHA-256 da51673fbf1081f7e1c52ceac07ff1355040c146f723c6ffac7d3b259569e790, 101/101 huellas internas OK. Los 12 compilan tal como llegaron 1/1 con prueba que llama la funcion.
+Entraron 7/12: adler-suma (b corregido a acumulacion b+a declarada), aleatoriedad-lcg, checksum-mod256, fisher-yates-indice, fnv-hash (codigo FNV-1a correcto, README corregido), percent-encoding (digitos hex, subconjunto declarado), rot13. Funciones publicas y pruebas reforzadas con valores conocidos en integracion; verde en destino 4/4,3/3,3/3,3/3,2/2,4/4,3/3.
+Fuera 5/12: base32-bloque, base58-longitud, base85-longitud, punycode-basico (codificar identidad; la longitud sola no cumple el nombre, Blood soporta str) y crc-conceptual (*257 mod 256 es identidad modular, sin polinomio). Rehacer con codificacion/polinomio real.
+Categoria cripto: 15/20 reales compilando en arbol local. Subida a GitHub: solo Muse 1 (incluye borrar plantillas viejas retiradas).
