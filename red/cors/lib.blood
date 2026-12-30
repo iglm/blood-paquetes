@@ -1,4 +1,53 @@
-// cors: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_cors
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// preflight bytes / requests reusing it
+pub fn amortized_preflight_bytes(preflight_bytes: f64, requests: f64) -> f64 fails { Error } {
+    if requests <= 0.0 || preflight_bytes < 0.0 {
+        fail .Invalid
+    }
+    preflight_bytes / requests
+}
+
+/// 100*(preflight/requests)/request %
+pub fn preflight_overhead_percent(preflight_bytes: f64, request_bytes: f64, requests: f64) -> f64 fails { Error } {
+    if request_bytes <= 0.0 || requests <= 0.0 || preflight_bytes < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (preflight_bytes / requests) / request_bytes
+}
+
+/// Access-Control-Max-Age/3600 hours
+pub fn preflight_cache_hours(max_age_seconds: f64) -> f64 fails { Error } {
+    if max_age_seconds < 0.0 {
+        fail .Invalid
+    }
+    max_age_seconds / 3600.0
+}
+
+/// 100*allowed/seen origins %
+pub fn allowed_origin_percent(allowed: f64, seen: f64) -> f64 fails { Error } {
+    if seen <= 0.0 || allowed < 0.0 || allowed > seen {
+        fail .Invalid
+    }
+    100.0 * allowed / seen
+}
+
+/// requests + uncached preflights
+pub fn cors_requests_with_preflight(requests: f64, cache_hits: f64) -> f64 fails { Error } {
+    if requests < 0.0 || cache_hits < 0.0 || cache_hits > requests {
+        fail .Invalid
+    }
+    requests + (requests - cache_hits)
 }
