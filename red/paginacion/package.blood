@@ -1,5 +1,5 @@
 Package {
-name: "paginacion"
-version: "0.1.0"
-caps: []
+    name: "red_paginacion"
+    version: "0.1.0"
+    caps: []
 }
