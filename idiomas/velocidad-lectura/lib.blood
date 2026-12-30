@@ -1,0 +1,4 @@
+// velocidad-lectura: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace velocidad_lectura
+
+pub fn palabras_por_minuto(palabras: f64, minutos: f64) -> f64 { palabras / minutos }
