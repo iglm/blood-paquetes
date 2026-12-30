@@ -1,0 +1,7 @@
+namespace suma_vector
+
+test "casos conocidos suma-vector" {
+    assert suma_vector([1, 2, 3, 4]) == 10
+    assert suma_vector([]) == 0
+    assert suma_vector([-1, 1, 5]) == 5
+}
