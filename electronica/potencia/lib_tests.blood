@@ -1,0 +1,19 @@
+namespace electronica_potencia
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_potencia" {
+    assert close(apparent_power_va(120.0, 10.0)?, 1200.0)
+    assert close(apparent_power_va(230.0, 5.0)?, 1150.0)
+    assert close(real_power_w(120.0, 10.0, 0.9)?, 1080.0)
+    assert close(real_power_w(230.0, 5.0, 0.8)?, 920.0)
+    assert close(reactive_power_var(1000.0, 800.0)?, 600.0)
+    assert close(reactive_power_var(500.0, 300.0)?, 400.0)
+    assert close(three_phase_power_w(400.0, 10.0, 0.85)?, 5888.972745734182)
+    assert close(three_phase_power_w(208.0, 20.0, 0.9)?, 6484.798223537876)
+    assert close(power_factor_ratio(800.0, 1000.0)?, 0.8)
+    assert close(power_factor_ratio(450.0, 500.0)?, 0.9)
+}
