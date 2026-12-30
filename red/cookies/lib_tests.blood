@@ -1,0 +1,19 @@
+namespace red_cookies
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_cookies" {
+    assert close(cookie_pair_bytes(7.0, 32.0)?, 40.0)
+    assert close(cookie_pair_bytes(4.0, 10.0)?, 15.0)
+    assert close(cookie_limit_percent(1024.0)?, 25.0)
+    assert close(cookie_limit_percent(4096.0)?, 100.0)
+    assert close(cookie_value_entropy_bits(32.0, 64.0)?, 192.0)
+    assert close(cookie_value_entropy_bits(16.0, 16.0)?, 64.0)
+    assert close(max_age_days(604800.0)?, 7.0)
+    assert close(max_age_days(3600.0)?, 0.041666666666666664)
+    assert close(cookie_jar_bytes(3.0, 40.0)?, 124.0)
+    assert close(cookie_jar_bytes(1.0, 40.0)?, 40.0)
+}
