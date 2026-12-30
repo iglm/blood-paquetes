@@ -1,0 +1,13 @@
+namespace biologia_ecosistemas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_ecosistemas" {
+    assert close(net_primary_production(1800.0, 900.0), 900.0)
+    assert close(npp_gpp_percent(900.0, 1800.0)?, 50.0)
+    assert close(litter_mass_remaining(100.0, 0.5, 2.0)?, 36.787944117144235)
+    assert close(litter_half_life_years(0.5)?, 1.3862943611198906)
+    assert close(standing_crop_turnover(900.0, 12000.0)?, 0.075)
+}
