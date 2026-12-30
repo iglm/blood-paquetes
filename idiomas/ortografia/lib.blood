@@ -1,0 +1,4 @@
+// ortografia: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace ortografia
+
+pub fn errores_por_cien(errores: f64, palabras: f64) -> f64 { errores / palabras * 100.0 }
