@@ -1,5 +1,5 @@
 Package {
-    name: "base32"
-    version: "0.1.0"
-    caps: []
+name: "base32"
+version: "0.1.0"
+caps: []
 }
