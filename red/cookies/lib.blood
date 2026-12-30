@@ -1,4 +1,53 @@
-// cookies: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_cookies
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// name + value + 1 (equals sign)
+pub fn cookie_pair_bytes(name_len: f64, value_len: f64) -> f64 fails { Error } {
+    if name_len <= 0.0 || value_len < 0.0 {
+        fail .Invalid
+    }
+    name_len + value_len + 1.0
+}
+
+/// 100*size/4096 % of guaranteed minimum
+pub fn cookie_limit_percent(size_bytes: f64) -> f64 fails { Error } {
+    if size_bytes < 0.0 {
+        fail .Invalid
+    }
+    100.0 * size_bytes / 4096.0
+}
+
+/// chars*log2(alphabet) bits
+pub fn cookie_value_entropy_bits(chars: f64, alphabet: f64) -> f64 fails { Error } {
+    if chars < 0.0 || alphabet < 2.0 {
+        fail .Invalid
+    }
+    chars * std.f64.ln(alphabet) / std.f64.ln(2.0)
+}
+
+/// seconds/86400 days
+pub fn max_age_days(seconds: f64) -> f64 fails { Error } {
+    if seconds < 0.0 {
+        fail .Invalid
+    }
+    seconds / 86400.0
+}
+
+/// n*avg + (n-1)*2 for '; ' separators
+pub fn cookie_jar_bytes(count: f64, avg_bytes: f64) -> f64 fails { Error } {
+    if count < 0.0 || avg_bytes < 0.0 {
+        fail .Invalid
+    }
+    count * avg_bytes + std.f64.max(0.0, count - 1.0) * 2.0
 }
