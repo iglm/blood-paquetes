@@ -1,2 +1,3 @@
-// breakpoints
-fn principal(entrada: String) -> String { entrada }
+namespace breakpoints
+fn columnas(ancho: f64, columna: f64) -> f64 { (ancho / columna).floor() }
+fn resto(ancho: f64, columna: f64) -> f64 { ancho % columna }
