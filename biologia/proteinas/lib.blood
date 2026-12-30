@@ -1,2 +1,48 @@
-// proteinas
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_proteinas
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// A/(ε·l) (Beer-Lambert)
+pub fn protein_conc_a280(absorbance: f64, extinction: f64, path_cm: f64) -> f64 fails { Error } {
+    if extinction <= 0.0 || path_cm <= 0.0 {
+        fail .Invalid
+    }
+    absorbance / (extinction * path_cm)
+}
+
+/// Σ amino acids − (n−1)·18.015 (water lost)
+pub fn peptide_mass_da(sum_aa_mass: f64, residue_count: f64) -> f64 fails { Error } {
+    if residue_count < 1.0 {
+        fail .Invalid
+    }
+    sum_aa_mass - (residue_count - 1.0) * 18.015
+}
+
+/// 1/(1+10^(pKa−pH)) (Henderson-Hasselbalch)
+pub fn fraction_deprotonated(pka: f64, ph: f64) -> f64 {
+    1.0 / (1.0 + std.f64.pow(10.0, pka - ph))
+}
+
+/// Vmax·S/(Km+S) (Michaelis-Menten)
+pub fn enzyme_rate_mm(vmax: f64, substrate: f64, km: f64) -> f64 fails { Error } {
+    if km + substrate <= 0.0 {
+        fail .Invalid
+    }
+    vmax * substrate / (km + substrate)
+}
+
+/// units/mg protein
+pub fn specific_activity(units: f64, protein_mg: f64) -> f64 fails { Error } {
+    if protein_mg <= 0.0 {
+        fail .Invalid
+    }
+    units / protein_mg
+}
