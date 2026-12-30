@@ -1,0 +1,40 @@
+// r_lubridate: reglas públicas de calendario reimplementadas desde cero.
+// lubridate es GPL: cero código copiado. Fechas como días desde 1970-01-01.
+namespace r_lubridate
+
+pub fn es_bisiesto(anio: f64) -> f64 {
+    if anio % 400.0 == 0.0 { 1.0 } else if anio % 100.0 == 0.0 { 0.0 } else if anio % 4.0 == 0.0 { 1.0 } else { 0.0 }
+}
+pub fn dias_anio(anio: f64) -> f64 { 365.0 + es_bisiesto(anio) }
+pub fn dias_mes(anio: f64, mes: f64) -> f64 {
+    if mes == 2.0 { 28.0 + es_bisiesto(anio) }
+    else if mes == 4.0 || mes == 6.0 || mes == 9.0 || mes == 11.0 { 30.0 }
+    else { 31.0 }
+}
+pub fn dias_entre(dias_a: f64, dias_b: f64) -> f64 { dias_b - dias_a }
+pub fn sumar_dias(dias: f64, n: f64) -> f64 { dias + n }
+pub fn fecha_cosecha(dias_floracion: f64, dias_a_cosecha: f64) -> f64 { dias_floracion + dias_a_cosecha }
+pub fn dia_semana(dias_desde_epoca: f64) -> f64 { (dias_desde_epoca + 4.0) % 7.0 }
+pub fn diferencia_meses(anio_a: f64, mes_a: f64, anio_b: f64, mes_b: f64) -> f64 {
+    (anio_b - anio_a) * 12.0 + (mes_b - mes_a)
+}
+pub fn sumar_meses_total_meses(anio: f64, mes: f64, n: f64) -> f64 { anio * 12.0 + (mes - 1.0) + n }
+pub fn anio_desde_total_meses(total_meses: f64) -> f64 { std.f64.floor(total_meses / 12.0) }
+pub fn mes_desde_total_meses(total_meses: f64) -> f64 { total_meses % 12.0 + 1.0 }
+pub fn dia_del_anio(anio: f64, mes: f64, dia: f64) -> f64 {
+    dia + if mes > 1.0 { 31.0 } else { 0.0 }
+        + if mes > 2.0 { 28.0 + es_bisiesto(anio) } else { 0.0 }
+        + if mes > 3.0 { 31.0 } else { 0.0 }
+        + if mes > 4.0 { 30.0 } else { 0.0 }
+        + if mes > 5.0 { 31.0 } else { 0.0 }
+        + if mes > 6.0 { 30.0 } else { 0.0 }
+        + if mes > 7.0 { 31.0 } else { 0.0 }
+        + if mes > 8.0 { 31.0 } else { 0.0 }
+        + if mes > 9.0 { 30.0 } else { 0.0 }
+        + if mes > 10.0 { 31.0 } else { 0.0 }
+        + if mes > 11.0 { 30.0 } else { 0.0 }
+}
+pub fn trimestre(mes: f64) -> f64 { std.f64.floor((mes - 1.0) / 3.0) + 1.0 }
+pub fn semestre(mes: f64) -> f64 { if mes <= 6.0 { 1.0 } else { 2.0 } }
+pub fn dias_restantes_anio(anio: f64, mes: f64, dia: f64) -> f64 { dias_anio(anio) - dia_del_anio(anio, mes, dia) }
+pub fn semanas_entre(dias_a: f64, dias_b: f64) -> f64 { (dias_b - dias_a) / 7.0 }
