@@ -1,0 +1,10 @@
+namespace base85
+test "ascii85 valores conocidos" {
+assert base85.codificar("") == ""
+assert base85.codificar("Man ") == "9jqo^"
+assert base85.codificar("Man") == "9jqo"
+assert base85.codificar("Ma") == "9jn"
+assert base85.codificar("M") == "9`"
+assert base85.codificar("hello") == "BOu!rDZ"
+assert base85.simbolo(0) == "!"
+}
