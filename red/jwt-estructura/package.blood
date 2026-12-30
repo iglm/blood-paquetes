@@ -1,5 +1,5 @@
 Package {
-    name: "jwt_estructura"
+    name: "red_jwt_estructura"
     version: "0.1.0"
     caps: []
 }
