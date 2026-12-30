@@ -1,0 +1,7 @@
+namespace invertir_numero
+
+test "casos conocidos invertir-numero" {
+    assert invertir_numero(123) == 321
+    assert invertir_numero(120) == 21
+    assert invertir_numero(7) == 7
+}
