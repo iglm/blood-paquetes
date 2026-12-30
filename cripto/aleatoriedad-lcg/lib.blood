@@ -1,0 +1,2 @@
+namespace aleatoriedad_lcg
+pub fn siguiente(x: i64) -> i64 { (1103515245 * x + 12345) % 2147483648 }
