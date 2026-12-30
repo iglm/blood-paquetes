@@ -1,0 +1,7 @@
+namespace maximo_comun_divisor
+
+test "casos conocidos maximo-comun-divisor" {
+    assert mcd(48, 36) == 12
+    assert mcd(17, 5) == 1
+    assert mcd(100, 10) == 10
+}
