@@ -1,0 +1,5 @@
+namespace hamming_distancia
+
+test "7 contra 0 son 3 bits" { assert distancia(7, 0) == 3 }
+test "255 contra 0 son 8 bits" { assert distancia(255, 0) == 8 }
+test "iguales distancia 0" { assert distancia(42, 42) == 0 }
