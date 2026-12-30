@@ -1,4 +1,50 @@
-// puertos: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_puertos
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// high - low + 1
+pub fn port_range_size(low: f64, high: f64) -> f64 fails { Error } {
+    if low < 0.0 || high > 65535.0 || high < low {
+        fail .Invalid
+    }
+    high - low + 1.0
+}
+
+/// 100*1024/65536 % well-known
+pub fn well_known_percent() -> f64 {
+    100.0 * 1024.0 / 65536.0
+}
+
+/// 1-exp(-n(n-1)/(2*range)) birthday
+pub fn ephemeral_collision_probability(draws: f64, range_size: f64) -> f64 fails { Error } {
+    if draws < 0.0 || range_size <= 0.0 {
+        fail .Invalid
+    }
+    1.0 - std.f64.exp(0.0 - draws * (draws - 1.0) / (2.0 * range_size))
+}
+
+/// n^2/(2*range)
+pub fn expected_port_collisions(draws: f64, range_size: f64) -> f64 fails { Error } {
+    if draws < 0.0 || range_size <= 0.0 {
+        fail .Invalid
+    }
+    draws * draws / (2.0 * range_size)
+}
+
+/// 0 well-known, 1 registered, 2 dynamic
+pub fn port_class(port: f64) -> f64 fails { Error } {
+    if port < 0.0 || port > 65535.0 {
+        fail .Invalid
+    }
+    std.f64.min(1.0, std.f64.floor(port / 1024.0)) + std.f64.floor(port / 49152.0)
 }
