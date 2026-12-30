@@ -1,0 +1,4 @@
+// diversidad-lexica: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace diversidad_lexica
+
+pub fn diversidad_lexica(palabras_unicas: f64, palabras_totales: f64) -> f64 { palabras_unicas / palabras_totales }
