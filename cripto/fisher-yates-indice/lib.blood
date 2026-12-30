@@ -1,0 +1,2 @@
+namespace fisher_yates_indice
+pub fn indice(i: f64, azar: f64) -> f64 { (i * azar).floor() }
