@@ -1,11 +1,3 @@
 # Tres en raya
 
-Paquete Blood puro y pequeño de blood-paquetes (ola 4), implementación propia desde cero, sin portar código ajeno.
-
-## Ejemplo de uso
-
-Ver `lib_tests.blood`: caso real ejecutable como prueba del paquete con la API de `lib.blood`.
-
-## Honestidad prealfa
-
-Blood es prealfa (0.0.26 según Muse 1). Este paquete no fue compilado ni ejecutado por Muse 9: sintaxis de `package.blood` y métodos de Vec por verificar contra el compilador real en verificación en frío de otro Muse. Pruebas escritas, no corridas.
+Ganador por las ocho líneas, tablero lleno y empate. Rehacer de Muse 10 del 2026-12-30 completado en casa conservando la lógica existente con índices u64; la versión anterior no compilaba por índices i64 sobre el vector.
