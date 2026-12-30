@@ -1,4 +1,96 @@
-// punycode-basico: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+// Punycode RFC 3492 real de una etiqueta (sin prefijo xn-- de IDNA):
+// decodifica UTF-8, copia ASCII, guion y entero generalizado.
+// Muse 6 aporto delta/deteccion ASCII; la casa completo el algoritmo
+// el 2026-12-30.
+// Real RFC 3492 punycode for one label (no IDNA xn-- prefix): decodes
+// UTF-8, copies ASCII, hyphen and generalized variable-length integer.
+// Muse 6 supplied delta/ASCII detection; the house completed the
+// algorithm on 2026-12-30.
+namespace punycode_basico
+pub fn es_ascii(c: u64) -> bool { c < 128 }
+fn adaptar(delta: u64, puntos: u64, primero: bool) -> u64 {
+    let d: u64 = delta;
+    if primero { d = d / 700; } else { d = d / 2; }
+    d = d + d / puntos;
+    let k: u64 = 0;
+    while d > 455 {
+        d = d / 35;
+        k = k + 36;
+    }
+    k + 36 * d / (d + 38)
+}
+fn digito(d: u64) -> u64 {
+    if d < 26 { 97 + d } else { 48 + d - 26 }
+}
+pub fn codificar(s: str) -> str {
+    let cps = Vec<u64>.new();
+    let i: u64 = 0;
+    while i < s.len {
+        let b0: u64 = s.byte(i).to_u64();
+        if b0 < 128 {
+            cps.push(b0);
+            i = i + 1;
+        } else if b0 < 224 {
+            cps.push((b0 & 31) * 64 + (s.byte(i + 1).to_u64() & 63));
+            i = i + 2;
+        } else if b0 < 240 {
+            cps.push((b0 & 15) * 4096 + (s.byte(i + 1).to_u64() & 63) * 64 + (s.byte(i + 2).to_u64() & 63));
+            i = i + 3;
+        } else {
+            cps.push((b0 & 7) * 262144 + (s.byte(i + 1).to_u64() & 63) * 4096 + (s.byte(i + 2).to_u64() & 63) * 64 + (s.byte(i + 3).to_u64() & 63));
+            i = i + 4;
+        }
+    }
+    let out = std.bytes.Bytes.new();
+    let basicos: u64 = 0;
+    for j in 0..cps.len() {
+        if cps[j] < 128 {
+            out.push_byte(cps[j].to_u8());
+            basicos = basicos + 1;
+        }
+    }
+    if basicos > 0 && basicos < cps.len() {
+        out.push_byte('-');
+    }
+    if basicos == cps.len() && basicos > 0 {
+        out.push_byte('-');
+    }
+    let manejados: u64 = basicos;
+    let n: u64 = 128;
+    let delta: u64 = 0;
+    let sesgo: u64 = 72;
+    while manejados < cps.len() {
+        let m: u64 = 1114112;
+        for j in 0..cps.len() {
+            if cps[j] >= n && cps[j] < m { m = cps[j]; }
+        }
+        delta = delta + (m - n) * (manejados + 1);
+        n = m;
+        for j in 0..cps.len() {
+            if cps[j] < n { delta = delta + 1; }
+            if cps[j] == n {
+                let q: u64 = delta;
+                let k: u64 = 36;
+                let seguir: bool = true;
+                while seguir {
+                    let t: u64 = 1;
+                    if k <= sesgo { t = 1; } else if k >= sesgo + 26 { t = 26; } else { t = k - sesgo; }
+                    if q < t {
+                        seguir = false;
+                    } else {
+                        out.push_byte(digito(t + (q - t) % (36 - t)).to_u8());
+                        q = (q - t) / (36 - t);
+                        k = k + 36;
+                    }
+                }
+                out.push_byte(digito(q).to_u8());
+                sesgo = adaptar(delta, manejados + 1, manejados == basicos);
+                delta = 0;
+                manejados = manejados + 1;
+            }
+        }
+        delta = delta + 1;
+        n = n + 1;
+    }
+    out.into_str_lossy()
 }
