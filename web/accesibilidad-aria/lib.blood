@@ -1,2 +1,3 @@
-// accesibilidad-aria
-fn principal(entrada: String) -> String { entrada }
+namespace accesibilidad_aria
+fn area_objetivo(ancho: f64, alto: f64) -> f64 { ancho * alto }
+fn cumple_minimo(ancho: f64, alto: f64) -> f64 { (ancho * alto) / 576.0 }
