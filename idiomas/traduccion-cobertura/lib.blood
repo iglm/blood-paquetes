@@ -1,0 +1,4 @@
+// traduccion-cobertura: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace traduccion_cobertura
+
+pub fn cobertura_traduccion(palabras_traducidas: f64, palabras_totales: f64) -> f64 { palabras_traducidas / palabras_totales * 100.0 }
