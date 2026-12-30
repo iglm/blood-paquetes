@@ -1,0 +1,14 @@
+namespace biologia_ciclo_biologico_agua
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_ciclo_biologico_agua" {
+    assert close(runoff_coefficient(180.0, 1200.0)?, 0.15)
+    assert close(residence_time_days(50000.0, 2500.0)?, 20.0)
+    assert close(saturation_vapor_pressure_kpa(25.0), 3.1677777175068473)
+    assert close(saturation_vapor_pressure_kpa(30.0), 4.243065058759013)
+    assert close(vapor_pressure_deficit_kpa(25.0, 60.0)?, 1.2671110870027391)
+    assert close(water_use_efficiency(4500.0, 3000.0)?, 1.5)
+}
