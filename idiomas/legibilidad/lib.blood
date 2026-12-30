@@ -1,0 +1,4 @@
+// legibilidad: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace legibilidad
+
+pub fn indice_legibilidad(silabas_por_palabra: f64, palabras_por_oracion: f64) -> f64 { 206.84 - 60.0 * silabas_por_palabra - 1.02 * palabras_por_oracion }
