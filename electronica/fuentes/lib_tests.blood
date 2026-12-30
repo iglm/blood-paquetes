@@ -1,0 +1,19 @@
+namespace electronica_fuentes
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_fuentes" {
+    assert close(supply_regulation_percent(13.2, 12.0)?, 9.999999999999995)
+    assert close(supply_regulation_percent(5.25, 5.0)?, 5.0)
+    assert close(supply_efficiency_percent(60.0, 75.0)?, 80.0)
+    assert close(supply_efficiency_percent(240.0, 300.0)?, 80.0)
+    assert close(supply_output_w(12.0, 5.0)?, 60.0)
+    assert close(supply_output_w(5.0, 2.0)?, 10.0)
+    assert close(transformer_va_needed(120.0, 2.0, 0.8)?, 300.0)
+    assert close(transformer_va_needed(230.0, 1.0, 0.9)?, 255.55555555555554)
+    assert close(supply_headroom_percent(15.0, 12.0)?, 25.0)
+    assert close(supply_headroom_percent(9.0, 5.0)?, 80.0)
+}
