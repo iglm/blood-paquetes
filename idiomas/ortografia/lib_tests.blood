@@ -1,0 +1,5 @@
+namespace ortografia
+
+test "caso 1" { assert errores_por_cien(3.0, 100.0) == 3.0 }
+test "caso 2" { assert errores_por_cien(5.0, 200.0) == 2.5 }
+test "caso 3" { assert errores_por_cien(0.0, 500.0) == 0.0 }
