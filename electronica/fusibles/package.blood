@@ -1,5 +1,5 @@
 Package {
-    name: "fusibles"
+    name: "electronica_fusibles"
     version: "0.1.0"
     caps: []
 }
