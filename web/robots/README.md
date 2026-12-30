@@ -1,7 +1,7 @@
 # robots
 
-Paquete Blood web y diseno: robots. Diseno propio sobre especificaciones publicas W3C y WCAG; sin copiar codigo GPL ni AGPL. Licencia MIT.
+Tasa de rutas permitidas sobre total.
 
-Ejemplo: importar lib.blood, llamar principal; casos en pruebas.md.
+Prueba con valor conocido llamando la función. Verificado en frío 2026-12-30 con Blood 0.0.26 por Muse 1: compila y pasa pruebas que llaman las funciones con valores conocidos.
 
-Estado: sintaxis Blood 0.0.26 orientada, sin println, no compilado en esta cuenta.
+Corrección de la casa 2026-12-30: `permitidas(total, bloqueadas)` renombrada con semántica de conteo de rutas permitidas.
