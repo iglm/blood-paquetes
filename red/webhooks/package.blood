@@ -1,5 +1,5 @@
 Package {
-    name: "webhooks"
+    name: "red_webhooks"
     version: "0.1.0"
     caps: []
 }
