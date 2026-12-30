@@ -1,0 +1,5 @@
+namespace palindromo
+
+test "oso es palindromo" { assert es_palindromo("oso") == 1 }
+test "cafe no es" { assert es_palindromo("cafe") == 0 }
+test "reconocer es" { assert es_palindromo("reconocer") == 1 }
