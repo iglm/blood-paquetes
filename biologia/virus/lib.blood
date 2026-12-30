@@ -1,2 +1,51 @@
-// virus
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_virus
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// log₁₀(copies/mL)
+pub fn log10_viral_load(copies_ml: f64) -> f64 fails { Error } {
+    if copies_ml <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.ln(copies_ml) / 2.302585092994046
+}
+
+/// β·infectious days (R0)
+pub fn basic_reproduction_number(beta_day: f64, infectious_days: f64) -> f64 fails { Error } {
+    if beta_day < 0.0 || infectious_days < 0.0 {
+        fail .Invalid
+    }
+    beta_day * infectious_days
+}
+
+/// 100·(1−1/R0)
+pub fn herd_immunity_threshold_percent(r0: f64) -> f64 fails { Error } {
+    if r0 <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * (1.0 - 1.0 / r0)
+}
+
+/// ln2/k
+pub fn viral_half_life_hours(decay_k_hour: f64) -> f64 fails { Error } {
+    if decay_k_hour <= 0.0 {
+        fail .Invalid
+    }
+    0.6931471805599453 / decay_k_hour
+}
+
+/// PFU/cells (MOI)
+pub fn multiplicity_of_infection(pfu: f64, cells: f64) -> f64 fails { Error } {
+    if cells <= 0.0 {
+        fail .Invalid
+    }
+    pfu / cells
+}
