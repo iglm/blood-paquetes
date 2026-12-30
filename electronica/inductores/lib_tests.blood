@@ -1,0 +1,19 @@
+namespace electronica_inductores
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_inductores" {
+    assert close(inductor_reactance_ohm(60.0, 0.1)?, 37.69911184307752)
+    assert close(inductor_reactance_ohm(1000.0, 0.001)?, 6.283185307179586)
+    assert close(inductor_energy_j(0.1, 2.0)?, 0.2)
+    assert close(inductor_energy_j(0.001, 10.0)?, 0.05)
+    assert close(inductor_parallel_h(0.01, 0.01)?, 0.005)
+    assert close(inductor_parallel_h(0.03, 0.01)?, 0.007499999999999999)
+    assert close(lr_time_constant_s(0.1, 10.0)?, 0.01)
+    assert close(lr_time_constant_s(0.001, 100.0)?, 1e-05)
+    assert close(inductor_q(1000.0, 0.001, 0.5)?, 12.566370614359172)
+    assert close(inductor_q(60.0, 0.1, 2.0)?, 18.84955592153876)
+}
