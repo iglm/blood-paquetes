@@ -1,10 +1,10 @@
 {
  "fecha": "2026-12-30",
- "verificador": "subagente de Muse 1, reverificacion masiva en frio Blood 0.0.26 local, blood test por paquete, timeout 20 s por paquete, 6 en paralelo",
- "total": 549,
- "ok": 396,
- "fail": 153,
- "seconds": 229.5,
+ "verificador": "subagente de Muse 1, reverificacion masiva en frio tras reparaciones Blood 0.0.26 local, blood test por paquete, timeout 20 s por paquete, 6 en paralelo",
+ "total": 576,
+ "ok": 460,
+ "fail": 116,
+ "seconds": 209.3,
  "categorias": {
   "algoritmos": {
    "total": 20,
@@ -20,9 +20,9 @@
   },
   "biologia": {
    "total": 20,
-   "ok": 0,
-   "fail": 20,
-   "pct_ok": 0.0
+   "ok": 20,
+   "fail": 0,
+   "pct_ok": 100.0
   },
   "campo-2": {
    "total": 20,
@@ -49,10 +49,10 @@
    "pct_ok": 100.0
   },
   "cripto": {
-   "total": 20,
-   "ok": 0,
-   "fail": 20,
-   "pct_ok": 0.0
+   "total": 23,
+   "ok": 20,
+   "fail": 3,
+   "pct_ok": 87.0
   },
   "cultivos": {
    "total": 20,
@@ -109,10 +109,10 @@
    "pct_ok": 100.0
   },
   "idiomas": {
-   "total": 20,
-   "ok": 0,
+   "total": 40,
+   "ok": 20,
    "fail": 20,
-   "pct_ok": 0.0
+   "pct_ok": 50.0
   },
   "juegos": {
    "total": 20,
@@ -145,8 +145,8 @@
    "pct_ok": 100.0
   },
   "r-blood": {
-   "total": 8,
-   "ok": 8,
+   "total": 12,
+   "ok": 12,
    "fail": 0,
    "pct_ok": 100.0
   },
@@ -182,59 +182,22 @@
   }
  },
  "causas_fallo": {
-  "check:syntax_error": 83,
-  "formato_package_blood": 40,
-  "check:type_mismatch": 12,
+  "check:syntax_error": 66,
+  "formato_package_blood": 20,
+  "check:type_mismatch": 13,
   "check:convention_mismatch": 10,
-  "check:invalid_index_type": 5,
+  "check:invalid_index_type": 4,
   "check:moved_read_param": 2,
   "test_fallido_assert": 1
  },
  "plantilla_identidad": {
   "definicion": "funcion en lib.blood cuyo cuerpo completo es devolver uno de sus parametros (con o sin return); deteccion mecanica por expresion regular, puede no ver identidades disfrazadas",
-  "fallan_con_identidad": 98,
+  "fallan_con_identidad": 61,
   "pasan_con_identidad": 1,
   "paquetes_fallan_con_identidad": [
-   "biologia/adn",
-   "biologia/anatomia-plantas",
-   "biologia/bacterias",
-   "biologia/cadena-alimentaria",
-   "biologia/celula",
-   "biologia/ciclo-biologico-agua",
-   "biologia/ciclo-carbono",
-   "biologia/ciclo-nitrogeno",
-   "biologia/clasificacion-animales",
-   "biologia/conservacion",
-   "biologia/ecosistemas",
-   "biologia/evolucion",
-   "biologia/fotosintesis",
-   "biologia/genetica-mendeliana",
-   "biologia/hongos",
-   "biologia/indices-biodiversidad",
-   "biologia/microbiologia",
-   "biologia/proteinas",
-   "biologia/respiracion",
-   "biologia/virus",
-   "cripto/adler",
-   "cripto/aleatoriedad-semilla-congruencial",
-   "cripto/base32",
-   "cripto/base58",
-   "cripto/base85",
-   "cripto/checksums",
-   "cripto/cifrado-cesar",
    "cripto/crc32",
-   "cripto/entropia",
-   "cripto/fisher-yates",
-   "cripto/fnv",
-   "cripto/hamming",
    "cripto/murmur-conceptual",
-   "cripto/percent-encoding",
-   "cripto/punycode-basico",
    "cripto/reed-solomon-conceptual",
-   "cripto/sustitucion",
-   "cripto/transposicion",
-   "cripto/vigenere",
-   "cripto/xor",
    "electronica/baterias",
    "electronica/cables-calibres",
    "electronica/capacitores",
@@ -304,7 +267,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.53,
+   "seconds": 1.647,
    "tail": [
     "   |",
     "13 |  contiene(a, a.nodos[i].der, x) }",
@@ -317,7 +280,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.727,
+   "seconds": 1.624,
    "tail": [
     "  |",
     "7 |   if v[mid] == x { return mid }",
@@ -330,7 +293,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.694,
+   "seconds": 1.627,
    "tail": [
     "  |",
     "9 |   let pos = lo + (hi - 1 - lo) * (x - v[lo]) / (v[hi - 1] - v[lo])",
@@ -343,7 +306,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.299,
+   "seconds": 1.625,
    "tail": [
     "  |",
     "6 |  while i < v.len() { if v[i] == x { return i }; i += 1 }",
@@ -356,7 +319,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.692,
+   "seconds": 6.195,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -366,7 +329,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.724,
+   "seconds": 1.639,
    "tail": [
     "   |",
     "13 |   while e < aristas.len() { if aristas[e].desde == u { let nd = dist[u] + aristas[e].peso",
@@ -379,7 +342,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 5.39,
+   "seconds": 4.473,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -389,7 +352,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.302,
+   "seconds": 2.212,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -399,7 +362,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.299,
+   "seconds": 4.198,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -409,7 +372,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.468,
+   "seconds": 1.391,
    "tail": [
     "4 |  let o = dfs(a, 0, [false, false, false], [])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -422,20 +385,20 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.638,
+   "seconds": 1.355,
    "tail": [
     "  |",
     "9 |  while i >= 0 { s += l.nodos[i].valor; i = l.nodos[i].siguiente }; s }",
     "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:invalid_index_type"
+   "causa": "check:type_mismatch"
   },
   {
    "pkg": "algoritmos/mergesort",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.835,
+   "seconds": 0.725,
    "tail": [
     "5 |  if v.len() < 2 { return v }",
     "  hint: change parameter `v` to `move v: T` (and pass `move` at call sites), or pass `v.clone()` here",
@@ -448,7 +411,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.856,
+   "seconds": 0.711,
    "tail": [
     "   |",
     "15 |  while col < n { if seguro(reinas, fila, col) { reinas[fila] = col; total += contar(n, fila + 1, mut reinas) }; col += 1 }",
@@ -461,7 +424,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.766,
+   "seconds": 0.808,
    "tail": [
     "3 |  let v = ordenar([5, 1, 4, 1, 3])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -474,7 +437,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.098,
+   "seconds": 0.786,
    "tail": [
     "3 |  let v = ordenar([9, 2, 7, 2])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -487,7 +450,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.578,
+   "seconds": 0.79,
    "tail": [
     "3 |  let v = ordenar([3, 3, 1, 8])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -500,7 +463,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.804,
+   "seconds": 2.197,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -510,7 +473,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.117,
+   "seconds": 1.1,
    "tail": [
     "3 |  let v = ordenar([7, 2, 9, 4, 2])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -523,7 +486,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.928,
+   "seconds": 1.187,
    "tail": [
     "4 |  let r = inorden(n, 0, [])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -536,7 +499,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.119,
+   "seconds": 1.295,
    "tail": [
     "3 |  let m = hanoi(3, 0, 2, 1, [])",
     "  hint: write `mut <arg>` at the call site (never `<arg>: mut`); if `<arg>` is a parameter of this function, mark it `mut p: T` in the signature too",
@@ -549,7 +512,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.007,
+   "seconds": 1.284,
    "tail": [
     "15 |     defecto",
     "  hint: change parameter `defecto` to `move defecto: T` (and pass `move` at call sites), or pass `defecto.clone()` here",
@@ -562,7 +525,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.297,
+   "seconds": 2.816,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -572,7 +535,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.911,
+   "seconds": 2.703,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -582,7 +545,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.269,
+   "seconds": 2.736,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -592,7 +555,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.581,
+   "seconds": 2.305,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -602,7 +565,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.52,
+   "seconds": 1.299,
    "tail": [
     "7 | pub fn poner(mut c: Config, clave: str, valor: u64) { c.pares.push(Par { clave: clave, valor: valor }) }",
     "  hint: change parameter `clave` to `move clave: T` (and pass `move` at call sites), or pass `clave.clone()` here",
@@ -615,7 +578,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.023,
+   "seconds": 2.808,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -625,7 +588,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.033,
+   "seconds": 1.068,
    "tail": [
     "  |",
     "8 | pub fn diario(hora: u64, minuto: u64) -> Cron { Cron { minuto: minuto, hora: hora } }",
@@ -638,7 +601,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 6.512,
+   "seconds": 1.993,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -648,7 +611,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.472,
+   "seconds": 2.41,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -658,7 +621,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.04,
+   "seconds": 2.486,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -668,7 +631,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 6.306,
+   "seconds": 2.289,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -678,7 +641,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.091,
+   "seconds": 2.417,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -688,7 +651,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.266,
+   "seconds": 2.39,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -698,7 +661,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.203,
+   "seconds": 2.198,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -708,7 +671,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.403,
+   "seconds": 1.125,
    "tail": [
     "9 | pub fn ultimo(r: Ruta) -> Option<str> { if r.segmentos.len() == 0 { .None } else { .Some(r.segmentos[r.segmentos.len() - 1]) } }",
     "  hint: change parameter `r` to `move r: T` (and pass `move` at call sites), or pass `r.clone()` here",
@@ -721,7 +684,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 5.109,
+   "seconds": 2.09,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -731,7 +694,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.999,
+   "seconds": 2.278,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -741,7 +704,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.807,
+   "seconds": 2.383,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -751,7 +714,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 4.363,
+   "seconds": 1.099,
    "tail": [
     "10 |     defecto",
     "  hint: change parameter `defecto` to `move defecto: T` (and pass `move` at call sites), or pass `defecto.clone()` here",
@@ -761,322 +724,202 @@
   },
   {
    "pkg": "biologia/adn",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.204,
+   "seconds": 2.34,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/adn/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/anatomia-plantas",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.488,
+   "seconds": 2.017,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/anatomia-plantas/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/bacterias",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.424,
+   "seconds": 1.909,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/bacterias/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/cadena-alimentaria",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.383,
+   "seconds": 2.184,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/cadena-alimentaria/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/celula",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.711,
+   "seconds": 2.025,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/celula/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/ciclo-biologico-agua",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.98,
+   "seconds": 2.13,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/ciclo-biologico-agua/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/ciclo-carbono",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.797,
+   "seconds": 2.074,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/ciclo-carbono/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/ciclo-nitrogeno",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.791,
+   "seconds": 2.113,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/ciclo-nitrogeno/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/clasificacion-animales",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.812,
+   "seconds": 2.15,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/clasificacion-animales/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/conservacion",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.108,
+   "seconds": 2.244,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/conservacion/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/ecosistemas",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.435,
+   "seconds": 2.275,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/ecosistemas/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/evolucion",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.235,
+   "seconds": 2.195,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/evolucion/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/fotosintesis",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.398,
+   "seconds": 2.064,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/fotosintesis/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/genetica-mendeliana",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.845,
+   "seconds": 2.335,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/genetica-mendeliana/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/hongos",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.878,
+   "seconds": 2.152,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/hongos/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/indices-biodiversidad",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.974,
+   "seconds": 2.099,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/indices-biodiversidad/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/microbiologia",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.973,
+   "seconds": 2.325,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/microbiologia/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/proteinas",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.89,
+   "seconds": 2.591,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/proteinas/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/respiracion",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 0.877,
+   "seconds": 2.485,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/respiracion/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "biologia/virus",
-   "ok": false,
-   "code": 2,
+   "ok": true,
+   "code": 0,
    "timeout": false,
-   "seconds": 1.071,
+   "seconds": 2.8,
    "tail": [
-    "query-v2 test scope=workspace",
-    "refused request: /home/hatch/workspace/blood-paquetes/biologia/virus/package.blood: 1:9: expected end of file after the value",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "formato_package_blood",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1084,9 +927,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.811,
+   "seconds": 2.007,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1094,9 +937,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.103,
+   "seconds": 2.256,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1104,9 +947,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.71,
+   "seconds": 2.377,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1114,9 +957,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.478,
+   "seconds": 2.922,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1124,9 +967,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.708,
+   "seconds": 3.0,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1134,9 +977,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.612,
+   "seconds": 2.686,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1144,9 +987,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.718,
+   "seconds": 3.1,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1154,9 +997,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.989,
+   "seconds": 2.4,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1164,9 +1007,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.098,
+   "seconds": 3.197,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1174,9 +1017,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.796,
+   "seconds": 2.961,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1184,9 +1027,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.68,
+   "seconds": 2.434,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1194,9 +1037,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.979,
+   "seconds": 3.103,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1204,9 +1047,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.971,
+   "seconds": 2.935,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1214,9 +1057,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.312,
+   "seconds": 2.826,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1224,9 +1067,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.122,
+   "seconds": 2.7,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1234,9 +1077,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.911,
+   "seconds": 3.11,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1244,9 +1087,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.813,
+   "seconds": 3.001,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1254,9 +1097,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.722,
+   "seconds": 2.622,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1264,9 +1107,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.014,
+   "seconds": 2.465,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1274,9 +1117,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.716,
+   "seconds": 3.2,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1284,9 +1127,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.302,
+   "seconds": 3.735,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1294,9 +1137,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.79,
+   "seconds": 2.492,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1304,9 +1147,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.516,
+   "seconds": 3.133,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1314,9 +1157,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.313,
+   "seconds": 2.703,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -1324,373 +1167,13 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.869,
+   "seconds": 2.905,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
    "pkg": "clima/erosion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.802,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/estaciones",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 1.585,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/fases-lunares",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 1.191,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/fotoperiodo",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.605,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/horas-sol",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.999,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/huella-carbono-finca",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.494,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/humedad-relativa",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 1.095,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/indices-biodiversidad",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.895,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/nino-nina",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.492,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/polinizadores",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.791,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/presion-atmosferica",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 1.187,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/punto-rocio",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 1.276,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/radiacion-solar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.914,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/temperatura-altitud",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 1.328,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "clima/viento",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.939,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cocina/agua-hogar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 5.994,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/compost-hogar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.086,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/compras-mercado",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 8.997,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/conservacion-alimentos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 5.02,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/conversiones-cocina",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.961,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/costura-basica",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 5.991,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/energia-hogar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.948,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/inventario-despensa",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.21,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/jardineria-hogar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.703,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/lavado-ropa",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.338,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/limpieza-rutinas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.991,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/mascotas-cuidado",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.152,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/nevera-organizacion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.765,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/planchado",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.626,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/presupuesto-hogar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.978,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/recetas-escalado",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.634,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/reciclaje",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.87,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/seguridad-hogar",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.202,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/temperaturas-horno",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.471,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cocina/tiempos-coccion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 5.108,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/aislamiento",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.298,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/cemento",
    "ok": true,
    "code": 0,
    "timeout": false,
@@ -1700,1137 +1183,127 @@
    ]
   },
   {
-   "pkg": "construccion/cimientos-estructura",
+   "pkg": "clima/estaciones",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.892,
+   "seconds": 2.795,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/columnas-estructura",
+   "pkg": "clima/fases-lunares",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.335,
+   "seconds": 2.889,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/concreto-mezclas",
+   "pkg": "clima/fotoperiodo",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.123,
+   "seconds": 2.8,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/electricidad-hogar",
+   "pkg": "clima/horas-sol",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.988,
+   "seconds": 2.385,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/escaleras",
+   "pkg": "clima/huella-carbono-finca",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.33,
+   "seconds": 2.969,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/griferia",
+   "pkg": "clima/humedad-relativa",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.829,
+   "seconds": 3.369,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/iluminacion",
+   "pkg": "clima/indices-biodiversidad",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.304,
+   "seconds": 3.511,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "construccion/ladrillos",
+   "pkg": "clima/nino-nina",
    "ok": true,
    "code": 0,
-   "timeout": false,
-   "seconds": 4.283,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/muros",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.317,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/pintura",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.737,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/pisos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.868,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/plomeria",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.382,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/puertas-ventanas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.368,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/seguridad-obra",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.842,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/techos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.876,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/tuberias",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.315,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/ventilacion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.064,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "construccion/vigas-estructura",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 4.276,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "cripto/adler",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.595,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/aleatoriedad-semilla-congruencial",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.176,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/base32",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.182,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/base58",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.585,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/base85",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.001,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/checksums",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.203,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/cifrado-cesar",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.798,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/crc32",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.0,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/entropia",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.342,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/fisher-yates",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.544,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/fnv",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.498,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/hamming",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.403,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/murmur-conceptual",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.303,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/percent-encoding",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.603,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/punycode-basico",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.056,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/reed-solomon-conceptual",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.382,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/sustitucion",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 3.339,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/transposicion",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.504,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cripto/vigenere",
-   "ok": false,
-   "code": 2,
    "timeout": false,
    "seconds": 3.405,
    "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "cripto/xor",
-   "ok": false,
-   "code": 2,
-   "timeout": false,
-   "seconds": 2.599,
-   "tail": [
-    "  |",
-    "2 | fn principal(entrada: String) -> String {",
-    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
-   ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
-  },
-  {
-   "pkg": "cultivos/aguacate",
+   "pkg": "clima/polinizadores",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.506,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/cacao",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.817,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/cana-panelera",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.59,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/cebolla",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.902,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/citricos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.82,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/coco",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.709,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/forestales",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.575,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/frijol",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.866,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/granadilla",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.51,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/guayaba",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.483,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/lulo",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.624,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/maiz",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.613,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/mango",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.72,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/maracuya",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.485,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/mora",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.794,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/papa",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.436,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/papaya",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.687,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/pina",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.492,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/tomate",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.501,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "cultivos/yuca",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 0.566,
-   "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
-   ]
-  },
-  {
-   "pkg": "datos/cuota-libre",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 9.765,
+   "seconds": 3.384,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "datos/datos/datos_agrupaciones",
+   "pkg": "clima/presion-atmosferica",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.821,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_aleatorios",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.413,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_conjuntos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.087,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_correlacion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.024,
+   "seconds": 3.23,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "datos/datos/datos_csv",
+   "pkg": "clima/punto-rocio",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.702,
-   "tail": [
-    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_desviacion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.784,
+   "seconds": 2.533,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "datos/datos/datos_filtros",
+   "pkg": "clima/radiacion-solar",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.497,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_histogramas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.698,
+   "seconds": 3.33,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
-   "pkg": "datos/datos/datos_json",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.485,
-   "tail": [
-    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_limpieza",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.47,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_matrices",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.525,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_mediana",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.293,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_percentiles",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.3,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_promedios",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.796,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_regresion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.51,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_series",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.199,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_tabla",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.62,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_tipos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.615,
-   "tail": [
-    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_unidades",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.999,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/datos/datos_vectores",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.132,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "datos/ritmo-requerido",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.686,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_arbitraje",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.583,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_atletismo",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.023,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_calentamiento",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.023,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_ciclismo",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.316,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_entrenamiento",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.886,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_esports",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.725,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_estadisticas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.048,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_estiramiento",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.994,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_extremos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.677,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_futbol_reglas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.968,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_hidratacion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.777,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_lesiones",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.972,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_ligas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.458,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_natacion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.9,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_nutricion",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.394,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_olimpiadas",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.847,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_patinaje",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.741,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_posiciones",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.538,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_records",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 2.996,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_torneos",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.105,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "educacion/pkgs/01-educacion/01-nota-porcentaje",
-   "ok": true,
-   "code": 0,
-   "timeout": false,
-   "seconds": 3.019,
-   "tail": [
-    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ]
-  },
-  {
-   "pkg": "educacion/pkgs/01-educacion/02-promedio-ponderado",
+   "pkg": "clima/temperatura-altitud",
    "ok": true,
    "code": 0,
    "timeout": false,
@@ -2840,11 +1313,1300 @@
    ]
   },
   {
+   "pkg": "clima/viento",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.198,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/agua-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.692,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/compost-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.744,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/compras-mercado",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.107,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/conservacion-alimentos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.365,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/conversiones-cocina",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.281,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/costura-basica",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.201,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/energia-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.286,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/inventario-despensa",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.099,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/jardineria-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.397,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/lavado-ropa",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.237,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/limpieza-rutinas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.297,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/mascotas-cuidado",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.198,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/nevera-organizacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.384,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/planchado",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.026,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/presupuesto-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.095,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/recetas-escalado",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.363,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/reciclaje",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.919,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/seguridad-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.97,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/temperaturas-horno",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.057,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cocina/tiempos-coccion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.168,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/aislamiento",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.387,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/cemento",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.482,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/cimientos-estructura",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.133,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/columnas-estructura",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.134,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/concreto-mezclas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.106,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/electricidad-hogar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.946,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/escaleras",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.229,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/griferia",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.073,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/iluminacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.101,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/ladrillos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.285,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/muros",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.12,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/pintura",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.277,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/pisos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.097,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/plomeria",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.115,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/puertas-ventanas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.186,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/seguridad-obra",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.999,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/techos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.015,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/tuberias",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.12,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/ventilacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.077,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "construccion/vigas-estructura",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.937,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/adler-suma",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.393,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/aleatoriedad-lcg",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.987,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/base32",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.608,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/base58",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.656,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/base85",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.623,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/cesar",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.65,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/checksum-mod256",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.418,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/crc32",
+   "ok": false,
+   "code": 2,
+   "timeout": false,
+   "seconds": 0.787,
+   "tail": [
+    "  |",
+    "2 | fn principal(entrada: String) -> String {",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ],
+   "causa": "check:syntax_error"
+  },
+  {
+   "pkg": "cripto/crc8",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.994,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/entropia-logaritmica",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 5.116,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/fisher-yates-indice",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.099,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/fnv-hash",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.379,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/frecuencia-letras",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.417,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/hamming-distancia",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.767,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/murmur-conceptual",
+   "ok": false,
+   "code": 2,
+   "timeout": false,
+   "seconds": 0.628,
+   "tail": [
+    "  |",
+    "2 | fn principal(entrada: String) -> String {",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ],
+   "causa": "check:syntax_error"
+  },
+  {
+   "pkg": "cripto/percent-encoding",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.235,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/punycode-basico",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.363,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/reed-solomon-conceptual",
+   "ok": false,
+   "code": 2,
+   "timeout": false,
+   "seconds": 0.945,
+   "tail": [
+    "  |",
+    "2 | fn principal(entrada: String) -> String {",
+    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+   ],
+   "causa": "check:syntax_error"
+  },
+  {
+   "pkg": "cripto/rot13",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.816,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/sustitucion-atbash",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.608,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/transposicion-indice",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.088,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/vigenere",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.08,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cripto/xor-byte",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.806,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/aguacate",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.025,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/cacao",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.083,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/cana-panelera",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.768,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/cebolla",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.576,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/citricos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.065,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/coco",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.283,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/forestales",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.2,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/frijol",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.0,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/granadilla",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.114,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/guayaba",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.004,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/lulo",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.98,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/maiz",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 4.017,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/mango",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.033,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/maracuya",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.8,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/mora",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.595,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/papa",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.985,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/papaya",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.305,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/pina",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.182,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/tomate",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.503,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "cultivos/yuca",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.063,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/cuota-libre",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.542,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_agrupaciones",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.318,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_aleatorios",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.317,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_conjuntos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.366,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_correlacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.006,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_csv",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.137,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_desviacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.016,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_filtros",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.957,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_histogramas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.014,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_json",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.629,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_limpieza",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.114,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_matrices",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.926,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_mediana",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.1,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_percentiles",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.09,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_promedios",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.088,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_regresion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.895,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_series",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.072,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_tabla",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.016,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_tipos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.439,
+   "tail": [
+    "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_unidades",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.011,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/datos/datos_vectores",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.198,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "datos/ritmo-requerido",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.1,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_arbitraje",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.072,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_atletismo",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.084,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_calentamiento",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.299,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_ciclismo",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.992,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_entrenamiento",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.919,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_esports",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.012,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_estadisticas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.128,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_estiramiento",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.016,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_extremos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.085,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_futbol_reglas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.991,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_hidratacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.005,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_lesiones",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.898,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_ligas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.302,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_natacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.276,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_nutricion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.217,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_olimpiadas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.877,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_patinaje",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.075,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_posiciones",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.194,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_records",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.994,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "deporte/blood-paquetes-deporte-2026-12-29/deporte/deporte_torneos",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.067,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/01-nota-porcentaje",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.126,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "educacion/pkgs/01-educacion/02-promedio-ponderado",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.216,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
    "pkg": "educacion/pkgs/01-educacion/03-escala-nota-cinco",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.693,
+   "seconds": 2.105,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2854,7 +2616,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.988,
+   "seconds": 2.104,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2864,7 +2626,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.702,
+   "seconds": 2.187,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2874,7 +2636,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.821,
+   "seconds": 2.1,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2884,7 +2646,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.49,
+   "seconds": 1.912,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2894,7 +2656,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.156,
+   "seconds": 2.605,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2904,7 +2666,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.267,
+   "seconds": 2.372,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2914,7 +2676,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.805,
+   "seconds": 2.403,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2924,7 +2686,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.815,
+   "seconds": 1.013,
    "tail": [
     "  |",
     "3 | /// Avance de lectura de un libro: porcentaje leído y páginas restantes.",
@@ -2937,7 +2699,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.702,
+   "seconds": 1.318,
    "tail": [
     "  |",
     "3 | /// Palabras por capítulo y estimación de capítulos de un manuscrito.",
@@ -2950,7 +2712,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.694,
+   "seconds": 1.282,
    "tail": [
     "  |",
     "3 | /// Dígito de control ISBN-10 a partir de los nueve primeros dígitos",
@@ -2963,7 +2725,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.102,
+   "seconds": 1.187,
    "tail": [
     "  |",
     "3 | /// Dígito de control ISSN a partir de los siete primeros dígitos",
@@ -2976,7 +2738,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.98,
+   "seconds": 1.627,
    "tail": [
     "  |",
     "3 | /// Ritmo de lectura: páginas por día necesarias y días para terminar.",
@@ -2989,7 +2751,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.383,
+   "seconds": 2.814,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -2999,7 +2761,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.085,
+   "seconds": 2.18,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3009,7 +2771,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.424,
+   "seconds": 2.477,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3019,7 +2781,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.81,
+   "seconds": 2.206,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3029,7 +2791,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.095,
+   "seconds": 2.7,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3039,55 +2801,46 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.521,
+   "seconds": 0.673,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/cables-calibres",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.672,
+   "seconds": 1.189,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/capacitores",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.997,
+   "seconds": 1.285,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/capacitores-paralelo",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.672,
+   "seconds": 2.793,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3097,7 +2850,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 5.277,
+   "seconds": 2.725,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3107,39 +2860,33 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.788,
+   "seconds": 1.783,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/energia",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.643,
+   "seconds": 1.532,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/energia-electrica",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.233,
+   "seconds": 2.621,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3149,23 +2896,20 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.812,
+   "seconds": 1.23,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/frecuencia-periodo",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.62,
+   "seconds": 2.601,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3175,39 +2919,33 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.556,
+   "seconds": 1.168,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/fusibles",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.078,
+   "seconds": 1.191,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/inductor-energia",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.001,
+   "seconds": 2.505,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3217,39 +2955,33 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.502,
+   "seconds": 1.261,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/led",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.018,
+   "seconds": 1.126,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/led-resistencia",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.3,
+   "seconds": 2.684,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3259,9 +2991,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.735,
+   "seconds": 2.807,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3269,39 +3001,33 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.401,
+   "seconds": 1.04,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/potencia",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.8,
+   "seconds": 1.073,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/potencia-electrica",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.882,
+   "seconds": 2.485,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3311,23 +3037,20 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.487,
+   "seconds": 1.088,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/resistencias-paralelo",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.417,
+   "seconds": 2.414,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3337,7 +3060,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.116,
+   "seconds": 2.518,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3347,55 +3070,46 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.962,
+   "seconds": 1.289,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/seguridad-electrica",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.431,
+   "seconds": 1.189,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/sensores",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.065,
+   "seconds": 1.473,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/transformador",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.593,
+   "seconds": 3.117,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3405,57 +3119,48 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.819,
+   "seconds": 1.117,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/transistores",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.815,
+   "seconds": 1.507,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "electronica/voltaje-corriente",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.102,
+   "seconds": 1.181,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "energia/acueducto-veredal",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.518,
+   "seconds": 2.899,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3463,9 +3168,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.772,
+   "seconds": 2.515,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3473,9 +3178,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.691,
+   "seconds": 2.883,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3483,9 +3188,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.426,
+   "seconds": 3.198,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3493,9 +3198,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.605,
+   "seconds": 2.903,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3503,9 +3208,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.582,
+   "seconds": 3.807,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3513,9 +3218,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.81,
+   "seconds": 3.67,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3523,9 +3228,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.907,
+   "seconds": 3.398,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3533,9 +3238,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.686,
+   "seconds": 2.645,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3543,9 +3248,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.927,
+   "seconds": 2.209,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3553,9 +3258,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.689,
+   "seconds": 2.312,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3563,9 +3268,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.62,
+   "seconds": 3.474,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3573,9 +3278,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.775,
+   "seconds": 3.568,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3583,9 +3288,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.584,
+   "seconds": 3.283,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3593,9 +3298,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.719,
+   "seconds": 3.442,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3603,9 +3308,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.571,
+   "seconds": 3.434,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3613,9 +3318,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.777,
+   "seconds": 2.972,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3623,9 +3328,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.591,
+   "seconds": 2.301,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3633,9 +3338,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.432,
+   "seconds": 1.993,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3643,9 +3348,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.496,
+   "seconds": 2.335,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3653,7 +3358,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.739,
+   "seconds": 2.871,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3663,7 +3368,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.379,
+   "seconds": 2.728,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3673,7 +3378,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.605,
+   "seconds": 2.703,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3683,7 +3388,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.821,
+   "seconds": 2.304,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3693,7 +3398,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.027,
+   "seconds": 2.027,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3703,7 +3408,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.804,
+   "seconds": 1.91,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3713,7 +3418,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.935,
+   "seconds": 1.897,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3723,7 +3428,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.96,
+   "seconds": 2.27,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3733,7 +3438,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.182,
+   "seconds": 2.21,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3743,7 +3448,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.171,
+   "seconds": 2.017,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3753,7 +3458,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.517,
+   "seconds": 2.118,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3763,7 +3468,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.356,
+   "seconds": 2.683,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3773,7 +3478,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.731,
+   "seconds": 2.41,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3783,7 +3488,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.421,
+   "seconds": 2.189,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3793,7 +3498,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.897,
+   "seconds": 2.116,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3803,7 +3508,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.536,
+   "seconds": 2.3,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3813,7 +3518,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.695,
+   "seconds": 2.577,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3823,7 +3528,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.549,
+   "seconds": 2.286,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3833,7 +3538,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.949,
+   "seconds": 2.559,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3843,7 +3548,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.681,
+   "seconds": 2.689,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -3853,9 +3558,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.509,
+   "seconds": 2.297,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3863,9 +3568,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.831,
+   "seconds": 2.957,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3873,9 +3578,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.659,
+   "seconds": 2.68,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3883,9 +3588,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.571,
+   "seconds": 2.325,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3893,9 +3598,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.607,
+   "seconds": 4.029,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3903,9 +3608,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.5,
+   "seconds": 4.13,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3913,9 +3618,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.818,
+   "seconds": 3.896,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3923,9 +3628,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.582,
+   "seconds": 2.601,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3933,9 +3638,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.677,
+   "seconds": 2.472,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3943,9 +3648,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.609,
+   "seconds": 2.514,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3953,9 +3658,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.487,
+   "seconds": 4.108,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3963,9 +3668,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.501,
+   "seconds": 4.011,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3973,9 +3678,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.572,
+   "seconds": 3.969,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3983,9 +3688,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.323,
+   "seconds": 3.913,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -3993,9 +3698,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.494,
+   "seconds": 3.834,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4003,9 +3708,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.609,
+   "seconds": 3.716,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4013,9 +3718,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.513,
+   "seconds": 4.266,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4023,9 +3728,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.727,
+   "seconds": 4.202,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4033,9 +3738,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.504,
+   "seconds": 4.139,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4043,9 +3748,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.694,
+   "seconds": 4.113,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4053,7 +3758,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.963,
+   "seconds": 2.018,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4063,7 +3768,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.856,
+   "seconds": 2.015,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4073,7 +3778,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.102,
+   "seconds": 1.061,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4083,7 +3788,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.914,
+   "seconds": 1.067,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4093,7 +3798,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.013,
+   "seconds": 2.345,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4103,7 +3808,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.835,
+   "seconds": 2.119,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4113,7 +3818,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.504,
+   "seconds": 2.273,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4123,7 +3828,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.026,
+   "seconds": 2.292,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4133,7 +3838,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.894,
+   "seconds": 2.483,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4143,7 +3848,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.275,
+   "seconds": 2.323,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4153,7 +3858,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.107,
+   "seconds": 2.197,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4163,7 +3868,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.47,
+   "seconds": 2.08,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4173,7 +3878,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.923,
+   "seconds": 2.022,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4183,7 +3888,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.668,
+   "seconds": 1.868,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4193,7 +3898,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.196,
+   "seconds": 1.996,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4203,7 +3908,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.116,
+   "seconds": 2.079,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4213,7 +3918,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.349,
+   "seconds": 2.005,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4223,7 +3928,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.018,
+   "seconds": 1.98,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4233,7 +3938,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.31,
+   "seconds": 1.823,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4243,9 +3948,149 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.549,
+   "seconds": 2.013,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/acentuacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.316,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/comprension-lectora",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.023,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/consonantes",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.417,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/conteo-palabras",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.226,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/conteo-silabas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.495,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/distancia-edicion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.301,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/diversidad-lexica",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.975,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/frecuencia-letras",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.084,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/legibilidad",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.991,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/longitud-palabra",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.967,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/mayusculas",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.809,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/oraciones",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.1,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/ortografia",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.752,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/palindromo",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.598,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -4253,7 +4098,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.641,
+   "seconds": 0.066,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/01-nivel-cefr-por-puntaje/package.blood: 1:48: expected comma, newline or }",
@@ -4266,7 +4111,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.726,
+   "seconds": 0.021,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/02-cobertura-lexica/package.blood: 1:42: expected comma, newline or }",
@@ -4279,7 +4124,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.062,
+   "seconds": 0.017,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/03-vocabulario-activo/package.blood: 1:44: expected comma, newline or }",
@@ -4292,7 +4137,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.53,
+   "seconds": 0.01,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/04-tiempo-meta-palabras/package.blood: 1:46: expected comma, newline or }",
@@ -4305,7 +4150,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.514,
+   "seconds": 0.016,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/05-aciertos-examen-idioma/package.blood: 1:48: expected comma, newline or }",
@@ -4318,7 +4163,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.587,
+   "seconds": 0.013,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/06-repeticiones-memorizar/package.blood: 1:48: expected comma, newline or }",
@@ -4331,7 +4176,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.872,
+   "seconds": 0.057,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/07-velocidad-lectura-idioma/package.blood: 1:50: expected comma, newline or }",
@@ -4344,7 +4189,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.879,
+   "seconds": 0.056,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/08-palabras-nuevas-plan/package.blood: 1:46: expected comma, newline or }",
@@ -4357,7 +4202,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.416,
+   "seconds": 0.011,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/09-comprension-auditiva/package.blood: 1:46: expected comma, newline or }",
@@ -4370,7 +4215,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.728,
+   "seconds": 0.017,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/01-idiomas/10-progreso-nivel/package.blood: 1:40: expected comma, newline or }",
@@ -4383,7 +4228,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.42,
+   "seconds": 0.021,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/11-tiempo-por-diapositiva/package.blood: 1:48: expected comma, newline or }",
@@ -4396,7 +4241,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.634,
+   "seconds": 0.01,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/12-palabras-guion/package.blood: 1:40: expected comma, newline or }",
@@ -4409,7 +4254,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.694,
+   "seconds": 0.018,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/13-segmentos-sms/package.blood: 1:39: expected comma, newline or }",
@@ -4422,7 +4267,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.575,
+   "seconds": 0.012,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/14-tasa-respuesta/package.blood: 1:40: expected comma, newline or }",
@@ -4435,7 +4280,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.608,
+   "seconds": 0.047,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/15-alcance-audiencia/package.blood: 1:43: expected comma, newline or }",
@@ -4448,7 +4293,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.798,
+   "seconds": 0.009,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/16-tiempo-transferencia/package.blood: 1:46: expected comma, newline or }",
@@ -4461,7 +4306,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.009,
+   "seconds": 0.058,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/17-clase-latencia/package.blood: 1:40: expected comma, newline or }",
@@ -4474,7 +4319,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.803,
+   "seconds": 0.01,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/18-horas-reuniones-semana/package.blood: 1:48: expected comma, newline or }",
@@ -4487,7 +4332,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.806,
+   "seconds": 0.01,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/19-duracion-llamada-costo/package.blood: 1:48: expected comma, newline or }",
@@ -4500,7 +4345,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 0.794,
+   "seconds": 0.019,
    "tail": [
     "query-v2 test scope=workspace",
     "refused request: /home/hatch/workspace/blood-paquetes/idiomas/paquete/pkgs/02-comunicacion/20-mensajes-por-hora/package.blood: 1:43: expected comma, newline or }",
@@ -4509,11 +4354,71 @@
    "causa": "formato_package_blood"
   },
   {
+   "pkg": "idiomas/repeticion-palabras",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.911,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/riqueza-vocabulario",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.996,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/signos-puntuacion",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.567,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/traduccion-cobertura",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.138,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/velocidad-lectura",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.087,
+   "tail": [
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "idiomas/vocales",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.881,
+   "tail": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
    "pkg": "juegos/ahorcado",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.911,
+   "seconds": 1.182,
    "tail": [
     "   |",
     "10 | pub fn gano(palabra: Vec<i64>, intentos: Vec<i64>) -> bool { aciertos(palabra, intentos) == palabra.len() }",
@@ -4526,7 +4431,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.107,
+   "seconds": 2.113,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4536,7 +4441,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.413,
+   "seconds": 1.379,
    "tail": [
     "  |",
     "9 | pub fn faltan(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { carton.len() - aciertos(carton, sorteados) }",
@@ -4549,7 +4454,7 @@
    "ok": false,
    "code": 1,
    "timeout": false,
-   "seconds": 6.682,
+   "seconds": 2.653,
    "tail": [
     "20 != 21",
     "  rerun: blood test 'blackjack_puntuacion.caso real blackjack-puntuacion' --engine native",
@@ -4562,7 +4467,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.656,
+   "seconds": 2.388,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4572,7 +4477,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.349,
+   "seconds": 1.326,
    "tail": [
     "  |",
     "4 | pub fn en(t: Vec<i64>, fila: i64, col: i64) -> i64 { if fila < 0 || fila >= 6 || col < 0 || col >= 7 { return 0 }; t[fila * 7 + col] }",
@@ -4585,7 +4490,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.8,
+   "seconds": 1.564,
    "tail": [
     "   |",
     "11 |   if celdas[p] { return false }; i += 1 }; true }",
@@ -4598,7 +4503,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.888,
+   "seconds": 2.493,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4608,7 +4513,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.284,
+   "seconds": 2.628,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4618,7 +4523,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.985,
+   "seconds": 2.198,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4628,7 +4533,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.01,
+   "seconds": 1.11,
    "tail": [
     "  |",
     "4 | pub fn libre(celdas: Vec<bool>, ancho: i64, idx: i64) -> bool { idx >= 0 && idx < celdas.len() && celdas[idx] == false }",
@@ -4641,7 +4546,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.034,
+   "seconds": 2.487,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4651,7 +4556,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.536,
+   "seconds": 2.413,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4661,7 +4566,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.206,
+   "seconds": 2.521,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4671,7 +4576,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.101,
+   "seconds": 1.398,
    "tail": [
     "   |",
     "11 |  while i + 1 < t.len() { if t[i] != i + 1 { return false }; i += 1 }",
@@ -4684,7 +4589,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.71,
+   "seconds": 3.185,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4694,7 +4599,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.723,
+   "seconds": 1.861,
    "tail": [
     "   |",
     "14 |   if ok { return i }; i += 1 }; 0 - 1 }",
@@ -4707,7 +4612,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.023,
+   "seconds": 2.399,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4717,7 +4622,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.795,
+   "seconds": 1.324,
    "tail": [
     "   |",
     "12 |  while i >= 0 && torre[i] == torre[torre.len() - 1] { c += 1; i -= 1 }; c }",
@@ -4730,7 +4635,7 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.91,
+   "seconds": 1.392,
    "tail": [
     "  |",
     "4 | pub fn linea(t: Vec<i64>, a: i64, b: i64, c: i64) -> i64 { if t[a] != 0 && t[a] == t[b] && t[b] == t[c] { return t[a] }; 0 }",
@@ -4743,7 +4648,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.601,
+   "seconds": 2.137,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4753,7 +4658,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.204,
+   "seconds": 2.291,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4763,7 +4668,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.088,
+   "seconds": 2.215,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4773,7 +4678,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.725,
+   "seconds": 2.429,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4783,7 +4688,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.788,
+   "seconds": 1.987,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4793,7 +4698,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.81,
+   "seconds": 2.285,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4803,7 +4708,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.788,
+   "seconds": 2.084,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4813,7 +4718,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.806,
+   "seconds": 2.097,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4823,7 +4728,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.991,
+   "seconds": 2.108,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4833,7 +4738,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.199,
+   "seconds": 2.298,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4843,7 +4748,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.692,
+   "seconds": 1.997,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4853,7 +4758,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.682,
+   "seconds": 2.011,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4863,7 +4768,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.1,
+   "seconds": 1.921,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4873,7 +4778,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.889,
+   "seconds": 2.198,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4883,7 +4788,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.485,
+   "seconds": 2.176,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4893,7 +4798,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.177,
+   "seconds": 1.929,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4903,7 +4808,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.814,
+   "seconds": 2.292,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4913,7 +4818,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.8,
+   "seconds": 2.372,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4923,7 +4828,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.318,
+   "seconds": 2.3,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4933,7 +4838,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.299,
+   "seconds": 2.091,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4943,7 +4848,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.12,
+   "seconds": 1.999,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4953,7 +4858,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.066,
+   "seconds": 2.271,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4963,7 +4868,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.731,
+   "seconds": 2.014,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4973,7 +4878,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.904,
+   "seconds": 2.131,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4983,7 +4888,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.554,
+   "seconds": 1.988,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -4993,7 +4898,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.934,
+   "seconds": 1.912,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5003,7 +4908,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.525,
+   "seconds": 1.98,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5013,7 +4918,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.222,
+   "seconds": 2.012,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5023,7 +4928,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.506,
+   "seconds": 2.202,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5033,7 +4938,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.568,
+   "seconds": 2.071,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5043,7 +4948,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.366,
+   "seconds": 2.288,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5053,7 +4958,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.419,
+   "seconds": 2.21,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5063,7 +4968,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.949,
+   "seconds": 2.012,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5073,7 +4978,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.9,
+   "seconds": 2.314,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5083,7 +4988,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.32,
+   "seconds": 2.167,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5093,7 +4998,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.965,
+   "seconds": 2.243,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5103,7 +5008,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.223,
+   "seconds": 2.224,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5113,7 +5018,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.091,
+   "seconds": 2.303,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5123,7 +5028,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.43,
+   "seconds": 2.724,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5133,7 +5038,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.895,
+   "seconds": 2.312,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5143,7 +5048,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.701,
+   "seconds": 2.129,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5153,7 +5058,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.997,
+   "seconds": 2.186,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5163,7 +5068,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.598,
+   "seconds": 2.187,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5173,7 +5078,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.272,
+   "seconds": 2.178,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5183,7 +5088,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.915,
+   "seconds": 1.996,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5193,7 +5098,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.117,
+   "seconds": 2.291,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5203,7 +5108,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.376,
+   "seconds": 2.369,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5213,7 +5118,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 1.927,
+   "seconds": 2.121,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5223,7 +5128,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.817,
+   "seconds": 2.382,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5233,7 +5138,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.726,
+   "seconds": 2.204,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5243,7 +5148,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.69,
+   "seconds": 2.192,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5253,7 +5158,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.227,
+   "seconds": 1.991,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5263,7 +5168,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.01,
+   "seconds": 2.117,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5273,7 +5178,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.615,
+   "seconds": 1.952,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5283,7 +5188,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.582,
+   "seconds": 2.011,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5293,7 +5198,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.777,
+   "seconds": 1.802,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5303,7 +5208,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.883,
+   "seconds": 1.891,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5313,7 +5218,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.853,
+   "seconds": 1.905,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5323,7 +5228,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.587,
+   "seconds": 2.081,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5333,7 +5238,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.688,
+   "seconds": 1.924,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5343,9 +5248,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.31,
+   "seconds": 2.419,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5353,7 +5258,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 11.811,
+   "seconds": 2.209,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5363,7 +5268,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 11.89,
+   "seconds": 2.032,
    "tail": [
     "ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0"
    ]
@@ -5373,9 +5278,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.415,
+   "seconds": 2.213,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5383,9 +5288,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.479,
+   "seconds": 4.317,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5393,9 +5298,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.539,
+   "seconds": 2.099,
    "tail": [
-    "ok listed=0 picked=6 executed=0 passed=6 failed=0 skipped=0 refused=0 cached=6"
+    "ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5403,9 +5308,19 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.508,
+   "seconds": 1.918,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "r-blood/r-data-table",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 1.867,
+   "tail": [
+    "ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5413,9 +5328,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.704,
+   "seconds": 3.163,
    "tail": [
-    "ok listed=0 picked=3 executed=0 passed=3 failed=0 skipped=0 refused=0 cached=3"
+    "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5423,9 +5338,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.517,
+   "seconds": 1.68,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5433,9 +5348,19 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.416,
+   "seconds": 3.275,
    "tail": [
-    "ok listed=0 picked=7 executed=0 passed=7 failed=0 skipped=0 refused=0 cached=7"
+    "ok listed=0 picked=7 executed=7 passed=7 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "r-blood/r-lubridate",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.283,
+   "tail": [
+    "ok listed=0 picked=27 executed=27 passed=27 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5443,9 +5368,29 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.466,
+   "seconds": 2.792,
    "tail": [
-    "ok listed=0 picked=9 executed=0 passed=9 failed=0 skipped=0 refused=0 cached=9"
+    "ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "r-blood/r-stringr",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 2.999,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "pkg": "r-blood/r-tidyr",
+   "ok": true,
+   "code": 0,
+   "timeout": false,
+   "seconds": 3.486,
+   "tail": [
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5453,201 +5398,165 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.601,
+   "seconds": 0.907,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/cabeceras-http",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.693,
+   "seconds": 1.167,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/cache-http",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.361,
+   "seconds": 1.298,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/codigos-http",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.713,
+   "seconds": 1.099,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/cookies",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.571,
+   "seconds": 1.3,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/cors",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.911,
+   "seconds": 1.204,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/dns-basico",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.1,
+   "seconds": 1.914,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/etag",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.707,
+   "seconds": 1.912,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/hexadecimal",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.726,
+   "seconds": 1.033,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/ip-cidr",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.694,
+   "seconds": 1.6,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/jwt-estructura",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.707,
+   "seconds": 1.025,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/mime",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.344,
+   "seconds": 1.289,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/paginacion",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.403,
+   "seconds": 3.718,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -5655,119 +5564,98 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.771,
+   "seconds": 0.981,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/query-strings",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.296,
+   "seconds": 1.766,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/reintentos-red",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.056,
+   "seconds": 1.796,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/tiempos-espera",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.763,
+   "seconds": 1.418,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/url",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.382,
+   "seconds": 1.097,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/uuid",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.325,
+   "seconds": 1.096,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "red/webhooks",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.227,
+   "seconds": 1.303,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String {",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "salud/salud/salud_calorias",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.935,
+   "seconds": 2.4,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5777,7 +5665,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.777,
+   "seconds": 2.433,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5787,7 +5675,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.197,
+   "seconds": 2.395,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5797,7 +5685,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.97,
+   "seconds": 2.188,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5807,7 +5695,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.992,
+   "seconds": 2.308,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5817,7 +5705,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.131,
+   "seconds": 2.379,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5827,7 +5715,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.798,
+   "seconds": 2.204,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5837,7 +5725,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.008,
+   "seconds": 2.145,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5847,7 +5735,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.727,
+   "seconds": 2.202,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5857,7 +5745,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.0,
+   "seconds": 2.507,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5867,7 +5755,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.902,
+   "seconds": 2.269,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5877,7 +5765,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.69,
+   "seconds": 2.036,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5887,7 +5775,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.091,
+   "seconds": 2.378,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5897,7 +5785,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.711,
+   "seconds": 2.155,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5907,7 +5795,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.614,
+   "seconds": 2.101,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5917,7 +5805,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.541,
+   "seconds": 2.016,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5927,7 +5815,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.99,
+   "seconds": 2.141,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5937,7 +5825,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.921,
+   "seconds": 2.082,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5947,7 +5835,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.886,
+   "seconds": 2.026,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5957,7 +5845,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.991,
+   "seconds": 1.898,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5967,12 +5855,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.102,
+   "seconds": 2.126,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
-   ],
-   "funciones_identidad": [
-    "verificar"
    ]
   },
   {
@@ -5980,7 +5865,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.773,
+   "seconds": 2.357,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -5990,9 +5875,9 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 0.317,
+   "seconds": 2.181,
    "tail": [
-    "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1"
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
   },
   {
@@ -6000,7 +5885,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.189,
+   "seconds": 2.101,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6010,7 +5895,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.963,
+   "seconds": 2.295,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6020,7 +5905,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.22,
+   "seconds": 2.193,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6030,7 +5915,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.5,
+   "seconds": 1.988,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6040,7 +5925,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.977,
+   "seconds": 2.136,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6050,7 +5935,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.668,
+   "seconds": 2.257,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6060,7 +5945,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.417,
+   "seconds": 2.14,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6070,7 +5955,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.504,
+   "seconds": 2.102,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6080,7 +5965,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.79,
+   "seconds": 1.986,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6090,7 +5975,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.967,
+   "seconds": 2.11,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6100,7 +5985,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.421,
+   "seconds": 2.173,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6110,7 +5995,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.325,
+   "seconds": 2.258,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6120,7 +6005,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.203,
+   "seconds": 2.248,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6130,7 +6015,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.48,
+   "seconds": 2.385,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6140,7 +6025,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.313,
+   "seconds": 2.396,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6150,7 +6035,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.138,
+   "seconds": 2.112,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6160,7 +6045,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 2.803,
+   "seconds": 2.305,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6170,7 +6055,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.186,
+   "seconds": 2.529,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6180,7 +6065,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.577,
+   "seconds": 2.473,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6190,7 +6075,7 @@
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 3.078,
+   "seconds": 3.063,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6200,87 +6085,72 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.911,
+   "seconds": 1.234,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/bordes-redondeados",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.462,
+   "seconds": 1.298,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/breakpoints",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.897,
+   "seconds": 1.106,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/colores-rgb-hsl-hex",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.772,
+   "seconds": 1.105,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/compresion-conceptual",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.318,
+   "seconds": 1.087,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/contraste-luminancia",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.784,
+   "seconds": 2.804,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6290,39 +6160,33 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.132,
+   "seconds": 1.383,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/curvas-animacion",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.623,
+   "seconds": 1.298,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/escala-tipografia",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 4.403,
+   "seconds": 3.385,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6332,87 +6196,72 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.906,
+   "seconds": 1.218,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/espaciado",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.329,
+   "seconds": 1.801,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/formatos-imagen",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.884,
+   "seconds": 1.516,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/metadatos-seo",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.706,
+   "seconds": 1.011,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/open-graph",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.974,
+   "seconds": 1.11,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/proporcion-imagen",
    "ok": true,
    "code": 0,
    "timeout": false,
-   "seconds": 5.192,
+   "seconds": 3.027,
    "tail": [
     "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
    ]
@@ -6422,129 +6271,105 @@
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 3.026,
+   "seconds": 1.774,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/rejillas",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.564,
+   "seconds": 1.289,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/robots",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.924,
+   "seconds": 1.433,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/sitemap",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.625,
+   "seconds": 1.293,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/sombras",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 2.265,
+   "seconds": 1.076,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/tamanos-iconos",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.714,
+   "seconds": 1.217,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/unidades-css",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.643,
+   "seconds": 1.021,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   },
   {
    "pkg": "web/validacion-visual-formularios",
    "ok": false,
    "code": 2,
    "timeout": false,
-   "seconds": 1.566,
+   "seconds": 0.94,
    "tail": [
     "  |",
     "2 | fn principal(entrada: String) -> String { entrada }",
     "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
    ],
-   "causa": "check:syntax_error",
-   "funciones_identidad": [
-    "principal"
-   ]
+   "causa": "check:syntax_error"
   }
  ],
- "nota_denominador": "El denominador 549 cuenta solo carpetas con package.blood. campo/, memoria/ y texto/ no tienen ningun package.blood (61, 62 y 43 archivos) y quedan fuera de esta foto; no se cuentan como compilando ni como fallando."
+ "nota_denominador": "El denominador 576 cuenta solo carpetas con package.blood. campo/ (61 archivos), memoria/ (62 archivos), texto/ (43 archivos) no tienen ningun package.blood y quedan fuera de esta foto; no se cuentan como compilando ni como fallando."
 }
