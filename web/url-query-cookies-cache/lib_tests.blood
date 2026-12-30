@@ -1,0 +1,7 @@
+test "url-query-cookies-cache conocido" {
+assert url_query_cookies_cache.cookie_vence(1.0) == 86400.0
+}
+test "url-query-cookies-cache refuerzo casa" {
+assert url_query_cookies_cache.cache_fresco(30.0, 60.0) == 30.0
+assert url_query_cookies_cache.pares_query(0, 0) == 0
+}
