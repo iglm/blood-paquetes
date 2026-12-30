@@ -1,5 +1,5 @@
 Package {
-    name: "query_strings"
+    name: "red_query_strings"
     version: "0.1.0"
     caps: []
 }
