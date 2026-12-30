@@ -1,0 +1,6 @@
+namespace legibilidad
+
+test "caso 1" { assert indice_legibilidad(2.0, 20.0) > 66.43 }
+test "caso 2" { assert indice_legibilidad(2.0, 20.0) < 66.45 }
+test "caso 3" { assert indice_legibilidad(1.5, 10.0) > 106.63 }
+test "caso 4" { assert indice_legibilidad(1.5, 10.0) < 106.65 }
