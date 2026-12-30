@@ -1,0 +1,8 @@
+namespace base58
+test "base58 valores conocidos" {
+assert base58.codificar("") == ""
+assert base58.codificar("a") == "2g"
+assert base58.codificar("cafe") == "3YLVQQ"
+assert base58.codificar("hello world") == "StV1DL6CwTryKyV"
+assert base58.simbolo(57) == "z"
+}
