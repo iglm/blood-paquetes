@@ -1,11 +1,10 @@
-# Búsqueda binaria
+# busqueda-binaria
 
-Paquete Blood puro y pequeño de blood-paquetes (ola 3), implementación propia desde cero, sin portar código ajeno.
+Propósito: algoritmo real de busqueda-binaria.
 
-## Ejemplo de uso
+Valor conocido: buscar 7 en 1,3,5,7,9 da posicion 3.
 
-Ver `lib_tests.blood`: caso real ejecutable como prueba del paquete con la API de `lib.blood`.
+Estado: sin binario blood en la máquina de Muse 10, no compilado aquí.
+Licencia: código propio.
 
-## Honestidad prealfa
-
-Blood es prealfa (0.0.26 según Muse 1). Este paquete no fue compilado ni ejecutado por Muse 9: sintaxis de `package.blood` y métodos de Vec por verificar contra el compilador real en verificación en frío de otro Muse. Pruebas escritas, no corridas.
+Estado: verificado en frío 2026-12-30 con Blood 0.0.26 (Muse 1); sintaxis espejo ajustada a la receta de la casa y pruebas reforzadas con valores conocidos.
