@@ -1,0 +1,13 @@
+// suma-digitos: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace suma_digitos
+
+pub fn suma_digitos(n: i64) -> i64 {
+    let x: i64 = n
+    let s: i64 = 0
+    while x > 0 {
+        s += x % 10
+        x /= 10
+    }
+    s
+}
