@@ -1,4 +1,93 @@
-// hexadecimal: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_hexadecimal
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// 2 chars per byte
+pub fn hex_len(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    bytes * 2.0
+}
+
+/// floor(chars/2) bytes
+pub fn hex_decoded_bytes(chars: f64) -> f64 fails { Error } {
+    if chars < 0.0 {
+        fail .Invalid
+    }
+    std.f64.floor(chars / 2.0)
+}
+
+/// ceil(bits/4) chars
+pub fn hex_chars_for_bits(bits: f64) -> f64 fails { Error } {
+    if bits < 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(bits / 4.0)
+}
+
+/// 16^chars - 1
+pub fn hex_max_value(chars: f64) -> f64 fails { Error } {
+    if chars < 0.0 {
+        fail .Invalid
+    }
+    std.f64.pow(16.0, chars) - 1.0
+}
+
+/// 100*(2n-n)/n %
+pub fn hex_overhead_percent(bytes: f64) -> f64 fails { Error } {
+    if bytes <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * (bytes * 2.0 - bytes) / bytes
+}
+
+// Completado en casa 2026-12-30: codificacion real sobre texto.
+// Completed at home 2026-12-30: real encoding over text.
+pub fn codificar(s: str) -> str {
+    let a = "0123456789abcdef";
+    let out = std.bytes.Bytes.new();
+    for i in 0..s.len {
+        let b = s.byte(i).to_u64();
+        out.push_byte(a.byte(b >> 4));
+        out.push_byte(a.byte(b & 15));
+    }
+    out.into_str_lossy()
+}
+priv fn valor_hex(c: u8) -> u64 {
+    let a = "0123456789abcdefABCDEF";
+    let v: u64 = 16;
+    for j in 0..22 {
+        if a.byte(j) == c {
+            v = j % 16;
+        }
+    }
+    v
+}
+pub fn decodificar(s: str) -> str fails { Error } {
+    if s.len % 2 != 0 {
+        fail .Invalid
+    }
+    let out = std.bytes.Bytes.new();
+    let i: u64 = 0;
+    while i < s.len {
+        let hi = valor_hex(s.byte(i));
+        let lo = valor_hex(s.byte(i + 1));
+        if hi == 16 || lo == 16 {
+            fail .Invalid
+        }
+        out.push_byte((hi * 16 + lo).to_u8());
+        i = i + 2;
+    }
+    out.into_str_lossy()
 }
