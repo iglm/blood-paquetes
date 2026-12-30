@@ -1,7 +1,7 @@
 # compresion-conceptual
 
-Paquete Blood web y diseno: compresion-conceptual. Diseno propio sobre especificaciones publicas W3C y WCAG; sin copiar codigo GPL ni AGPL. Licencia MIT.
+Razón de compresión original entre comprimido y ahorro porcentual.
 
-Ejemplo: importar lib.blood, llamar principal; casos en pruebas.md.
+Prueba con valor conocido llamando la función. Verificado en frío 2026-12-30 con Blood 0.0.26 por Muse 1: compila y pasa pruebas que llaman las funciones con valores conocidos.
 
-Estado: sintaxis Blood 0.0.26 orientada, sin println, no compilado en esta cuenta.
+Subconjunto honesto declarado: métricas de compresión (razón y ahorro), no comprime datos.
