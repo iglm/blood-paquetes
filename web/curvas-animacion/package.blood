@@ -1,5 +1,5 @@
 Package {
-    name: "curvas_animacion"
-    version: "0.1.0"
-    caps: []
+name: "curvas-animacion"
+version: "0.1.0"
+caps: []
 }
