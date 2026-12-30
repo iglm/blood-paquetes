@@ -1,0 +1,13 @@
+namespace biologia_fotosintesis
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_fotosintesis" {
+    assert close(gross_photosynthesis(25.0, 0.05, 1000.0)?, 16.666666666666668)
+    assert close(net_photosynthesis(25.0, 0.05, 1000.0, 1.5)?, 15.166666666666668)
+    assert close(light_compensation_point(1.5, 0.05, 25.0)?, 31.914893617021274)
+    assert close(photosynthetic_wue(18.0, 4.0)?, 4.5)
+    assert close(rubisco_carboxylation(80.0, 280.0, 40.0, 300.0)?, 33.10344827586207)
+}
