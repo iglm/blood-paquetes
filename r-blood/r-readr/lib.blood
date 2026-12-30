@@ -1,0 +1,201 @@
+// r-readr: subconjunto de readr en Blood 0.0.26 sobre texto str real.
+// Base de Muse 6 (delimitadores, ejemplo de cafe, idea de error de fila)
+// completada en casa el 2026-12-30: la entrega solo contaba metricas
+// (columnas devolvia el largo de la linea); aqui se recorre el texto,
+// se dividen lineas y campos CSV/TSV y se parsean numeros de verdad.
+// Sin abrir archivos y sin comillas CSV: campos literales por delimitador.
+// r-readr: readr subset in Blood 0.0.26 over real str text. Muse 6 base
+// completed in-house 2026-12-30 with real line/field splitting and
+// numeric parsing. No file opening, no CSV quoting: literal fields.
+namespace r_readr
+
+pub fn delimitador_csv() -> str { "," }
+pub fn delimitador_tsv() -> str { "\t" }
+pub fn ejemplo_cafe() -> str { "finca,altura_m,produccion_kg\nEl Venado,1450,320.5\nLa Esperanza,1600,410.25" }
+
+/// Lineas no vacias del texto, sin retorno de carro final.
+/// Non-empty lines of the text, trailing carriage return removed.
+pub fn lineas(texto: str) -> Vec<str> {
+    let partes: Vec<str> = std.text.split(texto, "\n")
+    let out: Vec<str> = Vec.new()
+    for i in 0..partes.len() {
+        let limpia: str = std.text.replace(partes[i].clone(), "\r", "")
+        if limpia != "" {
+            out.push(limpia)
+        }
+    }
+    out
+}
+
+/// Campos de una linea divididos por el delimitador literal.
+/// Fields of one line split by the literal delimiter.
+pub fn campos_linea(linea: str, delim: str) -> Vec<str> {
+    std.text.split(linea, delim)
+}
+
+/// Columnas reales de una linea: campos recorriendo el texto.
+/// Real column count of a line: fields by traversing the text.
+pub fn columnas(linea: str, delim: str) -> u64 {
+    campos_linea(linea, delim).len()
+}
+
+/// Encabezado: campos de la primera linea.
+/// Header: fields of the first line.
+pub fn encabezado(texto: str, delim: str) -> Vec<str> {
+    let ls: Vec<str> = lineas(texto)
+    if ls.len() == 0 {
+        let vacio: Vec<str> = Vec.new()
+        vacio
+    } else {
+        campos_linea(ls[0].clone(), delim)
+    }
+}
+
+pub fn n_columnas(texto: str, delim: str) -> u64 {
+    encabezado(texto, delim).len()
+}
+
+/// Filas de datos: lineas no vacias menos el encabezado.
+/// Data rows: non-empty lines minus the header.
+pub fn n_filas_datos(texto: str) -> u64 {
+    let ls: Vec<str> = lineas(texto)
+    if ls.len() == 0 { 0 } else { ls.len() - 1 }
+}
+
+/// Fila de datos i (base 0) como vector de campos; vacia si no existe.
+/// Data row i (0-based) as a field vector; empty if it does not exist.
+pub fn fila_datos(texto: str, delim: str, i: u64) -> Vec<str> {
+    let ls: Vec<str> = lineas(texto)
+    if i + 1 >= ls.len() {
+        let vacio: Vec<str> = Vec.new()
+        vacio
+    } else {
+        campos_linea(ls[i + 1].clone(), delim)
+    }
+}
+
+/// Celda de la fila de datos i, columna j; "" si no existe.
+/// Cell at data row i, column j; "" if it does not exist.
+pub fn celda(texto: str, delim: str, i: u64, j: u64) -> str {
+    let fila: Vec<str> = fila_datos(texto, delim, i)
+    if j >= fila.len() { "" } else { fila[j].clone() }
+}
+
+/// Columna j de todas las filas de datos como vector de texto.
+/// Column j of all data rows as a text vector.
+pub fn columna_texto(texto: str, delim: str, j: u64) -> Vec<str> {
+    let out: Vec<str> = Vec.new()
+    let n: u64 = n_filas_datos(texto)
+    for i in 0..n {
+        out.push(celda(texto, delim, i, j))
+    }
+    out
+}
+
+priv fn es_digito(b: u8) -> bool { b >= 48 && b <= 57 }
+
+/// Verdadero si el campo es numero decimal con signo opcional.
+/// True if the field is a decimal number with optional sign.
+pub fn es_numero(campo: str) -> bool {
+    let s: str = std.text.trim(campo)
+    let n: u64 = s.len()
+    if n == 0 { return false }
+    let i: u64 = 0
+    let b0: u8 = s.byte(0)
+    if b0 == 45 || b0 == 43 { i = 1 }
+    let digitos: u64 = 0
+    let puntos: u64 = 0
+    while i < n {
+        let b: u8 = s.byte(i)
+        if es_digito(b) {
+            digitos += 1
+        } else if b == 46 {
+            puntos += 1
+            if puntos > 1 { return false }
+        } else {
+            return false
+        }
+        i += 1
+    }
+    digitos > 0
+}
+
+/// Parseo numerico real del campo; 0.0 si no es numero (ver es_numero).
+/// Real numeric parse of the field; 0.0 if not a number (see es_numero).
+pub fn parse_numero(campo: str) -> f64 {
+    if !es_numero(campo) { return 0.0 }
+    let s: str = std.text.trim(campo)
+    let n: u64 = s.len()
+    let i: u64 = 0
+    let signo: f64 = 1.0
+    let b0: u8 = s.byte(0)
+    if b0 == 45 { signo = -1.0; i = 1 } else if b0 == 43 { i = 1 }
+    let valor: f64 = 0.0
+    let divisor: f64 = 1.0
+    let decimal: bool = false
+    while i < n {
+        let b: u8 = s.byte(i)
+        if b == 46 {
+            decimal = true
+        } else if decimal {
+            divisor = divisor * 10.0
+            valor = valor + (b - 48).to_f64() / divisor
+        } else {
+            valor = valor * 10.0 + (b - 48).to_f64()
+        }
+        i += 1
+    }
+    signo * valor
+}
+
+/// Columna j parseada como numeros; campo no numerico da 0.0.
+/// Column j parsed as numbers; a non-numeric field gives 0.0.
+pub fn columna_numero(texto: str, delim: str, j: u64) -> Vec<f64> {
+    let out: Vec<f64> = Vec.new()
+    let n: u64 = n_filas_datos(texto)
+    for i in 0..n {
+        out.push(parse_numero(celda(texto, delim, i, j)))
+    }
+    out
+}
+
+/// Codigo de tipo del campo: 1 numero, 2 fecha AAAA-MM-DD, 0 texto.
+/// Field type code: 1 number, 2 date YYYY-MM-DD, 0 text.
+pub fn tipo_codigo(campo: str) -> u64 {
+    if es_numero(campo) { return 1 }
+    let s: str = std.text.trim(campo)
+    if s.len() == 10 && s.byte(4) == 45 && s.byte(7) == 45 {
+        let ok: bool = true
+        for i in 0..10 {
+            if i != 4 && i != 7 && !es_digito(s.byte(i)) { ok = false }
+        }
+        if ok { return 2 }
+    }
+    0
+}
+
+/// Error de la fila de datos i: campos menos esperados del encabezado.
+/// Error of data row i: fields minus the header's expected count.
+pub fn error_fila(texto: str, delim: str, i: u64) -> i64 {
+    fila_datos(texto, delim, i).len().to_i64() - n_columnas(texto, delim).to_i64()
+}
+
+/// Verdadero si toda fila de datos tiene los campos del encabezado.
+/// True if every data row has the header's field count.
+pub fn validar(texto: str, delim: str) -> bool {
+    let n: u64 = n_filas_datos(texto)
+    for i in 0..n {
+        if error_fila(texto, delim, i) != 0 { return false }
+    }
+    true
+}
+
+/// Primera fila de datos con error, base 0; -1 si ninguna.
+/// First data row with an error, 0-based; -1 if none.
+pub fn primera_fila_error(texto: str, delim: str) -> i64 {
+    let n: u64 = n_filas_datos(texto)
+    for i in 0..n {
+        if error_fila(texto, delim, i) != 0 { return i.to_i64() }
+    }
+    -1
+}
