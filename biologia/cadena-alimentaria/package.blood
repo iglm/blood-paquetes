@@ -1,2 +1,5 @@
-package "cadena-alimentaria"
-version "0.1.0"
+Package {
+    name: "biologia_cadena_alimentaria"
+    version: "0.1.0"
+    caps: []
+}
