@@ -1,2 +1,3 @@
-// espaciado
-fn principal(entrada: String) -> String { entrada }
+namespace espaciado
+fn escala(base: f64, paso: f64) -> f64 { base * paso }
+fn rem(px: f64) -> f64 { px / 16.0 }
