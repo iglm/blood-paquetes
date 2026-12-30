@@ -1,0 +1,4 @@
+namespace url_query_cookies_cache
+fn pares_query(largo: i64, separadores: i64) -> i64 { if largo == 0 { 0 } else { separadores + 1 } }
+fn cache_fresco(edad: f64, max_age: f64) -> f64 { max_age - edad }
+fn cookie_vence(dias: f64) -> f64 { dias * 86400.0 }
