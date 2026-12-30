@@ -1,2 +1,5 @@
-package "anatomia-plantas"
-version "0.1.0"
+Package {
+    name: "biologia_anatomia_plantas"
+    version: "0.1.0"
+    caps: []
+}
