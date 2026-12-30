@@ -1,0 +1,6 @@
+test "curvas-animacion conocido" {
+assert curvas_animacion.ease_out(0.5) == 0.75
+}
+test "curvas-animacion refuerzo casa" {
+assert curvas_animacion.ease_in(0.5) == 0.25
+}
