@@ -1,2 +1,52 @@
-// resistencias-serie-paralelo
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_resistencias_serie_paralelo
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// Rs + Rp1*Rp2/(Rp1+Rp2) ohm
+pub fn mixed_equivalent_ohm(r_series: f64, r_par1: f64, r_par2: f64) -> f64 fails { Error } {
+    if r_series < 0.0 || r_par1 <= 0.0 || r_par2 <= 0.0 {
+        fail .Invalid
+    }
+    r_series + r_par1 * r_par2 / (r_par1 + r_par2)
+}
+
+/// V/Req total A
+pub fn mixed_total_amps(volts: f64, r_series: f64, r_par1: f64, r_par2: f64) -> f64 fails { Error } {
+    if volts < 0.0 || r_series < 0.0 || r_par1 <= 0.0 || r_par2 <= 0.0 {
+        fail .Invalid
+    }
+    volts / (r_series + r_par1 * r_par2 / (r_par1 + r_par2))
+}
+
+/// V*Rbottom/(Rtop+Rbottom) divider
+pub fn divider_output_v(volts: f64, r_top: f64, r_bottom: f64) -> f64 fails { Error } {
+    if volts < 0.0 || r_top < 0.0 || r_bottom <= 0.0 {
+        fail .Invalid
+    }
+    volts * r_bottom / (r_top + r_bottom)
+}
+
+/// V^2*(1/Rp1+1/Rp2) W in parallel pair
+pub fn parallel_branch_power_w(volts: f64, r_par1: f64, r_par2: f64) -> f64 fails { Error } {
+    if volts < 0.0 || r_par1 <= 0.0 || r_par2 <= 0.0 {
+        fail .Invalid
+    }
+    volts * volts * (1.0 / r_par1 + 1.0 / r_par2)
+}
+
+/// 1/(1/R1+1/R2+1/R3) ohm
+pub fn parallel_three_ohm(r1: f64, r2: f64, r3: f64) -> f64 fails { Error } {
+    if r1 <= 0.0 || r2 <= 0.0 || r3 <= 0.0 {
+        fail .Invalid
+    }
+    1.0 / (1.0 / r1 + 1.0 / r2 + 1.0 / r3)
+}
