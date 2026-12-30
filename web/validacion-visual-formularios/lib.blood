@@ -1,2 +1,3 @@
-// validacion-visual-formularios
-fn principal(entrada: String) -> String { entrada }
+namespace validacion_visual_formularios
+fn completitud(campos_ok: f64, total: f64) -> f64 { campos_ok / total * 100.0 }
+fn errores(total: f64, ok: f64) -> f64 { total - ok }
