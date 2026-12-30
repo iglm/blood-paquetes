@@ -1,4 +1,105 @@
-// base64: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_base64
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// ceil(n/3)*4 chars
+pub fn b64_encoded_len(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(bytes / 3.0) * 4.0
+}
+
+/// (3 - n mod 3) mod 3 pad chars
+pub fn b64_padding_count(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    (3.0 - (bytes - std.f64.floor(bytes / 3.0) * 3.0)) - std.f64.floor((3.0 - (bytes - std.f64.floor(bytes / 3.0) * 3.0)) / 3.0) * 3.0
+}
+
+/// floor(c/4)*3 max bytes
+pub fn b64_decoded_max_len(chars: f64) -> f64 fails { Error } {
+    if chars < 0.0 {
+        fail .Invalid
+    }
+    std.f64.floor(chars / 4.0) * 3.0
+}
+
+/// 100*(encoded-n)/n %
+pub fn b64_overhead_percent(bytes: f64) -> f64 fails { Error } {
+    if bytes <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * (std.f64.ceil(bytes / 3.0) * 4.0 - bytes) / bytes
+}
+
+/// encoded - padding
+pub fn b64_data_chars(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(bytes / 3.0) * 4.0 - ((3.0 - (bytes - std.f64.floor(bytes / 3.0) * 3.0)) - std.f64.floor((3.0 - (bytes - std.f64.floor(bytes / 3.0) * 3.0)) / 3.0) * 3.0)
+}
+
+// Completado en casa 2026-12-30: codificacion real sobre texto (Muse 8
+// aporto las metricas de longitud; el nombre promete codificar).
+// Completed at home 2026-12-30: real encoding over text.
+pub fn codificar(s: str) -> str {
+    let a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let out = std.bytes.Bytes.new();
+    let buffer: u64 = 0;
+    let bits: u64 = 0;
+    for i in 0..s.len {
+        buffer = (buffer << 8) | s.byte(i).to_u64();
+        bits = bits + 8;
+        while bits >= 6 {
+            bits = bits - 6;
+            out.push_byte(a.byte((buffer >> bits) & 63));
+        }
+    }
+    if bits > 0 {
+        out.push_byte(a.byte((buffer << (6 - bits)) & 63));
+    }
+    while out.len() % 4 != 0 {
+        out.push_byte('=');
+    }
+    out.into_str_lossy()
+}
+pub fn decodificar(s: str) -> str fails { Error } {
+    let a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let out = std.bytes.Bytes.new();
+    let buffer: u64 = 0;
+    let bits: u64 = 0;
+    for i in 0..s.len {
+        let c = s.byte(i);
+        if c != '=' {
+            let v: u64 = 64;
+            for j in 0..64 {
+                if a.byte(j) == c {
+                    v = j;
+                }
+            }
+            if v == 64 {
+                fail .Invalid
+            }
+            buffer = (buffer << 6) | v;
+            bits = bits + 6;
+            if bits >= 8 {
+                bits = bits - 8;
+                out.push_byte(((buffer >> bits) & 255).to_u8());
+            }
+        }
+    }
+    out.into_str_lossy()
 }
