@@ -1,5 +1,5 @@
 Package {
-    name: "cables_calibres"
+    name: "electronica_cables_calibres"
     version: "0.1.0"
     caps: []
 }
