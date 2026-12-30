@@ -1,2 +1,5 @@
-package "adn"
-version "0.1.0"
+Package {
+    name: "biologia_adn"
+    version: "0.1.0"
+    caps: []
+}
