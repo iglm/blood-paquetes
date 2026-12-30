@@ -1,2 +1,3 @@
-// metadatos-seo
-fn principal(entrada: String) -> String { entrada }
+namespace metadatos_seo
+fn densidad(apariciones: f64, palabras: f64) -> f64 { apariciones / palabras * 100.0 }
+fn titulo_ok(largo: f64) -> f64 { largo / 60.0 }
