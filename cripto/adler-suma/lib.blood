@@ -1,0 +1,4 @@
+namespace adler_suma
+pub fn adler_a(suma: i64) -> i64 { (1 + suma) % 65521 }
+pub fn adler_b(b: i64, a: i64) -> i64 { (b + a) % 65521 }
+pub fn valor(a: i64, b: i64) -> i64 { b * 65536 + a }
