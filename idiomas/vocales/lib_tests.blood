@@ -1,0 +1,6 @@
+namespace vocales
+
+test "cafe tiene 2" { assert contar_vocales("cafe") == 2 }
+test "banana tiene 3" { assert contar_vocales("banana") == 3 }
+test "mayusculas cuentan" { assert contar_vocales("AEIOU") == 5 }
+test "sin vocales 0" { assert contar_vocales("sr") == 0 }
