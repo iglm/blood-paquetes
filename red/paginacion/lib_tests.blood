@@ -1,3 +1,19 @@
-test "paginacion conocido" {
-assert true
+namespace red_paginacion
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_paginacion" {
+    assert close(total_pages(95.0, 10.0)?, 10.0)
+    assert close(total_pages(100.0, 10.0)?, 10.0)
+    assert close(page_offset(3.0, 10.0)?, 20.0)
+    assert close(page_offset(1.0, 25.0)?, 0.0)
+    assert close(last_page_items(95.0, 10.0)?, 5.0)
+    assert close(last_page_items(100.0, 10.0)?, 10.0)
+    assert close(items_on_page(95.0, 10.0, 10.0)?, 5.0)
+    assert close(items_on_page(95.0, 11.0, 10.0)?, 0.0)
+    assert close(page_share_percent(10.0, 95.0)?, 10.526315789473685)
+    assert close(page_share_percent(50.0, 40.0)?, 100.0)
 }
