@@ -1,0 +1,5 @@
+namespace checksum_mod256
+
+test "200 mas 100 envuelve a 44" { assert checksum(200, 100) == 44 }
+test "255 mas 1 envuelve a 0" { assert checksum(255, 1) == 0 }
+test "suma simple" { assert checksum(10, 20) == 30 }
