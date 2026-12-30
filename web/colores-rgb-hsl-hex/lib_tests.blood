@@ -1,0 +1,6 @@
+test "colores-rgb-hsl-hex conocido" {
+assert colores_rgb_hsl_hex.canal_hex(255, 0, 0) == 16711680
+}
+test "colores-rgb-hsl-hex refuerzo casa" {
+assert colores_rgb_hsl_hex.luminancia(1.0, 0.0, 0.0) == 0.2126
+}
