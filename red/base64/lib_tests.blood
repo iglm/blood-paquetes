@@ -1,0 +1,34 @@
+namespace red_base64
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_base64" {
+    assert close(b64_encoded_len(3.0)?, 4.0)
+    assert close(b64_encoded_len(4.0)?, 8.0)
+    assert close(b64_encoded_len(100.0)?, 136.0)
+    assert close(b64_padding_count(3.0)?, 0.0)
+    assert close(b64_padding_count(4.0)?, 2.0)
+    assert close(b64_padding_count(5.0)?, 1.0)
+    assert close(b64_decoded_max_len(4.0)?, 3.0)
+    assert close(b64_decoded_max_len(8.0)?, 6.0)
+    assert close(b64_decoded_max_len(136.0)?, 102.0)
+    assert close(b64_overhead_percent(3.0)?, 33.333333333333336)
+    assert close(b64_overhead_percent(100.0)?, 36.0)
+    assert close(b64_data_chars(4.0)?, 6.0)
+    assert close(b64_data_chars(5.0)?, 7.0)
+    assert close(b64_data_chars(6.0)?, 8.0)
+}
+
+test "red_base64_texto_real" {
+    assert codificar("f") == "Zg=="
+    assert codificar("fo") == "Zm8="
+    assert codificar("foo") == "Zm9v"
+    assert codificar("foobar") == "Zm9vYmFy"
+    assert codificar("cafe") == "Y2FmZQ=="
+    assert decodificar("Zm9vYmFy")? == "foobar"
+    assert decodificar("Y2FmZQ==")? == "cafe"
+    assert decodificar(codificar("cosecha 2026"))? == "cosecha 2026"
+}
