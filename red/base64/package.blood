@@ -1,5 +1,5 @@
 Package {
-    name: "base64"
+    name: "red_base64"
     version: "0.1.0"
     caps: []
 }
