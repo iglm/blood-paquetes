@@ -1,2 +1,82 @@
-// indices-biodiversidad
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_indices_biodiversidad
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+priv fn total_count(counts: [f64]) -> f64 {
+    let total: f64 = 0.0
+    for i in 0..counts.len() {
+        total += counts[i]
+    }
+    total
+}
+
+/// Shannon index H = -sum(p * ln p) over species counts.
+pub fn shannon_index(counts: [f64]) -> f64 fails { Error } {
+    let total: f64 = total_count(counts)
+    if total <= 0.0 {
+        fail .Invalid
+    }
+    let h: f64 = 0.0
+    for i in 0..counts.len() {
+        if counts[i] > 0.0 {
+            let p: f64 = counts[i] / total
+            h -= p * std.f64.ln(p)
+        }
+    }
+    h
+}
+
+/// Simpson diversity 1 - sum(p^2).
+pub fn simpson_index(counts: [f64]) -> f64 fails { Error } {
+    let total: f64 = total_count(counts)
+    if total <= 0.0 {
+        fail .Invalid
+    }
+    let d: f64 = 0.0
+    for i in 0..counts.len() {
+        let p: f64 = counts[i] / total
+        d += p * p
+    }
+    1.0 - d
+}
+
+/// Species richness: number of species with count above zero.
+pub fn species_richness(counts: [f64]) -> f64 fails { Error } {
+    if counts.len() == 0 {
+        fail .TooFew
+    }
+    let s: f64 = 0.0
+    for i in 0..counts.len() {
+        if counts[i] > 0.0 {
+            s += 1.0
+        }
+    }
+    s
+}
+
+/// Pielou evenness J = H / ln(S).
+pub fn pielou_evenness(counts: [f64]) -> f64 fails { Error } {
+    let s: f64 = species_richness(counts)?
+    if s <= 1.0 {
+        fail .TooFew
+    }
+    shannon_index(counts)? / std.f64.ln(s)
+}
+
+/// Margalef index (S - 1) / ln(N).
+pub fn margalef_index(counts: [f64]) -> f64 fails { Error } {
+    let total: f64 = total_count(counts)
+    if total <= 1.0 {
+        fail .Invalid
+    }
+    (species_richness(counts)? - 1.0) / std.f64.ln(total)
+}
