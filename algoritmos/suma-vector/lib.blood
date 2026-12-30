@@ -1,0 +1,11 @@
+// suma-vector: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace suma_vector
+
+pub fn suma_vector(vec: [i64]) -> i64 {
+    let s: i64 = 0
+    for i in 0..vec.len() {
+        s += vec[i]
+    }
+    s
+}
