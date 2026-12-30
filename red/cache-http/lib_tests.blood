@@ -1,0 +1,19 @@
+namespace red_cache_http
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_cache_http" {
+    assert close(apparent_age(100.0, 90.0)?, 10.0)
+    assert close(apparent_age(100.0, 120.0)?, 0.0)
+    assert close(corrected_initial_age(10.0, 5.0, 2.0)?, 10.0)
+    assert close(corrected_initial_age(3.0, 20.0, 2.0)?, 22.0)
+    assert close(current_age(22.0, 200.0, 100.0)?, 122.0)
+    assert close(current_age(5.0, 50.0, 50.0)?, 5.0)
+    assert close(cache_hit_percent(80.0, 20.0)?, 80.0)
+    assert close(cache_hit_percent(1.0, 3.0)?, 25.0)
+    assert close(ttl_remaining_percent(3600.0, 900.0)?, 75.0)
+    assert close(ttl_remaining_percent(60.0, 90.0)?, 0.0)
+}
