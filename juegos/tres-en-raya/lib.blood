@@ -1,7 +1,9 @@
-// Tres en raya: juego/lógica clásica, implementación propia.
-// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+// Tres en raya: tablero 9 casillas, 0 vacia, 1 y 2 jugadores.
+// Rehacer Muse 10 2026-12-30 (gana_fila) completado en casa conservando
+// la logica existente con indices u64.
 namespace tres_en_raya
-pub fn linea(t: Vec<i64>, a: i64, b: i64, c: i64) -> i64 { if t[a] != 0 && t[a] == t[b] && t[b] == t[c] { return t[a] }; 0 }
+pub fn gana_fila(a: i64, b: i64, c: i64) -> i64 { if a != 0 && a == b && b == c { a } else { 0 } }
+pub fn linea(t: Vec<i64>, a: u64, b: u64, c: u64) -> i64 { gana_fila(t[a], t[b], t[c]) }
 pub fn ganador(t: Vec<i64>) -> i64 { let g = linea(t, 0, 1, 2); if g != 0 { return g }
  g = linea(t, 3, 4, 5); if g != 0 { return g }
  g = linea(t, 6, 7, 8); if g != 0 { return g }
@@ -11,5 +13,5 @@ pub fn ganador(t: Vec<i64>) -> i64 { let g = linea(t, 0, 1, 2); if g != 0 { retu
  g = linea(t, 0, 4, 8); if g != 0 { return g }
  linea(t, 2, 4, 6) }
 pub fn lleno(t: Vec<i64>) -> bool { let i: u64 = 0
- while i < t.len { if t[i] == 0 { return false }; i += 1 }; true }
+ while i < t.len() { if t[i] == 0 { return false }; i += 1 }; true }
 pub fn empate(t: Vec<i64>) -> bool { lleno(t) && ganador(t) == 0 }
