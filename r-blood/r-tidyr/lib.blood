@@ -1,0 +1,205 @@
+/// r_tidyr: texto real Blood 0.0.26, sin regex ni data frames; patrones literales.
+/// r_tidyr: real text Blood 0.0.26, no regex or data frames; literal patterns.
+namespace r_tidyr
+
+/// Separa un texto por un separador literal, conservando partes vacías; sep vacío da [s] según std.text.split verificado en fuente.
+/// Splits text by a literal separator, keeping empty parts; empty sep gives [s] per std.text.split verified in source.
+pub fn separate(s: str, sep: str) -> Vec<str> {
+    std.text.split(s, sep)
+}
+
+/// Une partes con un separador.
+/// Joins parts with a separator.
+pub fn unite(parts: Vec<str>, sep: str) -> str {
+    std.text.join(parts, sep)
+}
+
+/// Dice si un texto es NA: vacío o "NA".
+/// Tells whether text is NA: empty or "NA".
+pub fn is_na_text(s: str) -> bool {
+    s == "" || s == "NA"
+}
+
+/// Reemplaza NA ("" o "NA") por un texto de reemplazo.
+/// Replaces NA ("" or "NA") with a replacement text.
+pub fn replace_na(s: str, replacement: str) -> str {
+    if is_na_text(s) {
+        replacement.clone()
+    } else {
+        s.clone()
+    }
+}
+
+/// Descarta las partes NA ("" o "NA").
+/// Drops NA parts ("" or "NA").
+pub fn drop_na(parts: Vec<str>) -> Vec<str> {
+    let out: Vec<str> = Vec.new();
+    for i in 0..parts.len() {
+        if is_na_text(parts[i]) {
+        } else {
+            out.push(parts[i].clone());
+        }
+    }
+    out
+}
+
+/// Arrastra el último valor no NA hacia las partes NA siguientes;
+/// un NA inicial sin valor previo queda como "".
+/// Fills NA parts down with the last non-NA value; a leading NA
+/// with no previous value stays "".
+pub fn fill_down(parts: Vec<str>) -> Vec<str> {
+    let out: Vec<str> = Vec.new();
+    let last: str = "";
+    for i in 0..parts.len() {
+        if is_na_text(parts[i]) {
+            out.push(last.clone());
+        } else {
+            last = parts[i].clone();
+            out.push(last.clone());
+        }
+    }
+    out
+}
+
+/// Repite un texto n veces como filas; n = 0 da una lista vacía.
+/// Repeats text n times as rows; n = 0 gives an empty list.
+pub fn uncount_text(s: str, n: u64) -> Vec<str> {
+    let out: Vec<str> = Vec.new();
+    let i: u64 = 0;
+    while i < n {
+        out.push(s.clone());
+        i = i + 1;
+    }
+    out
+}
+
+/// Producto cartesiano de dos listas, unido con sep, en orden
+/// a externo y b interno.
+/// Cartesian product of two lists, joined with sep, a outer
+/// and b inner.
+pub fn expand_grid_text(a: Vec<str>, b: Vec<str>, sep: str) -> Vec<str> {
+    let out: Vec<str> = Vec.new();
+    for i in 0..a.len() {
+        for j in 0..b.len() {
+            let buf = std.bytes.Bytes.new();
+            buf.push_str(a[i]);
+            buf.push_str(sep);
+            buf.push_str(b[j]);
+            out.push(buf.into_str_lossy());
+        }
+    }
+    out
+}
+
+/// Anida partes en un solo texto unido con sep.
+/// Nests parts into a single text joined with sep.
+pub fn nest_text(parts: Vec<str>, sep: str) -> str {
+    std.text.join(parts, sep)
+}
+
+/// Desanida un texto separándolo por sep, con partes vacías.
+/// Unnests text by splitting on sep, keeping empty parts.
+pub fn unnest_text(s: str, sep: str) -> Vec<str> {
+    std.text.split(s, sep)
+}
+
+/// Extrae lo que sigue al primer separador, o "" si no está.
+/// Hoists what follows the first separator, or "" if absent.
+pub fn hoist_value(s: str, sep: str) -> str {
+    try {
+        (std.text.split_once(s, sep)?).after
+    } catch {
+        std.NotFound {} => ""
+    }
+}
+
+/// Separa en el primer separador: [antes, después], o [s] si
+/// el separador no está.
+/// Splits at the first separator: [before, after], or [s] if
+/// the separator is absent.
+pub fn separate_wider_first(s: str, sep: str) -> Vec<str> {
+    let fallback: Vec<str> = Vec.new();
+    fallback.push(s.clone());
+    try {
+        let pair = std.text.split_once(s, sep)?;
+        let out: Vec<str> = Vec.new();
+        out.push(pair.before.clone());
+        out.push(pair.after.clone());
+        out
+    } catch {
+        std.NotFound {} => fallback
+    }
+}
+
+/// Busca una clave en pares clave=valor y devuelve su valor,
+/// o "" si la clave no está.
+/// Looks up a key in key=value pairs and returns its value,
+/// or "" if the key is absent.
+pub fn rectangling_field(s: str, pair_sep: str, kv_sep: str, key: str) -> str {
+    let pairs: Vec<str> = std.text.split(s, pair_sep);
+    let result: str = "";
+    let found: bool = false;
+    for i in 0..pairs.len() {
+        let kv: Vec<str> = separate_wider_first(pairs[i], kv_sep);
+        if found {
+        } else {
+            if kv.len() == 2 && kv[0] == key {
+                result = kv[1].clone();
+                found = true;
+            } else {
+            }
+        }
+    }
+    result
+}
+
+/// Añade al final los valores esperados que falten, sin duplicar.
+/// Appends expected values that are missing, without duplicates.
+pub fn complete_text(parts: Vec<str>, expected: Vec<str>) -> Vec<str> {
+    let out: Vec<str> = parts.clone();
+    for i in 0..expected.len() {
+        let present: bool = false;
+        for j in 0..out.len() {
+            if out[j] == expected[i] {
+                present = true;
+            } else {
+            }
+        }
+        if present {
+        } else {
+            out.push(expected[i].clone());
+        }
+    }
+    out
+}
+
+/// Agrupa partes de group_size en group_size, unidas con ",";
+/// group_size = 0 devuelve una lista vacía.
+/// Chops parts into groups of group_size, joined with ",";
+/// group_size = 0 returns an empty list.
+pub fn chop_text(parts: Vec<str>, group_size: u64) -> Vec<str> {
+    let out: Vec<str> = Vec.new();
+    if group_size == 0 {
+        out
+    } else {
+        let i: u64 = 0;
+        while i < parts.len() {
+            let group: Vec<str> = Vec.new();
+            let j: u64 = 0;
+            while j < group_size && i + j < parts.len() {
+                group.push(parts[i + j].clone());
+                j = j + 1;
+            }
+            out.push(std.text.join(group, ","));
+            i = i + group_size;
+        }
+        out
+    }
+}
+
+/// Empaqueta grupos en un solo texto unido con sep, como unite.
+/// Packs groups into a single text joined with sep, like unite.
+pub fn pack_text(groups: Vec<str>, sep: str) -> str {
+    std.text.join(groups, sep)
+}
+
