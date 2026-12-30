@@ -1,2 +1,5 @@
-package "respiracion"
-version "0.1.0"
+Package {
+    name: "biologia_respiracion"
+    version: "0.1.0"
+    caps: []
+}
