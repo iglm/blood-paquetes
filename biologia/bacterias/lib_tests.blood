@@ -1,0 +1,14 @@
+namespace biologia_bacterias
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_bacterias" {
+    assert close(growth_population(1000.0, 120.0, 30.0)?, 16000.0)
+    assert close(generation_time_min(1000.0, 8000.0, 90.0)?, 30.0)
+    assert close(cfu_per_ml(85.0, 0.1, 1e-06)?, 850000000.0)
+    assert close(monod_rate(0.9, 5.0, 1.0)?, 0.75)
+    assert close(monod_rate(0.9, 1.0, 1.0)?, 0.45)
+    assert close(specific_growth_rate(1000.0, 8000.0, 2.0)?, 1.0397207708399179)
+}
