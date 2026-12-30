@@ -1,4 +1,53 @@
-// query-strings: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_query_strings
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// worst case %XX: 3 per byte
+pub fn percent_encoded_worst_len(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    bytes * 3.0
+}
+
+/// & separators + 1 parameters
+pub fn query_param_count(separators: f64) -> f64 fails { Error } {
+    if separators < 0.0 {
+        fail .Invalid
+    }
+    separators + 1.0
+}
+
+/// (length - separators)/parameters
+pub fn avg_param_bytes(query_len: f64, params: f64) -> f64 fails { Error } {
+    if params <= 0.0 || query_len < 0.0 {
+        fail .Invalid
+    }
+    std.f64.max(0.0, query_len - (params - 1.0)) / params
+}
+
+/// 100*(encoded-raw)/raw %
+pub fn encoding_overhead_percent(encoded_len: f64, raw_len: f64) -> f64 fails { Error } {
+    if raw_len <= 0.0 || encoded_len < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (encoded_len - raw_len) / raw_len
+}
+
+/// base + ? + query
+pub fn url_with_query_len(base_len: f64, query_len: f64) -> f64 fails { Error } {
+    if base_len < 0.0 || query_len < 0.0 {
+        fail .Invalid
+    }
+    base_len + 1.0 + query_len
 }
