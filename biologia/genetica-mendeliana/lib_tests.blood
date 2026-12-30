@@ -1,0 +1,15 @@
+namespace biologia_genetica_mendeliana
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_genetica_mendeliana" {
+    assert close(recessive_offspring_percent(0.5, 0.5)?, 25.0)
+    assert close(recessive_offspring_percent(1.0, 0.5)?, 50.0)
+    assert close(dominant_offspring_percent(0.5, 0.5)?, 75.0)
+    assert close(chi_square_two(315.0, 270.0, 105.0, 90.0)?, 10.0)
+    assert close(recombination_percent(18.0, 200.0)?, 9.0)
+    assert close(haldane_map_distance_cm(0.1)?, 11.157177565710485)
+    assert close(haldane_map_distance_cm(0.09)?, 9.922546936191909)
+}
