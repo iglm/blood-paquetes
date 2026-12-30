@@ -1,5 +1,5 @@
 Package {
-    name: "url"
+    name: "red_url"
     version: "0.1.0"
     caps: []
 }
