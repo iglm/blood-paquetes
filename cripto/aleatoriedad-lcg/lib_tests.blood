@@ -1,0 +1,5 @@
+namespace aleatoriedad_lcg
+
+test "semilla 0 da 12345" { assert siguiente(0) == 12345 }
+test "semilla 1 conocida" { assert siguiente(1) == 1103527590 }
+test "segundo paso conocido" { assert siguiente(12345) == 1406932606 }
