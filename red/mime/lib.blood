@@ -1,4 +1,53 @@
-// mime: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_mime
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// base64 + CRLF every 76 chars
+pub fn mime_base64_bytes(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(bytes / 3.0) * 4.0 + std.f64.ceil(std.f64.ceil(bytes / 3.0) * 4.0 / 76.0) * 2.0
+}
+
+/// parts*(boundary+6) + closing (boundary+8)
+pub fn multipart_overhead_bytes(parts: f64, boundary_len: f64) -> f64 fails { Error } {
+    if parts < 0.0 || boundary_len <= 0.0 {
+        fail .Invalid
+    }
+    parts * (boundary_len + 6.0) + boundary_len + 8.0
+}
+
+/// worst case =XX: 3 bytes per byte
+pub fn quoted_printable_worst_bytes(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    bytes * 3.0
+}
+
+/// 100*(encoded-raw)/raw %
+pub fn mime_overhead_percent(encoded_bytes: f64, raw_bytes: f64) -> f64 fails { Error } {
+    if raw_bytes <= 0.0 || encoded_bytes < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (encoded_bytes - raw_bytes) / raw_bytes
+}
+
+/// total/parts
+pub fn avg_part_bytes(total_bytes: f64, parts: f64) -> f64 fails { Error } {
+    if parts <= 0.0 || total_bytes < 0.0 {
+        fail .Invalid
+    }
+    total_bytes / parts
 }
