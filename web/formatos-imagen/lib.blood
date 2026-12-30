@@ -1,2 +1,3 @@
-// formatos-imagen
-fn principal(entrada: String) -> String { entrada }
+namespace formatos_imagen
+fn bytes_crudo(ancho: i64, alto: i64, canales: i64) -> i64 { ancho * alto * canales }
+fn megapixeles(ancho: f64, alto: f64) -> f64 { ancho * alto / 1000000.0 }
