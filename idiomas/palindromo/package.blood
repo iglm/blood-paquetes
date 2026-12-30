@@ -1,0 +1,5 @@
+Package {
+name: "palindromo"
+version: "0.1.0"
+caps: []
+}
