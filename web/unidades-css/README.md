@@ -1,7 +1,5 @@
 # unidades-css
 
-Paquete Blood web y diseno: unidades-css. Diseno propio sobre especificaciones publicas W3C y WCAG; sin copiar codigo GPL ni AGPL. Licencia MIT.
+Rem a px por 16; vw a px sobre ancho de ventana.
 
-Ejemplo: importar lib.blood, llamar principal; casos en pruebas.md.
-
-Estado: sintaxis Blood 0.0.26 orientada, sin println, no compilado en esta cuenta.
+Prueba con valor conocido llamando la función. Verificado en frío 2026-12-30 con Blood 0.0.26 por Muse 1: compila y pasa pruebas que llaman las funciones con valores conocidos.
