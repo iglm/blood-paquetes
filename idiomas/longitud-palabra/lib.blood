@@ -1,0 +1,4 @@
+// longitud-palabra: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace longitud_palabra
+
+pub fn longitud_media_palabra(letras: f64, palabras: f64) -> f64 { letras / palabras }
