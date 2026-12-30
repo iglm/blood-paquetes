@@ -1,2 +1,51 @@
-// fotosintesis
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_fotosintesis
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// Amax·α·PAR/(Amax+α·PAR)
+pub fn gross_photosynthesis(amax: f64, alpha: f64, par: f64) -> f64 fails { Error } {
+    if amax + alpha * par <= 0.0 {
+        fail .Invalid
+    }
+    amax * alpha * par / (amax + alpha * par)
+}
+
+/// gross − Rd
+pub fn net_photosynthesis(amax: f64, alpha: f64, par: f64, rd: f64) -> f64 fails { Error } {
+    if amax + alpha * par <= 0.0 {
+        fail .Invalid
+    }
+    amax * alpha * par / (amax + alpha * par) - rd
+}
+
+/// Rd·Amax/(α·(Amax−Rd))
+pub fn light_compensation_point(rd: f64, alpha: f64, amax: f64) -> f64 fails { Error } {
+    if alpha <= 0.0 || amax <= rd {
+        fail .Invalid
+    }
+    rd * amax / (alpha * (amax - rd))
+}
+
+/// assimilation/transpiration
+pub fn photosynthetic_wue(assimilation: f64, transpiration: f64) -> f64 fails { Error } {
+    if transpiration <= 0.0 {
+        fail .Invalid
+    }
+    assimilation / transpiration
+}
+
+/// Vcmax·(Ci−Γ*)/(Ci+Km)
+pub fn rubisco_carboxylation(vcmax: f64, ci: f64, gamma_star: f64, km: f64) -> f64 fails { Error } {
+    if ci + km <= 0.0 {
+        fail .Invalid
+    }
+    vcmax * (ci - gamma_star) / (ci + km)
+}
