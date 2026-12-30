@@ -1,0 +1,19 @@
+namespace electronica_motores
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_motores" {
+    assert close(motor_torque_nm(750.0, 1500.0)?, 4.7746482927568605)
+    assert close(motor_torque_nm(1500.0, 3000.0)?, 4.7746482927568605)
+    assert close(motor_sync_rpm(60.0, 4.0)?, 1800.0)
+    assert close(motor_sync_rpm(50.0, 2.0)?, 3000.0)
+    assert close(motor_slip_percent(1800.0, 1750.0)?, 2.7777777777777777)
+    assert close(motor_slip_percent(1500.0, 1440.0)?, 4.0)
+    assert close(motor_shaft_power_w(5.0, 1500.0)?, 785.3981633974483)
+    assert close(motor_shaft_power_w(2.0, 3000.0)?, 628.3185307179587)
+    assert close(motor_current_a(750.0, 120.0, 0.85, 0.8)?, 9.191176470588234)
+    assert close(motor_current_a(1500.0, 230.0, 0.9, 0.85)?, 8.525149190110827)
+}
