@@ -1,5 +1,5 @@
 Package {
-    name: "transformadores"
+    name: "electronica_transformadores"
     version: "0.1.0"
     caps: []
 }
