@@ -1,0 +1,129 @@
+namespace r_data_table
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.0001
+}
+
+// Coffee production by lot and month, kilograms of parchment:
+// La Esperanza ene 120, feb 150, mar 130; El Mirador ene 90,
+// feb 110. Every expected value below is computed from these
+// five rows by hand.
+priv fn lotes() -> Vec<str> {
+    ["La Esperanza", "La Esperanza", "El Mirador", "El Mirador", "La Esperanza"]
+}
+
+priv fn meses() -> Vec<str> {
+    ["ene", "feb", "ene", "feb", "mar"]
+}
+
+priv fn kilos() -> Vec<f64> {
+    [120.0, 150.0, 90.0, 110.0, 130.0]
+}
+
+test "group aggregates by lot" {
+    let sums: Table = dt_group_sum(lotes(), kilos())?
+    assert sums.keys.len() == 2
+    assert sums.keys[0] == "La Esperanza"
+    assert sums.keys[1] == "El Mirador"
+    assert close(sums.values[0], 400.0)
+    assert close(sums.values[1], 200.0)
+    let counts: Table = dt_group_count(lotes(), kilos())?
+    assert close(counts.values[0], 3.0)
+    assert close(counts.values[1], 2.0)
+    let means: Table = dt_group_mean(lotes(), kilos())?
+    assert close(means.values[0], 133.333333)
+    assert close(means.values[1], 100.0)
+    let mins: Table = dt_group_min(lotes(), kilos())?
+    assert close(mins.values[0], 120.0)
+    assert close(mins.values[1], 90.0)
+    let maxs: Table = dt_group_max(lotes(), kilos())?
+    assert close(maxs.values[0], 150.0)
+    assert close(maxs.values[1], 110.0)
+    let sds: Table = dt_group_sd(lotes(), kilos())?
+    assert close(sds.values[0], 15.275252)
+    assert close(sds.values[1], 14.142136)
+    let medians: Table = dt_group_median(lotes(), kilos())?
+    assert close(medians.values[0], 130.0)
+    assert close(medians.values[1], 100.0)
+    let unique: Vec<str> = dt_unique_keys(lotes())
+    assert unique.len() == 2
+    assert unique[0] == "La Esperanza"
+}
+
+test "filter order and top" {
+    let big: Table = dt_filter_gt(lotes(), kilos(), 115.0)?
+    assert big.keys.len() == 3
+    assert close(big.values[0], 120.0)
+    assert close(big.values[1], 150.0)
+    assert close(big.values[2], 130.0)
+    let one: Table = dt_filter_key(lotes(), kilos(), "El Mirador")?
+    assert one.keys.len() == 2
+    assert close(one.values[0], 90.0)
+    assert close(one.values[1], 110.0)
+    let ordered: Table = dt_order_by_value(lotes(), kilos(), true)?
+    assert close(ordered.values[0], 150.0)
+    assert close(ordered.values[4], 90.0)
+    let ascending: Table = dt_order_by_value(lotes(), kilos(), false)?
+    assert close(ascending.values[0], 90.0)
+    assert close(ascending.values[4], 150.0)
+    let top: Table = dt_top_n(lotes(), kilos(), 2)?
+    assert top.keys.len() == 2
+    assert top.keys[0] == "La Esperanza"
+    assert close(top.values[0], 150.0)
+    assert close(top.values[1], 130.0)
+    let all: Table = dt_top_n(lotes(), kilos(), 99)?
+    assert all.keys.len() == 5
+}
+
+test "running shift diff rolling share rank" {
+    let running: Vec<f64> = dt_cumsum_by_group(lotes(), kilos())?
+    assert close(running[0], 120.0)
+    assert close(running[1], 270.0)
+    assert close(running[2], 90.0)
+    assert close(running[3], 200.0)
+    assert close(running[4], 400.0)
+    let lagged: Vec<f64> = dt_shift([120.0, 150.0, 130.0], 0.0)
+    assert close(lagged[0], 0.0)
+    assert close(lagged[1], 120.0)
+    assert close(lagged[2], 150.0)
+    let diffs: Vec<f64> = dt_diff([120.0, 150.0, 130.0])?
+    assert diffs.len() == 2
+    assert close(diffs[0], 30.0)
+    assert close(diffs[1], 0.0 - 20.0)
+    let rolling: Vec<f64> = dt_rolling_mean([120.0, 150.0, 130.0], 2)?
+    assert rolling.len() == 2
+    assert close(rolling[0], 135.0)
+    assert close(rolling[1], 140.0)
+    let shares: Vec<f64> = dt_share_of_total([400.0, 200.0])?
+    assert close(shares[0], 66.666667)
+    assert close(shares[1], 33.333333)
+    let ranks: Vec<f64> = dt_rank_desc([400.0, 200.0, 200.0])
+    assert close(ranks[0], 1.0)
+    assert close(ranks[1], 2.5)
+    assert close(ranks[2], 2.5)
+}
+
+test "join and pivot by lot and month" {
+    let joined: Vec<f64> = dt_left_join_sum(["La Esperanza", "El Mirador", "La Loma"], lotes(), kilos(), 0.0)?
+    assert close(joined[0], 400.0)
+    assert close(joined[1], 200.0)
+    assert close(joined[2], 0.0)
+    let pivot: Pivot = dt_pivot_sum(lotes(), meses(), kilos())?
+    assert pivot.rows.len() == 2
+    assert pivot.cols.len() == 3
+    assert pivot.cols[0] == "ene"
+    assert pivot.cols[2] == "mar"
+    assert close(pivot.cells[0][0], 120.0)
+    assert close(pivot.cells[0][1], 150.0)
+    assert close(pivot.cells[0][2], 130.0)
+    assert close(pivot.cells[1][0], 90.0)
+    assert close(pivot.cells[1][1], 110.0)
+    assert close(pivot.cells[1][2], 0.0)
+}
+
+test "declared differences and errors" {
+    let single: Table = dt_group_sd(["solo"], [7.0])?
+    assert close(single.values[0], 0.0)
+    let empty: Table = dt_group_sum([], [])?
+    assert empty.keys.len() == 0
+}
