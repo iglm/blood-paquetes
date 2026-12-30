@@ -1,5 +1,5 @@
 Package {
-    name: "sitemap"
-    version: "0.1.0"
-    caps: []
+name: "sitemap"
+version: "0.1.0"
+caps: []
 }
