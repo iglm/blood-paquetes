@@ -1,2 +1,51 @@
-// anatomia-plantas
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_anatomia_plantas
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// area/dry mass (SLA)
+pub fn specific_leaf_area(area_cm2: f64, dry_mass_g: f64) -> f64 fails { Error } {
+    if dry_mass_g <= 0.0 {
+        fail .Invalid
+    }
+    area_cm2 / dry_mass_g
+}
+
+/// dry mass/area (LMA)
+pub fn leaf_mass_per_area(dry_mass_g: f64, area_m2: f64) -> f64 fails { Error } {
+    if area_m2 <= 0.0 {
+        fail .Invalid
+    }
+    dry_mass_g / area_m2
+}
+
+/// stomata/area
+pub fn stomatal_density(count: f64, area_mm2: f64) -> f64 fails { Error } {
+    if area_mm2 <= 0.0 {
+        fail .Invalid
+    }
+    count / area_mm2
+}
+
+/// r⁴/length (Hagen-Poiseuille, proportional)
+pub fn vessel_conductivity(radius_um: f64, length_mm: f64) -> f64 fails { Error } {
+    if length_mm <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.pow(radius_um, 4.0) / length_mm
+}
+
+/// π·(d/2)²
+pub fn stem_cross_area_cm2(diameter_cm: f64) -> f64 fails { Error } {
+    if diameter_cm <= 0.0 {
+        fail .Invalid
+    }
+    3.141592653589793 * (diameter_cm / 2.0) * (diameter_cm / 2.0)
+}
