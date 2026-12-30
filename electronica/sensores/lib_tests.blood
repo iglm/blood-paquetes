@@ -1,0 +1,19 @@
+namespace electronica_sensores
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_sensores" {
+    assert close(thermistor_ohm(10000.0, 3950.0, 298.15, 298.15)?, 10000.0)
+    assert close(thermistor_ohm(10000.0, 3950.0, 313.15, 298.15)?, 5301.466859409668)
+    assert close(rtd_ohm(100.0, 0.00385, 100.0)?, 138.5)
+    assert close(rtd_ohm(1000.0, 0.00385, 50.0)?, 1192.5)
+    assert close(sensor_divider_v(5.0, 10000.0, 10000.0)?, 2.5)
+    assert close(sensor_divider_v(3.3, 1000.0, 3000.0)?, 2.475)
+    assert close(adc_lsb_v(5.0, 10.0)?, 0.0048828125)
+    assert close(adc_lsb_v(3.3, 12.0)?, 0.0008056640625)
+    assert close(adc_quant_error_v(5.0, 10.0)?, 0.00244140625)
+    assert close(adc_quant_error_v(3.3, 12.0)?, 0.00040283203125)
+}
