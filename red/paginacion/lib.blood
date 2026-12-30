@@ -1,3 +1,53 @@
-namespace paginacion
-fn desplazamiento(pagina: f64, por: f64) -> f64 { (pagina - 1.0) * por }
-fn pagina(off: f64, por: f64) -> f64 { off / por + 1.0 }
+namespace red_paginacion
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// ceil(total/per page)
+pub fn total_pages(total: f64, per_page: f64) -> f64 fails { Error } {
+    if total < 0.0 || per_page <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(total / per_page)
+}
+
+/// (page-1)*per page
+pub fn page_offset(page: f64, per_page: f64) -> f64 fails { Error } {
+    if page < 1.0 || per_page <= 0.0 {
+        fail .Invalid
+    }
+    (page - 1.0) * per_page
+}
+
+/// total - (pages-1)*per page
+pub fn last_page_items(total: f64, per_page: f64) -> f64 fails { Error } {
+    if total <= 0.0 || per_page <= 0.0 {
+        fail .Invalid
+    }
+    total - (std.f64.ceil(total / per_page) - 1.0) * per_page
+}
+
+/// min(per page, max(0,total-offset))
+pub fn items_on_page(total: f64, page: f64, per_page: f64) -> f64 fails { Error } {
+    if total < 0.0 || page < 1.0 || per_page <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.min(per_page, std.f64.max(0.0, total - (page - 1.0) * per_page))
+}
+
+/// 100*min(per page,total)/total %
+pub fn page_share_percent(per_page: f64, total: f64) -> f64 fails { Error } {
+    if total <= 0.0 || per_page < 0.0 {
+        fail .Invalid
+    }
+    100.0 * std.f64.min(per_page, total) / total
+}
