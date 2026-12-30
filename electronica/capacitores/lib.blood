@@ -1,2 +1,52 @@
-// capacitores
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_capacitores
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 1/(2*pi*f*C) ohm
+pub fn capacitor_reactance_ohm(freq_hz: f64, farads: f64) -> f64 fails { Error } {
+    if freq_hz <= 0.0 || farads <= 0.0 {
+        fail .Invalid
+    }
+    1.0 / (2.0 * 3.141592653589793 * freq_hz * farads)
+}
+
+/// 0.5*C*V^2 J
+pub fn capacitor_energy_j(farads: f64, volts: f64) -> f64 fails { Error } {
+    if farads <= 0.0 || volts < 0.0 {
+        fail .Invalid
+    }
+    0.5 * farads * volts * volts
+}
+
+/// C*V coulombs
+pub fn capacitor_charge_c(farads: f64, volts: f64) -> f64 fails { Error } {
+    if farads <= 0.0 || volts < 0.0 {
+        fail .Invalid
+    }
+    farads * volts
+}
+
+/// C1*C2/(C1+C2) F
+pub fn capacitor_series_f(c1: f64, c2: f64) -> f64 fails { Error } {
+    if c1 <= 0.0 || c2 <= 0.0 {
+        fail .Invalid
+    }
+    c1 * c2 / (c1 + c2)
+}
+
+/// R*C s
+pub fn rc_time_constant_s(ohms: f64, farads: f64) -> f64 fails { Error } {
+    if ohms <= 0.0 || farads <= 0.0 {
+        fail .Invalid
+    }
+    ohms * farads
+}
