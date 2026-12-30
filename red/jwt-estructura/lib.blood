@@ -1,4 +1,111 @@
-// jwt-estructura: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_jwt_estructura
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// ceil(bytes*4/3) without padding
+pub fn jwt_segment_chars(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(bytes * 4.0 / 3.0)
+}
+
+/// three segments + 2 dots
+pub fn jwt_total_chars(header_bytes: f64, payload_bytes: f64, signature_bytes: f64) -> f64 fails { Error } {
+    if header_bytes < 0.0 || payload_bytes < 0.0 || signature_bytes < 0.0 {
+        fail .Invalid
+    }
+    std.f64.ceil(header_bytes * 4.0 / 3.0) + std.f64.ceil(payload_bytes * 4.0 / 3.0) + std.f64.ceil(signature_bytes * 4.0 / 3.0) + 2.0
+}
+
+/// 100*(token-payload)/payload %
+pub fn jwt_overhead_percent(token_chars: f64, payload_bytes: f64) -> f64 fails { Error } {
+    if payload_bytes <= 0.0 || token_chars < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (token_chars - payload_bytes) / payload_bytes
+}
+
+/// max(0, exp - now)
+pub fn jwt_remaining_seconds(exp: f64, now: f64) -> f64 fails { Error } {
+    if exp < 0.0 || now < 0.0 {
+        fail .Invalid
+    }
+    std.f64.max(0.0, exp - now)
+}
+
+/// signature bytes*8 bits
+pub fn jwt_signature_bits(signature_bytes: f64) -> f64 fails { Error } {
+    if signature_bytes < 0.0 {
+        fail .Invalid
+    }
+    signature_bytes * 8.0
+}
+
+// Completado en casa 2026-12-30: segmento base64url real sobre texto y
+// armado/validacion de estructura de tres segmentos. No firma ni verifica
+// firma: eso se declara, no se finge.
+// Completed at home 2026-12-30: real base64url segment over text and
+// three-segment structure assembly/validation. It does not sign or verify.
+pub fn codificar_segmento(s: str) -> str {
+    let a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let out = std.bytes.Bytes.new();
+    let buffer: u64 = 0;
+    let bits: u64 = 0;
+    for i in 0..s.len {
+        buffer = (buffer << 8) | s.byte(i).to_u64();
+        bits = bits + 8;
+        while bits >= 6 {
+            bits = bits - 6;
+            out.push_byte(a.byte((buffer >> bits) & 63));
+        }
+    }
+    if bits > 0 {
+        out.push_byte(a.byte((buffer << (6 - bits)) & 63));
+    }
+    out.into_str_lossy()
+}
+pub fn armar_token(encabezado: str, carga: str, firma_b64url: str) -> str {
+    let out = std.bytes.Bytes.new();
+    let h = codificar_segmento(encabezado);
+    let p = codificar_segmento(carga);
+    for i in 0..h.len {
+        out.push_byte(h.byte(i));
+    }
+    out.push_byte('.');
+    for i in 0..p.len {
+        out.push_byte(p.byte(i));
+    }
+    out.push_byte('.');
+    for i in 0..firma_b64url.len {
+        out.push_byte(firma_b64url.byte(i));
+    }
+    out.into_str_lossy()
+}
+pub fn es_estructura_valida(token: str) -> bool {
+    let puntos: u64 = 0;
+    let segmento: u64 = 0;
+    let vacio = false;
+    for i in 0..token.len {
+        if token.byte(i) == '.' {
+            puntos = puntos + 1;
+            if segmento == 0 {
+                vacio = true;
+            }
+            segmento = 0;
+        } else {
+            segmento = segmento + 1;
+        }
+    }
+    puntos == 2 && segmento > 0 && vacio == false
 }
