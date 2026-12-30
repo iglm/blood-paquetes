@@ -1,0 +1,25 @@
+namespace red_uuid
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_uuid" {
+    assert close(uuid_v4_entropy_bits(), 122.0)
+    assert close(uuid_collision_probability(1000000.0)?, 0.0)
+    assert close(uuid_collision_probability(1000000000.0)?, 0.0)
+    assert close(uuid_text_overhead_percent(), 125.0)
+    assert close(uuid_hex_digits(), 32.0)
+    assert close(uuid_expected_collisions(1000000000.0)?, 9.4039548065783e-20)
+    assert close(uuid_expected_collisions(1000000.0)?, 9.4039548065783e-26)
+}
+
+test "red_uuid_texto_real" {
+    assert es_valido("550e8400-e29b-41d4-a716-446655440000")
+    assert es_valido("550e8400e29b41d4a716446655440000") == false
+    assert es_valido("zzze8400-e29b-41d4-a716-446655440000") == false
+    assert version("550e8400-e29b-41d4-a716-446655440000")? == 4
+    assert variante_rfc("550e8400-e29b-41d4-a716-446655440000")
+    assert formatear("550e8400e29b41d4a716446655440000")? == "550e8400-e29b-41d4-a716-446655440000"
+}
