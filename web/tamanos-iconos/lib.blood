@@ -1,2 +1,3 @@
-// tamanos-iconos
-fn principal(entrada: String) -> String { entrada }
+namespace tamanos_iconos
+fn escala(base: f64, factor: f64) -> f64 { base * factor }
+fn pixeles(base: f64, densidad: f64) -> f64 { base * densidad }
