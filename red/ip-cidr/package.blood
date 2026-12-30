@@ -1,5 +1,5 @@
 Package {
-    name: "ip_cidr"
+    name: "red_ip_cidr"
     version: "0.1.0"
     caps: []
 }
