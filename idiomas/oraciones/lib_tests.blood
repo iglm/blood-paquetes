@@ -1,0 +1,5 @@
+namespace oraciones
+
+test "dos oraciones" { assert contar_oraciones("Cafe. Te.") == 2 }
+test "pregunta cuenta" { assert contar_oraciones("Cafe? Te!") == 2 }
+test "sin cierre 0" { assert contar_oraciones("cafe") == 0 }
