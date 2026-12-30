@@ -1,4 +1,53 @@
-// url: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_url
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// scheme + :// + host + path + query
+pub fn url_total_len(scheme_len: f64, host_len: f64, path_len: f64, query_len: f64) -> f64 fails { Error } {
+    if scheme_len <= 0.0 || host_len <= 0.0 || path_len < 0.0 || query_len < 0.0 {
+        fail .Invalid
+    }
+    scheme_len + 3.0 + host_len + path_len + query_len
+}
+
+/// dots + 1 labels
+pub fn host_label_count(dots: f64) -> f64 fails { Error } {
+    if dots < 0.0 {
+        fail .Invalid
+    }
+    dots + 1.0
+}
+
+/// slashes - 1 segments after root
+pub fn path_depth(slashes: f64) -> f64 fails { Error } {
+    if slashes < 0.0 {
+        fail .Invalid
+    }
+    std.f64.max(0.0, slashes - 1.0)
+}
+
+/// 100*(absolute-relative)/absolute %
+pub fn relative_url_saving_percent(absolute_len: f64, relative_len: f64) -> f64 fails { Error } {
+    if absolute_len <= 0.0 || relative_len < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (absolute_len - relative_len) / absolute_len
+}
+
+/// worst case %XX: 3 per byte
+pub fn url_encoded_worst_len(bytes: f64) -> f64 fails { Error } {
+    if bytes < 0.0 {
+        fail .Invalid
+    }
+    bytes * 3.0
 }
