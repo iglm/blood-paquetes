@@ -1,0 +1,15 @@
+namespace biologia_anatomia_plantas
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_anatomia_plantas" {
+    assert close(specific_leaf_area(120.0, 0.6)?, 200.0)
+    assert close(leaf_mass_per_area(0.6, 0.012)?, 50.0)
+    assert close(stomatal_density(45.0, 0.25)?, 180.0)
+    assert close(vessel_conductivity(20.0, 10.0)?, 16000.0)
+    assert close(vessel_conductivity(10.0, 10.0)?, 1000.0)
+    assert close(stem_cross_area_cm2(10.0)?, 78.53981633974483)
+    assert close(stem_cross_area_cm2(4.0)?, 12.566370614359172)
+}
