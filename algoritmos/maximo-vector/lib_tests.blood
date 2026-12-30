@@ -1,0 +1,7 @@
+namespace maximo_vector
+
+test "casos conocidos maximo-vector" {
+    assert maximo_vector([3, 9, 4]) == 9
+    assert maximo_vector([-5, -1, -9]) == -1
+    assert maximo_vector([7]) == 7
+}
