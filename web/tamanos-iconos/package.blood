@@ -1,5 +1,5 @@
 Package {
-    name: "tamanos_iconos"
-    version: "0.1.0"
-    caps: []
+name: "tamanos-iconos"
+version: "0.1.0"
+caps: []
 }
