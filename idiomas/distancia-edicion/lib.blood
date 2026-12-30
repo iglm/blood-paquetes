@@ -1,0 +1,26 @@
+// distancia-edicion: procesa texto str de verdad recorriendo bytes UTF-8.
+namespace distancia_edicion
+
+priv fn es_vocal(b: u8) -> bool {
+    b == 97 || b == 101 || b == 105 || b == 111 || b == 117 || b == 65 || b == 69 || b == 73 || b == 79 || b == 85
+}
+priv fn es_letra(b: u8) -> bool {
+    (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+}
+
+pub fn distancia_edicion_simple(a: str, b: str) -> u64 {
+    let n: u64 = 0
+    let la: u64 = a.len()
+    let lb: u64 = b.len()
+    let m: u64 = if la < lb { la } else { lb }
+    for i in 0..m {
+        if a.byte(i) != b.byte(i) {
+            n += 1
+        }
+    }
+    if la > lb {
+        n + (la - lb)
+    } else {
+        n + (lb - la)
+    }
+}
