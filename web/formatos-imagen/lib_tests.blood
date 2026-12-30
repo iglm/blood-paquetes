@@ -1,0 +1,6 @@
+test "formatos-imagen conocido" {
+assert formatos_imagen.bytes_crudo(100, 100, 3) == 30000
+}
+test "formatos-imagen refuerzo casa" {
+assert formatos_imagen.megapixeles(2000.0, 1000.0) == 2.0
+}
