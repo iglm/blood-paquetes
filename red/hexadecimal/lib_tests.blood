@@ -1,0 +1,28 @@
+namespace red_hexadecimal
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_hexadecimal" {
+    assert close(hex_len(16.0)?, 32.0)
+    assert close(hex_len(32.0)?, 64.0)
+    assert close(hex_decoded_bytes(64.0)?, 32.0)
+    assert close(hex_decoded_bytes(63.0)?, 31.0)
+    assert close(hex_chars_for_bits(256.0)?, 64.0)
+    assert close(hex_chars_for_bits(250.0)?, 63.0)
+    assert close(hex_max_value(2.0)?, 255.0)
+    assert close(hex_max_value(4.0)?, 65535.0)
+    assert close(hex_overhead_percent(16.0)?, 100.0)
+    assert close(hex_overhead_percent(1.0)?, 100.0)
+}
+
+test "red_hexadecimal_texto_real" {
+    assert codificar("A") == "41"
+    assert codificar("cafe") == "63616665"
+    assert codificar("") == ""
+    assert decodificar("63616665")? == "cafe"
+    assert decodificar("41")? == "A"
+    assert decodificar(codificar("roya"))? == "roya"
+}
