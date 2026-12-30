@@ -1,4 +1,48 @@
-// base85: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+// Ascii85 real sobre texto: 4 bytes a 5 simbolos (+33), grupo cero
+// completo como z, grupo parcial con n+1 simbolos. Muse 6 aporto el
+// simbolo por modulo; la casa completo la codificacion el 2026-12-30.
+// Real Ascii85 over text: 4 bytes to 5 symbols (+33), full zero group
+// as z, partial group with n+1 symbols. Muse 6 supplied the modulo
+// symbol; the house completed encoding on 2026-12-30.
+namespace base85
+pub fn simbolo(i: u64) -> str {
+    let b = std.bytes.Bytes.new();
+    b.push_byte((i % 85 + 33).to_u8());
+    b.into_str_lossy()
+}
+pub fn codificar(s: str) -> str {
+    let out = std.bytes.Bytes.new();
+    let i: u64 = 0;
+    while i < s.len {
+        let n: u64 = 0;
+        let valor: u64 = 0;
+        while n < 4 && i + n < s.len {
+            valor = valor * 256 + s.byte(i + n).to_u64();
+            n = n + 1;
+        }
+        if n == 4 && valor == 0 {
+            out.push_byte('z');
+        } else {
+            let relleno: u64 = 4 - n;
+            while relleno > 0 {
+                valor = valor * 256;
+                relleno = relleno - 1;
+            }
+            let digitos = Vec<u64>.new();
+            let v: u64 = valor;
+            for j in 0..5 {
+                digitos.push(v % 85);
+                v = v / 85;
+            }
+            let emitir: u64 = n + 1;
+            if n == 4 { emitir = 5; }
+            let k: u64 = 0;
+            while k < emitir {
+                out.push_byte((digitos[4 - k] + 33).to_u8());
+                k = k + 1;
+            }
+        }
+        i = i + 4;
+    }
+    out.into_str_lossy()
 }
