@@ -1,0 +1,6 @@
+test "sitemap conocido" {
+assert sitemap.archivos(120000.0) == 3.0
+}
+test "sitemap refuerzo casa" {
+assert sitemap.urls_por_archivo(120000.0) == 40000.0
+}
