@@ -1,13 +1,24 @@
-// Ordenamiento burbuja: algoritmo/estructura clásica, implementación propia.
-// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+// ordenamiento-burbuja: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
 namespace ordenamiento_burbuja
-pub fn ordenar(mut v: Vec<i64>) -> Vec<i64> {
- let n = v.len
- let i: u64 = 0
- while i < n { let j: u64 = 0
-  while j + 1 < n - i { if v[j] > v[j+1] { let t = v[j]; v[j] = v[j+1]; v[j+1] = t }; j += 1 }
-  i += 1 }
- v }
-pub fn ordenado(v: Vec<i64>) -> bool { let i: u64 = 1
- while i < v.len { if v[i-1] > v[i] { return false }; i += 1 }
- true }
+
+pub fn burbuja_ordenado(vec: [i64]) -> Vec<i64> {
+    let v: Vec<i64> = []
+    for i in 0..vec.len() {
+        v.push(vec[i])
+    }
+    for i in 0..v.len() {
+        for j in 0..v.len() - 1 - i {
+            if v[j] > v[j + 1] {
+                let t: i64 = v[j]
+                v[j] = v[j + 1]
+                v[j + 1] = t
+            }
+        }
+    }
+    v
+}
+pub fn burbuja_primer_elemento(vec: [i64]) -> i64 {
+    let v: Vec<i64> = burbuja_ordenado(vec)
+    v[0]
+}
