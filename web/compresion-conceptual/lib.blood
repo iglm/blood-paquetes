@@ -1,2 +1,3 @@
-// compresion-conceptual
-fn principal(entrada: String) -> String { entrada }
+namespace compresion_conceptual
+fn razon(original: f64, comprimido: f64) -> f64 { original / comprimido }
+fn ahorro_pct(original: f64, comprimido: f64) -> f64 { (1.0 - comprimido / original) * 100.0 }
