@@ -1,2 +1,52 @@
-// motores
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_motores
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// P*60/(2*pi*rpm) N*m
+pub fn motor_torque_nm(watts: f64, rpm: f64) -> f64 fails { Error } {
+    if watts < 0.0 || rpm <= 0.0 {
+        fail .Invalid
+    }
+    watts * 60.0 / (2.0 * 3.141592653589793 * rpm)
+}
+
+/// 120*f/poles synchronous rpm
+pub fn motor_sync_rpm(freq_hz: f64, poles: f64) -> f64 fails { Error } {
+    if freq_hz <= 0.0 || poles <= 0.0 {
+        fail .Invalid
+    }
+    120.0 * freq_hz / poles
+}
+
+/// 100*(ns-nr)/ns % slip
+pub fn motor_slip_percent(sync_rpm: f64, rotor_rpm: f64) -> f64 fails { Error } {
+    if sync_rpm <= 0.0 || rotor_rpm < 0.0 {
+        fail .Invalid
+    }
+    100.0 * (sync_rpm - rotor_rpm) / sync_rpm
+}
+
+/// torque*2*pi*rpm/60 W
+pub fn motor_shaft_power_w(torque_nm: f64, rpm: f64) -> f64 fails { Error } {
+    if torque_nm < 0.0 || rpm < 0.0 {
+        fail .Invalid
+    }
+    torque_nm * 2.0 * 3.141592653589793 * rpm / 60.0
+}
+
+/// P/(V*pf*efficiency) A single-phase
+pub fn motor_current_a(watts: f64, volts: f64, power_factor: f64, efficiency: f64) -> f64 fails { Error } {
+    if watts < 0.0 || volts <= 0.0 || power_factor <= 0.0 || efficiency <= 0.0 {
+        fail .Invalid
+    }
+    watts / (volts * power_factor * efficiency)
+}
