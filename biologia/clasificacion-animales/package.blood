@@ -1,2 +1,5 @@
-package "clasificacion-animales"
-version "0.1.0"
+Package {
+    name: "biologia_clasificacion_animales"
+    version: "0.1.0"
+    caps: []
+}
