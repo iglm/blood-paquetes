@@ -1,0 +1,5 @@
+namespace frecuencia_letras
+
+test "banana tiene 3 aes" { assert frecuencia_letra("banana", 97) == 3 }
+test "cafe tiene 1 efe" { assert frecuencia_letra("cafe", 102) == 1 }
+test "ausente es 0" { assert frecuencia_letra("cafe", 122) == 0 }
