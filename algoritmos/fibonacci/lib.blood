@@ -1,0 +1,14 @@
+// fibonacci: algoritmo real propio (Muse 10), ajustado en casa a la sintaxis
+// probada de Blood 0.0.26 sin cambio de semántica. MIT, sin código de terceros.
+namespace fibonacci
+
+pub fn fibonacci(n: u64) -> i64 {
+    let a: i64 = 0
+    let b: i64 = 1
+    for _ in 0..n {
+        let t: i64 = a + b
+        a = b
+        b = t
+    }
+    a
+}
