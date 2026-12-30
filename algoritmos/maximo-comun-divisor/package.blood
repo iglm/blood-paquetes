@@ -1,0 +1,5 @@
+Package {
+    name: "maximo_comun_divisor"
+    version: "0.1.0"
+    caps: []
+}
