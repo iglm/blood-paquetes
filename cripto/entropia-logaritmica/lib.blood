@@ -1,0 +1,2 @@
+namespace entropia_logaritmica
+pub fn entropia(p: f64) -> f64 { (0.0 - p * (p.ln() / 2.0f64.ln())) - ((1.0 - p) * ((1.0 - p).ln() / 2.0f64.ln())) }
