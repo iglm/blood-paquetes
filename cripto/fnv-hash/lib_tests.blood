@@ -1,0 +1,4 @@
+namespace fnv_hash
+
+test "paso desde 0 con byte 1" { assert paso(0, 1) == 16777619 }
+test "FNV-1a 32 de la letra a" { assert paso(2166136261, 97) == 3826002220 }
