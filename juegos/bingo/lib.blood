@@ -1,9 +1,14 @@
-// Bingo: juego/lógica clásica, implementación propia.
-// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+// Bingo: carton y sorteados como vectores; lineas sobre carton 5x5 marcado.
+// Rehacer Muse 10 2026-12-30 (lineas_bingo) completado en casa conservando
+// la logica existente con correccion de tipos.
 namespace bingo
 pub fn contiene(v: Vec<i64>, x: i64) -> bool { let i: u64 = 0
- while i < v.len { if v[i] == x { return true }; i += 1 }; false }
+ while i < v.len() { if v[i] == x { return true }; i += 1 }; false }
 pub fn aciertos(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { let c: i64 = 0; let i: u64 = 0
- while i < carton.len { if contiene(sorteados, carton[i]) { c += 1 }; i += 1 }; c }
-pub fn es_bingo(carton: Vec<i64>, sorteados: Vec<i64>) -> bool { aciertos(carton, sorteados) == carton.len }
-pub fn faltan(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { carton.len - aciertos(carton, sorteados) }
+ while i < carton.len() { if contiene(sorteados, carton[i]) { c += 1 }; i += 1 }; c }
+pub fn es_bingo(carton: Vec<i64>, sorteados: Vec<i64>) -> bool { aciertos(carton, sorteados) == carton.len().to_i64() }
+pub fn faltan(carton: Vec<i64>, sorteados: Vec<i64>) -> i64 { carton.len().to_i64() - aciertos(carton, sorteados) }
+pub fn lineas_bingo(marcadas: Vec<i64>) -> i64 { let n: i64 = 0; let f: u64 = 0
+ while f < 5 { let completa: i64 = 1; let c: u64 = 0
+  while c < 5 { if marcadas[f * 5 + c] == 0 { completa = 0 }; c += 1 }
+  n += completa; f += 1 }; n }
