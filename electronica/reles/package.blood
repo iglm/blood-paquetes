@@ -1,5 +1,5 @@
 Package {
-    name: "reles"
+    name: "electronica_reles"
     version: "0.1.0"
     caps: []
 }
