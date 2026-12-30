@@ -1,0 +1,10 @@
+namespace punycode_basico
+test "punycode RFC 3492 valores conocidos" {
+assert punycode_basico.codificar("") == ""
+assert punycode_basico.codificar("abc") == "abc-"
+assert punycode_basico.codificar("bücher") == "bcher-kva"
+assert punycode_basico.codificar("münchen") == "mnchen-3ya"
+assert punycode_basico.codificar("mañana") == "maana-pta"
+assert punycode_basico.es_ascii(97) == true
+assert punycode_basico.es_ascii(233) == false
+}
