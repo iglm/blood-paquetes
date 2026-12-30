@@ -1,0 +1,29 @@
+namespace red_jwt_estructura
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_jwt_estructura" {
+    assert close(jwt_segment_chars(36.0)?, 48.0)
+    assert close(jwt_segment_chars(32.0)?, 43.0)
+    assert close(jwt_total_chars(36.0, 100.0, 32.0)?, 227.0)
+    assert close(jwt_total_chars(30.0, 30.0, 32.0)?, 125.0)
+    assert close(jwt_overhead_percent(200.0, 100.0)?, 100.0)
+    assert close(jwt_overhead_percent(150.0, 100.0)?, 50.0)
+    assert close(jwt_remaining_seconds(1000.0, 400.0)?, 600.0)
+    assert close(jwt_remaining_seconds(1000.0, 1200.0)?, 0.0)
+    assert close(jwt_signature_bits(32.0)?, 256.0)
+    assert close(jwt_signature_bits(64.0)?, 512.0)
+}
+
+test "red_jwt_texto_real" {
+    assert codificar_segmento("cafe") == "Y2FmZQ"
+    assert codificar_segmento("f") == "Zg"
+    assert armar_token("{\"alg\":\"HS256\",\"typ\":\"JWT\"}", "{\"sub\":\"123\"}", "firma") == "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMifQ.firma"
+    assert es_estructura_valida("aaa.bbb.ccc")
+    assert es_estructura_valida("aaa.bbb") == false
+    assert es_estructura_valida("aaa..ccc") == false
+    assert es_estructura_valida("") == false
+}
