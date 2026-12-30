@@ -1,0 +1,6 @@
+namespace percent_encoding
+
+test "255 digito alto 15" { assert hex_alto(255) == 15 }
+test "255 digito bajo 15" { assert hex_bajo(255) == 15 }
+test "espacio 32 es %20 alto" { assert hex_alto(32) == 2 }
+test "espacio 32 es %20 bajo" { assert hex_bajo(32) == 0 }
