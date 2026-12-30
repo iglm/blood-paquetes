@@ -1,0 +1,6 @@
+namespace conteo_palabras
+
+test "cafe de altura son 3" { assert contar_palabras("cafe de altura") == 3 }
+test "una palabra" { assert contar_palabras("cafe") == 1 }
+test "vacio es 0" { assert contar_palabras("") == 0 }
+test "espacios extra no cuentan" { assert contar_palabras("  cafe   de  ") == 2 }
