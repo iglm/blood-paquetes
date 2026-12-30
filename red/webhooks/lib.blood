@@ -1,4 +1,50 @@
-// webhooks: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_webhooks
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// 100*delivered/sent %
+pub fn webhook_delivery_percent(delivered: f64, sent: f64) -> f64 fails { Error } {
+    if sent <= 0.0 || delivered < 0.0 || delivered > sent {
+        fail .Invalid
+    }
+    100.0 * delivered / sent
+}
+
+/// 32 SHA-256 bytes as 64 hex
+pub fn hmac_sha256_hex_len() -> f64 {
+    64.0
+}
+
+/// 1/p expected attempts per delivery
+pub fn webhook_expected_attempts(p: f64) -> f64 fails { Error } {
+    if p <= 0.0 || p > 1.0 {
+        fail .Invalid
+    }
+    1.0 / p
+}
+
+/// 100*dead/sent %
+pub fn webhook_dead_letter_percent(dead: f64, sent: f64) -> f64 fails { Error } {
+    if sent <= 0.0 || dead < 0.0 || dead > sent {
+        fail .Invalid
+    }
+    100.0 * dead / sent
+}
+
+/// 100*envelope/(envelope+payload) %
+pub fn webhook_payload_overhead_percent(envelope_bytes: f64, payload_bytes: f64) -> f64 fails { Error } {
+    if payload_bytes <= 0.0 || envelope_bytes < 0.0 {
+        fail .Invalid
+    }
+    100.0 * envelope_bytes / (envelope_bytes + payload_bytes)
 }
