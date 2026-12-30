@@ -1,2 +1,5 @@
-package "genetica-mendeliana"
-version "0.1.0"
+Package {
+    name: "biologia_genetica_mendeliana"
+    version: "0.1.0"
+    caps: []
+}
