@@ -1,10 +1,14 @@
 namespace blackjack_puntuacion
-test "caso real blackjack-puntuacion" {
-let mano: Vec<i64> = [11, 13]
- assert valor(mano) == 21
+test "blackjack valores conocidos" {
+ let mano: Vec<i64> = [1, 13]
+ assert puntos_mano(mano) == 21
  assert es_blackjack(mano) == true
- let mano2: Vec<i64> = [11, 11, 9]
- assert valor(mano2) == 21
- let mano3: Vec<i64> = [10, 9, 5]
- assert se_paso(mano3) == true
+ let mano2: Vec<i64> = [1, 6, 9]
+ assert puntos_mano(mano2) == 16
+ let mano3: Vec<i64> = [1, 1, 9]
+ assert puntos_mano(mano3) == 21
+ let mano4: Vec<i64> = [10, 9, 5]
+ assert se_paso(mano4) == true
+ let mano5: Vec<i64> = [1, 6]
+ assert mano_suave(mano5) == true
 }
