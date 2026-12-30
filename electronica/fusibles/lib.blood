@@ -1,2 +1,52 @@
-// fusibles
-fn principal(entrada: String) -> String { entrada }
+namespace electronica_fusibles
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// I^2*t A2s
+pub fn fuse_i2t(amps: f64, seconds: f64) -> f64 fails { Error } {
+    if amps < 0.0 || seconds < 0.0 {
+        fail .Invalid
+    }
+    amps * amps * seconds
+}
+
+/// rating*derate factor A
+pub fn fuse_derated_amps(rating_amps: f64, derate_factor: f64) -> f64 fails { Error } {
+    if rating_amps <= 0.0 || derate_factor <= 0.0 || derate_factor > 1.0 {
+        fail .Invalid
+    }
+    rating_amps * derate_factor
+}
+
+/// I2t/I^2 s
+pub fn fuse_blow_time_s(i2t: f64, amps: f64) -> f64 fails { Error } {
+    if i2t < 0.0 || amps <= 0.0 {
+        fail .Invalid
+    }
+    i2t / (amps * amps)
+}
+
+/// 100*load/rating %
+pub fn fuse_load_percent(load_amps: f64, rating_amps: f64) -> f64 fails { Error } {
+    if rating_amps <= 0.0 || load_amps < 0.0 {
+        fail .Invalid
+    }
+    100.0 * load_amps / rating_amps
+}
+
+/// I^2*R W
+pub fn fuse_dissipation_w(amps: f64, ohms: f64) -> f64 fails { Error } {
+    if amps < 0.0 || ohms < 0.0 {
+        fail .Invalid
+    }
+    amps * amps * ohms
+}
