@@ -1,4 +1,115 @@
-// uuid: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_uuid
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// 122 random bits in v4
+pub fn uuid_v4_entropy_bits() -> f64 {
+    122.0
+}
+
+/// 1-exp(-n(n-1)/(2*2^122))
+pub fn uuid_collision_probability(count: f64) -> f64 fails { Error } {
+    if count < 0.0 {
+        fail .Invalid
+    }
+    1.0 - std.f64.exp(0.0 - count * (count - 1.0) / (2.0 * std.f64.pow(2.0, 122.0)))
+}
+
+/// 100*(36-16)/16 % text vs binary
+pub fn uuid_text_overhead_percent() -> f64 {
+    100.0 * (36.0 - 16.0) / 16.0
+}
+
+/// 32 hex digits
+pub fn uuid_hex_digits() -> f64 {
+    32.0
+}
+
+/// n^2/(2*2^122)
+pub fn uuid_expected_collisions(count: f64) -> f64 fails { Error } {
+    if count < 0.0 {
+        fail .Invalid
+    }
+    count * count / (2.0 * std.f64.pow(2.0, 122.0))
+}
+
+// Completado en casa 2026-12-30: validacion y formato reales sobre texto.
+// No genera UUID (eso exige aleatoriedad del anfitrion): se declara.
+// Completed at home 2026-12-30: real validation/format over text.
+// It does not generate UUIDs (needs host randomness): declared.
+priv fn es_hex(c: u8) -> bool {
+    let a = "0123456789abcdefABCDEF";
+    let ok = false;
+    for j in 0..22 {
+        if a.byte(j) == c {
+            ok = true;
+        }
+    }
+    ok
+}
+pub fn es_valido(s: str) -> bool {
+    if s.len != 36 {
+        false
+    } else {
+        let ok = true;
+        for i in 0..36 {
+            if i == 8 || i == 13 || i == 18 || i == 23 {
+                if s.byte(i) != '-' {
+                    ok = false;
+                }
+            } else {
+                if es_hex(s.byte(i)) == false {
+                    ok = false;
+                }
+            }
+        }
+        ok
+    }
+}
+pub fn version(s: str) -> u64 fails { Error } {
+    if es_valido(s) == false {
+        fail .Invalid
+    }
+    let a = "0123456789abcdef";
+    let v: u64 = 0;
+    for j in 0..16 {
+        if a.byte(j) == s.byte(14) {
+            v = j;
+        }
+    }
+    v
+}
+pub fn variante_rfc(s: str) -> bool {
+    if es_valido(s) == false {
+        false
+    } else {
+        let c = s.byte(19);
+        c == '8' || c == '9' || c == 'a' || c == 'b' || c == 'A' || c == 'B'
+    }
+}
+pub fn formatear(hex32: str) -> str fails { Error } {
+    if hex32.len != 32 {
+        fail .Invalid
+    }
+    let out = std.bytes.Bytes.new();
+    for i in 0..32 {
+        if es_hex(hex32.byte(i)) == false {
+            fail .Invalid
+        }
+        if i == 8 || i == 12 || i == 16 || i == 20 {
+            out.push_byte('-');
+        }
+        out.push_byte(hex32.byte(i));
+    }
+    out.into_str_lossy()
 }
