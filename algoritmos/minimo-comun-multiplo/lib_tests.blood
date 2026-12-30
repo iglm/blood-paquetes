@@ -1,0 +1,7 @@
+namespace minimo_comun_multiplo
+
+test "casos conocidos minimo-comun-multiplo" {
+    assert mcm(4, 6) == 12
+    assert mcm(3, 5) == 15
+    assert mcm(21, 6) == 42
+}
