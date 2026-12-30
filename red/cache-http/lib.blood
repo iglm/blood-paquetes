@@ -1,4 +1,53 @@
-// cache-http: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_cache_http
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// max(0, response time - date value)
+pub fn apparent_age(response_time: f64, date_value: f64) -> f64 fails { Error } {
+    if response_time < 0.0 || date_value < 0.0 {
+        fail .Invalid
+    }
+    std.f64.max(0.0, response_time - date_value)
+}
+
+/// max(apparent, Age + response delay)
+pub fn corrected_initial_age(apparent: f64, age_value: f64, response_delay: f64) -> f64 fails { Error } {
+    if apparent < 0.0 || age_value < 0.0 || response_delay < 0.0 {
+        fail .Invalid
+    }
+    std.f64.max(apparent, age_value + response_delay)
+}
+
+/// corrected initial + resident time
+pub fn current_age(corrected_initial: f64, now: f64, response_time: f64) -> f64 fails { Error } {
+    if corrected_initial < 0.0 || now < response_time {
+        fail .Invalid
+    }
+    corrected_initial + (now - response_time)
+}
+
+/// 100*hits/(hits+misses) %
+pub fn cache_hit_percent(hits: f64, misses: f64) -> f64 fails { Error } {
+    if hits < 0.0 || misses < 0.0 || hits + misses <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * hits / (hits + misses)
+}
+
+/// 100*max(0,max-age-age)/max-age %
+pub fn ttl_remaining_percent(max_age: f64, age: f64) -> f64 fails { Error } {
+    if max_age <= 0.0 || age < 0.0 {
+        fail .Invalid
+    }
+    100.0 * std.f64.max(0.0, max_age - age) / max_age
 }
