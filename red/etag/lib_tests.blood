@@ -1,0 +1,19 @@
+namespace red_etag
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "red_etag" {
+    assert close(etag_header_bytes(32.0, 0.0)?, 34.0)
+    assert close(etag_header_bytes(32.0, 1.0)?, 36.0)
+    assert close(revalidation_saving_percent(10000.0, 200.0)?, 98.0)
+    assert close(revalidation_saving_percent(500.0, 500.0)?, 0.0)
+    assert close(bandwidth_saved_bytes(100.0, 10000.0, 200.0)?, 980000.0)
+    assert close(bandwidth_saved_bytes(0.0, 1000.0, 10.0)?, 0.0)
+    assert close(etag_entropy_bits(32.0)?, 128.0)
+    assert close(etag_entropy_bits(40.0)?, 160.0)
+    assert close(not_modified_percent(70.0, 100.0)?, 70.0)
+    assert close(not_modified_percent(1.0, 8.0)?, 12.5)
+}
