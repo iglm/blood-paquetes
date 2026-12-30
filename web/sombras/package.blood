@@ -1,5 +1,5 @@
 Package {
-    name: "sombras"
-    version: "0.1.0"
-    caps: []
+name: "sombras"
+version: "0.1.0"
+caps: []
 }
