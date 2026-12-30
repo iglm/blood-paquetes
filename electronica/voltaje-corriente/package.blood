@@ -1,5 +1,5 @@
 Package {
-    name: "voltaje_corriente"
+    name: "electronica_voltaje_corriente"
     version: "0.1.0"
     caps: []
 }
