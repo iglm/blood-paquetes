@@ -1,0 +1,6 @@
+test "sombras conocido" {
+assert sombras.opacidad(255.0) == 1.0
+}
+test "sombras refuerzo casa" {
+assert sombras.desenfoque(10.0, 2.0) == 20.0
+}
