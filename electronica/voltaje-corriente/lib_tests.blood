@@ -1,0 +1,19 @@
+namespace electronica_voltaje_corriente
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_voltaje_corriente" {
+    assert close(rms_from_peak_v(170.0)?, 120.20815280171307)
+    assert close(rms_from_peak_v(325.0)?, 229.80970388562793)
+    assert close(rectified_avg_v(170.0)?, 108.22536130248884)
+    assert close(rectified_avg_v(10.0)?, 6.366197723675814)
+    assert close(crest_factor(170.0, 120.0)?, 1.4166666666666667)
+    assert close(crest_factor(325.0, 230.0)?, 1.4130434782608696)
+    assert close(current_density_a_mm2(16.0, 2.5)?, 6.4)
+    assert close(current_density_a_mm2(10.0, 1.5)?, 6.666666666666667)
+    assert close(skin_depth_mm(60.0, 1.68e-08)?, 8.421687987076204)
+    assert close(skin_depth_mm(1000000.0, 1.68e-08)?, 0.0652341146418024)
+}
