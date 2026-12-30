@@ -1,0 +1,5 @@
+namespace comprension_lectora
+
+test "caso 1" { assert comprension_pct(8.0, 10.0) == 80.0 }
+test "caso 2" { assert comprension_pct(9.0, 12.0) == 75.0 }
+test "caso 3" { assert comprension_pct(10.0, 10.0) == 100.0 }
