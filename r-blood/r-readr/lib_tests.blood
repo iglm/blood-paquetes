@@ -1,0 +1,49 @@
+namespace r_readr
+
+test "csv cafe" {
+    let t: str = ejemplo_cafe()
+    assert delimitador_csv() == ","
+    assert delimitador_tsv() == "\t"
+    assert n_columnas(t, ",") == 3
+    assert n_filas_datos(t) == 2
+    assert encabezado(t, ",")[0] == "finca"
+    assert encabezado(t, ",")[2] == "produccion_kg"
+    assert celda(t, ",", 0, 0) == "El Venado"
+    assert celda(t, ",", 1, 0) == "La Esperanza"
+    assert celda(t, ",", 9, 0) == ""
+    assert columna_texto(t, ",", 0)[1] == "La Esperanza"
+    assert columna_numero(t, ",", 1)[0] == 1450.0
+    assert columna_numero(t, ",", 2)[0] == 320.5
+    assert columna_numero(t, ",", 2)[1] == 410.25
+    assert validar(t, ",") == true
+    assert primera_fila_error(t, ",") == -1
+    assert error_fila(t, ",", 0) == 0
+}
+
+test "tsv y errores" {
+    let t: str = "finca\taltura_m\nEl Venado\t1450\nMala\t1\t2"
+    assert columnas("a,b,c", ",") == 3
+    assert columnas("sin-delimitador", ",") == 1
+    assert n_columnas(t, "\t") == 2
+    assert celda(t, "\t", 0, 1) == "1450"
+    assert validar(t, "\t") == false
+    assert primera_fila_error(t, "\t") == 1
+    assert error_fila(t, "\t", 1) == 1
+    assert fila_datos(t, "\t", 0).len() == 2
+    assert lineas("a\n\nb\n").len() == 2
+}
+
+test "numeros y tipos" {
+    assert es_numero("320.5") == true
+    assert es_numero("-12") == true
+    assert es_numero("El Venado") == false
+    assert es_numero("1.2.3") == false
+    assert es_numero("") == false
+    assert parse_numero("320.5") == 320.5
+    assert parse_numero("-12.25") == -12.25
+    assert parse_numero("1450") == 1450.0
+    assert parse_numero("cafe") == 0.0
+    assert tipo_codigo("320.5") == 1
+    assert tipo_codigo("2026-12-30") == 2
+    assert tipo_codigo("El Venado") == 0
+}
