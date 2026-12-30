@@ -1,5 +1,5 @@
 Package {
-    name: "metadatos_seo"
-    version: "0.1.0"
-    caps: []
+name: "metadatos-seo"
+version: "0.1.0"
+caps: []
 }
