@@ -1,0 +1,4 @@
+// repeticion-palabras: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace repeticion_palabras
+
+pub fn tasa_repeticion(palabras_repetidas: f64, palabras_totales: f64) -> f64 { palabras_repetidas / palabras_totales * 100.0 }
