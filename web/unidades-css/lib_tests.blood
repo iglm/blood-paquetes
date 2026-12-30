@@ -1,0 +1,6 @@
+test "unidades-css conocido" {
+assert unidades_css.rem_a_px(2.0) == 32.0
+}
+test "unidades-css refuerzo casa" {
+assert unidades_css.vw_a_px(50.0, 1200.0) == 600.0
+}
