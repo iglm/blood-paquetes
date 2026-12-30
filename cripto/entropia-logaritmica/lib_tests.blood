@@ -1,0 +1,5 @@
+namespace entropia_logaritmica
+
+test "p un medio entropia 1 bit" { assert entropia(0.5) == 1.0 }
+test "p un cuarto cerca de 0.8113" { assert entropia(0.25) > 0.8112 }
+test "p un cuarto bajo 0.8114" { assert entropia(0.25) < 0.8114 }
