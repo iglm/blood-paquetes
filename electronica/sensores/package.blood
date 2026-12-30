@@ -1,5 +1,5 @@
 Package {
-    name: "sensores"
+    name: "electronica_sensores"
     version: "0.1.0"
     caps: []
 }
