@@ -1,0 +1,24 @@
+// conteo-palabras: procesa texto str de verdad recorriendo bytes UTF-8.
+namespace conteo_palabras
+
+priv fn es_vocal(b: u8) -> bool {
+    b == 97 || b == 101 || b == 105 || b == 111 || b == 117 || b == 65 || b == 69 || b == 73 || b == 79 || b == 85
+}
+priv fn es_letra(b: u8) -> bool {
+    (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+}
+
+pub fn contar_palabras(texto: str) -> u64 {
+    let n: u64 = 0
+    let en_palabra: bool = false
+    for i in 0..texto.len() {
+        let b: u8 = texto.byte(i)
+        if b == 32 || b == 9 || b == 10 || b == 13 {
+            en_palabra = false
+        } else if !en_palabra {
+            n += 1
+            en_palabra = true
+        }
+    }
+    n
+}
