@@ -1,0 +1,13 @@
+namespace biologia_indices_biodiversidad
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_indices_biodiversidad" {
+    assert close(shannon_index([10.0, 20.0, 30.0, 40.0])?, 1.2798542258336676)
+    assert close(simpson_index([10.0, 20.0, 30.0, 40.0])?, 0.7)
+    assert close(species_richness([10.0, 0.0, 30.0, 40.0])?, 3.0)
+    assert close(pielou_evenness([10.0, 20.0, 30.0, 40.0])?, 0.9232196723355078)
+    assert close(margalef_index([10.0, 20.0, 30.0, 40.0])?, 0.6514417228548777)
+}
