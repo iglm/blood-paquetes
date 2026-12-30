@@ -1,2 +1,5 @@
-package "celula"
-version "0.1.0"
+Package {
+    name: "biologia_celula"
+    version: "0.1.0"
+    caps: []
+}
