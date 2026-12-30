@@ -1,2 +1,51 @@
-// cadena-alimentaria
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_cadena_alimentaria
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 100·production/previous level production
+pub fn transfer_efficiency_pct(production: f64, prev_production: f64) -> f64 fails { Error } {
+    if prev_production <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * production / prev_production
+}
+
+/// E₀·efficiency^levels
+pub fn energy_at_level(e0: f64, efficiency: f64, levels: f64) -> f64 fails { Error } {
+    if efficiency <= 0.0 || efficiency >= 1.0 {
+        fail .Invalid
+    }
+    e0 * std.f64.pow(efficiency, levels)
+}
+
+/// 100·assimilated/ingested
+pub fn assimilation_efficiency_pct(assimilated: f64, ingested: f64) -> f64 fails { Error } {
+    if ingested <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * assimilated / ingested
+}
+
+/// 100·production/assimilated
+pub fn net_production_efficiency_pct(production: f64, assimilated: f64) -> f64 fails { Error } {
+    if assimilated <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * production / assimilated
+}
+
+/// ln(Emin/E₀)/ln(efficiency)
+pub fn trophic_levels_supported(e0: f64, min_energy: f64, efficiency: f64) -> f64 fails { Error } {
+    if e0 <= 0.0 || min_energy <= 0.0 || efficiency <= 0.0 || efficiency >= 1.0 {
+        fail .Invalid
+    }
+    std.f64.ln(min_energy / e0) / std.f64.ln(efficiency)
+}
