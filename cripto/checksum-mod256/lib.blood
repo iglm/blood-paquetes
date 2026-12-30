@@ -1,0 +1,2 @@
+namespace checksum_mod256
+pub fn checksum(a: i64, b: i64) -> i64 { (a + b) % 256 }
