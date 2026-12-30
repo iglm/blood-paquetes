@@ -1,9 +1,11 @@
-// Blackjack, puntuación: juego/lógica clásica, implementación propia.
-// Implementación propia desde cero para blood-paquetes; sin código portado de terceros.
+// Blackjack, puntuacion: as vale 1 en la carta y cuenta 11 si cabe.
+// Rehacer Muse 10 2026-12-30 (puntos_mano) completado en casa con es_blackjack/se_paso.
 namespace blackjack_puntuacion
-pub fn puntos(carta: i64) -> i64 { if carta > 10 { return 10 }; carta }
-pub fn valor(mano: Vec<i64>) -> i64 { let total: i64 = 0; let ases: i64 = 0; let i: u64 = 0
- while i < mano.len { total += puntos(mano[i]); if mano[i] == 11 { ases += 1 }; i += 1 }
+pub fn puntos_mano(cartas: Vec<i64>) -> i64 { let total: i64 = 0; let ases: i64 = 0; let i: u64 = 0
+ while i < cartas.len() { if cartas[i] == 1 { ases += 1; total += 11 } else if cartas[i] > 10 { total += 10 } else { total += cartas[i] }; i += 1 }
  while total > 21 && ases > 0 { total -= 10; ases -= 1 }; total }
-pub fn es_blackjack(mano: Vec<i64>) -> bool { mano.len == 2 && valor(mano) == 21 }
-pub fn se_paso(mano: Vec<i64>) -> bool { valor(mano) > 21 }
+pub fn es_blackjack(cartas: Vec<i64>) -> bool { cartas.len() == 2 && puntos_mano(cartas) == 21 }
+pub fn se_paso(cartas: Vec<i64>) -> bool { puntos_mano(cartas) > 21 }
+pub fn mano_suave(cartas: Vec<i64>) -> bool { let total: i64 = 0; let ases: i64 = 0; let i: u64 = 0
+ while i < cartas.len() { if cartas[i] == 1 { ases += 1; total += 11 } else if cartas[i] > 10 { total += 10 } else { total += cartas[i] }; i += 1 }
+ ases > 0 && total <= 21 }
