@@ -1,0 +1,15 @@
+namespace biologia_clasificacion_animales
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_clasificacion_animales" {
+    assert close(endemic_percent(35.0, 200.0)?, 17.5)
+    assert close(species_per_genus(240.0, 60.0)?, 4.0)
+    assert close(kleiber_bmr_w(70.0)?, 82.28154674478196)
+    assert close(kleiber_bmr_w(0.02)?, 0.1808220604961296)
+    assert close(heart_rate_bpm(70.0)?, 83.31870909870779)
+    assert close(heart_rate_bpm(0.02)?, 640.8546555818712)
+    assert close(brain_body_percent(1400.0, 70000.0)?, 2.0)
+}
