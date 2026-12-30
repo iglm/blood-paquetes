@@ -1,0 +1,22 @@
+// conteo-silabas: procesa texto str de verdad recorriendo bytes UTF-8.
+namespace conteo_silabas
+
+priv fn es_vocal(b: u8) -> bool {
+    b == 97 || b == 101 || b == 105 || b == 111 || b == 117 || b == 65 || b == 69 || b == 73 || b == 79 || b == 85
+}
+priv fn es_letra(b: u8) -> bool {
+    (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+}
+
+pub fn contar_silabas(texto: str) -> u64 {
+    let n: u64 = 0
+    let vocal_previa: bool = false
+    for i in 0..texto.len() {
+        let v: bool = es_vocal(texto.byte(i))
+        if v && !vocal_previa {
+            n += 1
+        }
+        vocal_previa = v
+    }
+    n
+}
