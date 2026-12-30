@@ -1,0 +1,19 @@
+namespace electronica_baterias
+
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001 || std.f64.abs(a - b) < std.f64.abs(b) * 0.000000001
+}
+
+test "electronica_baterias" {
+    assert close(battery_energy_wh(12.0, 100.0)?, 1200.0)
+    assert close(battery_energy_wh(24.0, 50.0)?, 1200.0)
+    assert close(battery_runtime_h(12.0, 100.0, 60.0)?, 20.0)
+    assert close(battery_runtime_h(48.0, 200.0, 480.0)?, 20.0)
+    assert close(battery_c_rate_amps(0.5, 100.0)?, 50.0)
+    assert close(battery_c_rate_amps(2.0, 2.5)?, 5.0)
+    assert close(battery_series_voltage(4.0, 3.2)?, 12.8)
+    assert close(battery_series_voltage(6.0, 2.0)?, 12.0)
+    assert close(battery_charge_time_h(100.0, 10.0, 0.8)?, 12.5)
+    assert close(battery_charge_time_h(50.0, 5.0, 0.9)?, 11.11111111111111)
+}
