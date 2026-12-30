@@ -1,2 +1,3 @@
-// open-graph
-fn principal(entrada: String) -> String { entrada }
+namespace open_graph
+fn proporcion(ancho: f64, alto: f64) -> f64 { ancho / alto }
+fn alto_ideal(ancho: f64) -> f64 { ancho / 1.91 }
