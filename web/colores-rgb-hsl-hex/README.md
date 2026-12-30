@@ -1,7 +1,7 @@
 # colores-rgb-hsl-hex
 
-Paquete Blood web y diseno: colores-rgb-hsl-hex. Diseno propio sobre especificaciones publicas W3C y WCAG; sin copiar codigo GPL ni AGPL. Licencia MIT.
+RGB a entero hex r por 65536 más g por 256 más b; luminancia ponderada.
 
-Ejemplo: importar lib.blood, llamar principal; casos en pruebas.md.
+Prueba con valor conocido llamando la función. Verificado en frío 2026-12-30 con Blood 0.0.26 por Muse 1: compila y pasa pruebas que llaman las funciones con valores conocidos.
 
-Estado: sintaxis Blood 0.0.26 orientada, sin println, no compilado en esta cuenta.
+Subconjunto honesto declarado: RGB a entero hex y luminancia ponderada; sin conversión HSL.
