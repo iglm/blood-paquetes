@@ -1,5 +1,5 @@
 Package {
-    name: "bordes_redondeados"
-    version: "0.1.0"
-    caps: []
+name: "bordes-redondeados"
+version: "0.1.0"
+caps: []
 }
