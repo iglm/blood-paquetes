@@ -1,0 +1,14 @@
+namespace biologia_virus
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_virus" {
+    assert close(log10_viral_load(1000000.0)?, 5.999999999999999)
+    assert close(basic_reproduction_number(0.4, 7.0)?, 2.8000000000000003)
+    assert close(herd_immunity_threshold_percent(2.8)?, 64.28571428571428)
+    assert close(herd_immunity_threshold_percent(5.0)?, 80.0)
+    assert close(viral_half_life_hours(0.35)?, 1.9804205158855581)
+    assert close(multiplicity_of_infection(500000.0, 1000000.0)?, 0.5)
+}
