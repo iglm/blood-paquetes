@@ -1,2 +1,3 @@
-// curvas-animacion
-fn principal(entrada: String) -> String { entrada }
+namespace curvas_animacion
+fn ease_out(t: f64) -> f64 { 1.0 - (1.0 - t) * (1.0 - t) }
+fn ease_in(t: f64) -> f64 { t * t }
