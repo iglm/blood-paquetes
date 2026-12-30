@@ -1,5 +1,5 @@
 Package {
-    name: "frecuencia"
+    name: "electronica_frecuencia"
     version: "0.1.0"
     caps: []
 }
