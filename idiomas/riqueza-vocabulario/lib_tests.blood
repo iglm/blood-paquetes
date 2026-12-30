@@ -1,0 +1,5 @@
+namespace riqueza_vocabulario
+
+test "caso 1" { assert vocabulario_activo(80.0, 100.0) == 80.0 }
+test "caso 2" { assert vocabulario_activo(45.0, 50.0) == 90.0 }
+test "caso 3" { assert vocabulario_activo(30.0, 120.0) == 25.0 }
