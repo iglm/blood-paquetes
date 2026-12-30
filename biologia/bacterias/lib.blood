@@ -1,2 +1,51 @@
-// bacterias
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_bacterias
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// N₀·2^(t/g)
+pub fn growth_population(n0: f64, minutes: f64, generation_min: f64) -> f64 fails { Error } {
+    if generation_min <= 0.0 {
+        fail .Invalid
+    }
+    n0 * std.f64.pow(2.0, minutes / generation_min)
+}
+
+/// t·ln2/ln(N₁/N₀)
+pub fn generation_time_min(n0: f64, n1: f64, minutes: f64) -> f64 fails { Error } {
+    if n0 <= 0.0 || n1 <= n0 {
+        fail .Invalid
+    }
+    minutes * 0.6931471805599453 / std.f64.ln(n1 / n0)
+}
+
+/// colonies/(volume·dilution)
+pub fn cfu_per_ml(colonies: f64, volume_ml: f64, dilution: f64) -> f64 fails { Error } {
+    if volume_ml <= 0.0 || dilution <= 0.0 {
+        fail .Invalid
+    }
+    colonies / (volume_ml * dilution)
+}
+
+/// μmax·S/(Ks+S) (Monod)
+pub fn monod_rate(mu_max: f64, substrate: f64, ks: f64) -> f64 fails { Error } {
+    if ks + substrate <= 0.0 {
+        fail .Invalid
+    }
+    mu_max * substrate / (ks + substrate)
+}
+
+/// ln(N₁/N₀)/hours
+pub fn specific_growth_rate(n0: f64, n1: f64, hours: f64) -> f64 fails { Error } {
+    if n0 <= 0.0 || n1 <= 0.0 || hours <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.ln(n1 / n0) / hours
+}
