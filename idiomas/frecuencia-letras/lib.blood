@@ -1,0 +1,19 @@
+// frecuencia-letras: procesa texto str de verdad recorriendo bytes UTF-8.
+namespace frecuencia_letras
+
+priv fn es_vocal(b: u8) -> bool {
+    b == 97 || b == 101 || b == 105 || b == 111 || b == 117 || b == 65 || b == 69 || b == 73 || b == 79 || b == 85
+}
+priv fn es_letra(b: u8) -> bool {
+    (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+}
+
+pub fn frecuencia_letra(texto: str, letra: u8) -> u64 {
+    let n: u64 = 0
+    for i in 0..texto.len() {
+        if texto.byte(i) == letra {
+            n += 1
+        }
+    }
+    n
+}
