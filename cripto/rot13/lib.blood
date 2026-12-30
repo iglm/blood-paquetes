@@ -1,0 +1,2 @@
+namespace rot13
+pub fn rotar(c: f64) -> f64 { 65.0 + ((c - 65.0 + 13.0) % 26.0) }
