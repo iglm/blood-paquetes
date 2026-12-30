@@ -1,5 +1,0 @@
-Package {
-    name: "r_dplyr"
-    version: "0.1.0"
-    caps: []
-}
