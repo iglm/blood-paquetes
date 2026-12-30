@@ -1,0 +1,6 @@
+namespace vigenere
+
+test "A con clave 0 es A" { assert cifrar(65.0, 0.0) == 65.0 }
+test "H con clave 11 es S" { assert cifrar(72.0, 11.0) == 83.0 }
+test "descifrar S clave 11 es H" { assert descifrar(83.0, 11.0) == 72.0 }
+test "Z clave 2 envuelve a B" { assert cifrar(90.0, 2.0) == 66.0 }
