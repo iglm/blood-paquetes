@@ -1,2 +1,48 @@
-// ciclo-biologico-agua
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_ciclo_biologico_agua
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// runoff/precipitation
+pub fn runoff_coefficient(runoff_mm: f64, precip_mm: f64) -> f64 fails { Error } {
+    if precip_mm <= 0.0 {
+        fail .Invalid
+    }
+    runoff_mm / precip_mm
+}
+
+/// volume/flow
+pub fn residence_time_days(volume_m3: f64, flow_m3_day: f64) -> f64 fails { Error } {
+    if flow_m3_day <= 0.0 {
+        fail .Invalid
+    }
+    volume_m3 / flow_m3_day
+}
+
+/// 0.6108·exp(17.27T/(T+237.3)) (Tetens)
+pub fn saturation_vapor_pressure_kpa(temp_c: f64) -> f64 {
+    0.6108 * std.f64.exp(17.27 * temp_c / (temp_c + 237.3))
+}
+
+/// SVP·(1−RH/100)
+pub fn vapor_pressure_deficit_kpa(temp_c: f64, rh_pct: f64) -> f64 fails { Error } {
+    if rh_pct < 0.0 || rh_pct > 100.0 {
+        fail .Invalid
+    }
+    saturation_vapor_pressure_kpa(temp_c) * (1.0 - rh_pct / 100.0)
+}
+
+/// biomass/water
+pub fn water_use_efficiency(biomass_kg: f64, water_m3: f64) -> f64 fails { Error } {
+    if water_m3 <= 0.0 {
+        fail .Invalid
+    }
+    biomass_kg / water_m3
+}
