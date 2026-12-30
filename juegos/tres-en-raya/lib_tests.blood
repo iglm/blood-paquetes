@@ -1,9 +1,12 @@
 namespace tres_en_raya
-test "caso real tres-en-raya" {
-let t: Vec<i64> = [1, 1, 1, 2, 2, 0, 0, 0, 0]
+test "tres en raya valores conocidos" {
+ assert gana_fila(1, 1, 1) == 1
+ let t: Vec<i64> = [1, 1, 1, 2, 2, 0, 0, 0, 0]
  assert ganador(t) == 1
  let t2: Vec<i64> = [1, 2, 1, 1, 2, 2, 2, 1, 1]
  assert empate(t2) == true
  let t3: Vec<i64> = [0, 0, 0, 0, 0, 0, 0, 0, 0]
  assert ganador(t3) == 0
+ let t4: Vec<i64> = [2, 1, 0, 1, 2, 0, 0, 1, 2]
+ assert ganador(t4) == 2
 }
