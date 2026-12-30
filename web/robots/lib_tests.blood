@@ -1,0 +1,6 @@
+test "robots conocido" {
+assert robots.tasa_permitida(80.0, 100.0) == 80.0
+}
+test "robots refuerzo casa" {
+assert robots.permitidas(100, 20) == 80
+}
