@@ -1,0 +1,6 @@
+namespace cesar
+
+test "A mas 3 es D" { assert cifrar(65.0, 3.0) == 68.0 }
+test "Z mas 1 envuelve a A" { assert cifrar(90.0, 1.0) == 65.0 }
+test "descifrar D menos 3 es A" { assert descifrar(68.0, 3.0) == 65.0 }
+test "descifrar A menos 1 envuelve a Z" { assert descifrar(65.0, 1.0) == 90.0 }
