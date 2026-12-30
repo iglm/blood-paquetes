@@ -1,4 +1,53 @@
-// dns-basico: diseno propio, sin println
-fn principal(entrada: String) -> String {
-  entrada
+namespace red_dns_basico
+
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+
+/// label bytes + one length byte per label + root
+pub fn wire_name_len(label_bytes: f64, label_count: f64) -> f64 fails { Error } {
+    if label_bytes < 0.0 || label_count < 0.0 {
+        fail .Invalid
+    }
+    label_bytes + label_count + 1.0
+}
+
+/// 12 header + name + 4 type/class
+pub fn dns_query_bytes(wire_name: f64) -> f64 fails { Error } {
+    if wire_name < 0.0 {
+        fail .Invalid
+    }
+    12.0 + wire_name + 4.0
+}
+
+/// response/query (amplification factor)
+pub fn amplification_factor(response_bytes: f64, query_bytes: f64) -> f64 fails { Error } {
+    if query_bytes <= 0.0 || response_bytes < 0.0 {
+        fail .Invalid
+    }
+    response_bytes / query_bytes
+}
+
+/// TTL/3600 hours
+pub fn ttl_hours(ttl_seconds: f64) -> f64 fails { Error } {
+    if ttl_seconds < 0.0 {
+        fail .Invalid
+    }
+    ttl_seconds / 3600.0
+}
+
+/// (n-1)*(name - 2-byte pointer)
+pub fn compression_saving_bytes(name_len: f64, occurrences: f64) -> f64 fails { Error } {
+    if name_len < 0.0 || occurrences < 1.0 {
+        fail .Invalid
+    }
+    (occurrences - 1.0) * std.f64.max(0.0, name_len - 2.0)
 }
