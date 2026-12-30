@@ -1,0 +1,6 @@
+test "breakpoints conocido" {
+assert breakpoints.columnas(1000.0, 320.0) == 3.0
+}
+test "breakpoints refuerzo casa" {
+assert breakpoints.resto(1000.0, 320.0) == 40.0
+}
