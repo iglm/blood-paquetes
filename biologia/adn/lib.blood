@@ -1,2 +1,51 @@
-// adn
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_adn
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// 100·(G+C)/(A+T+G+C)
+pub fn gc_percent(g: f64, c: f64, a: f64, t: f64) -> f64 fails { Error } {
+    if g + c + a + t <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * (g + c) / (a + t + g + c)
+}
+
+/// 64.9 + 41·(GC − 16.4)/length (basic GC formula)
+pub fn melting_temp_gc(gc_count: f64, length: f64) -> f64 fails { Error } {
+    if length <= 0.0 {
+        fail .Invalid
+    }
+    64.9 + 41.0 * (gc_count - 16.4) / length
+}
+
+/// (1+efficiency)^cycles
+pub fn pcr_copies(cycles: f64, efficiency: f64) -> f64 fails { Error } {
+    if cycles < 0.0 || efficiency < 0.0 {
+        fail .Invalid
+    }
+    std.f64.pow(1.0 + efficiency, cycles)
+}
+
+/// reads·length/genome (Lander-Waterman coverage)
+pub fn sequencing_coverage(reads: f64, read_len: f64, genome_len: f64) -> f64 fails { Error } {
+    if genome_len <= 0.0 {
+        fail .Invalid
+    }
+    reads * read_len / genome_len
+}
+
+/// (A+G)/(C+T)
+pub fn purine_ratio(a: f64, g: f64, c: f64, t: f64) -> f64 fails { Error } {
+    if c + t <= 0.0 {
+        fail .Invalid
+    }
+    (a + g) / (c + t)
+}
