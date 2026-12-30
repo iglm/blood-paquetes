@@ -1,5 +1,5 @@
 Package {
-    name: "mime"
+    name: "red_mime"
     version: "0.1.0"
     caps: []
 }
