@@ -1,2 +1,51 @@
-// microbiologia
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_microbiologia
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// C₀/factor^steps
+pub fn serial_dilution_conc(c0: f64, dilution_factor: f64, steps: f64) -> f64 fails { Error } {
+    if dilution_factor <= 0.0 {
+        fail .Invalid
+    }
+    c0 / std.f64.pow(dilution_factor, steps)
+}
+
+/// log₁₀(N₀/N₁)
+pub fn log_reduction(n0: f64, n1: f64) -> f64 fails { Error } {
+    if n0 <= 0.0 || n1 <= 0.0 {
+        fail .Invalid
+    }
+    std.f64.ln(n0 / n1) / 2.302585092994046
+}
+
+/// 100·(1−N₁/N₀)
+pub fn percent_reduction(n0: f64, n1: f64) -> f64 fails { Error } {
+    if n0 <= 0.0 {
+        fail .Invalid
+    }
+    100.0 * (1.0 - n1 / n0)
+}
+
+/// Dref·10^((Tref−T)/z)
+pub fn d_value_at_temp(d_ref_min: f64, t_ref_c: f64, temp_c: f64, z_c: f64) -> f64 fails { Error } {
+    if z_c <= 0.0 {
+        fail .Invalid
+    }
+    d_ref_min * std.f64.pow(10.0, (t_ref_c - temp_c) / z_c)
+}
+
+/// colonies/(mass·dilution)
+pub fn cfu_per_gram(colonies: f64, mass_g: f64, dilution: f64) -> f64 fails { Error } {
+    if mass_g <= 0.0 || dilution <= 0.0 {
+        fail .Invalid
+    }
+    colonies / (mass_g * dilution)
+}
