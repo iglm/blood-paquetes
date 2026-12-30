@@ -1,0 +1,5 @@
+Package {
+    name: "potencia"
+    version: "0.1.0"
+    caps: []
+}
