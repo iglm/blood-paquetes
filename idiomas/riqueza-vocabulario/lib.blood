@@ -1,0 +1,4 @@
+// riqueza-vocabulario: metrica agregada honesta sobre conteos ya agregados; no procesa texto str.
+namespace riqueza_vocabulario
+
+pub fn vocabulario_activo(palabras_conocidas: f64, palabras_evaluadas: f64) -> f64 { palabras_conocidas / palabras_evaluadas * 100.0 }
