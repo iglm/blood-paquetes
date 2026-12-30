@@ -1,0 +1,14 @@
+namespace biologia_celula
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_celula" {
+    assert close(sphere_surface_volume(5.0)?, 0.6)
+    assert close(sphere_surface_volume(1.0)?, 3.0)
+    assert close(sphere_volume_um3(5.0)?, 523.5987755982989)
+    assert close(diffusion_time_s(10.0, 100.0)?, 0.5)
+    assert close(osmotic_pressure_kpa(1.0, 0.3, 298.0)?, 743.2715999999999)
+    assert close(cube_surface_volume(10.0)?, 0.6)
+}
