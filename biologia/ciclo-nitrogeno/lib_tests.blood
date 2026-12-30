@@ -1,0 +1,13 @@
+namespace biologia_ciclo_nitrogeno
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_ciclo_nitrogeno" {
+    assert close(nitrogen_use_efficiency(6000.0, 150.0)?, 40.0)
+    assert close(n_surplus_kg_ha(220.0, 165.0), 55.0)
+    assert close(n_mineralized(100.0, 0.01, 60.0)?, 45.11883639059736)
+    assert close(leaching_fraction(240.0, 1200.0)?, 0.2)
+    assert close(bnf_kg_ha(8000.0, 0.03, 0.7)?, 168.0)
+}
