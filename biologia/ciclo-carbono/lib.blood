@@ -1,2 +1,48 @@
-// ciclo-carbono
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_ciclo_carbono
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// biomass·carbon fraction
+pub fn carbon_stock_t_ha(biomass_t_ha: f64, carbon_fraction: f64) -> f64 fails { Error } {
+    if carbon_fraction < 0.0 || carbon_fraction > 1.0 {
+        fail .Invalid
+    }
+    biomass_t_ha * carbon_fraction
+}
+
+/// pool/flux
+pub fn carbon_turnover_years(pool_t: f64, flux_t_year: f64) -> f64 fails { Error } {
+    if flux_t_year <= 0.0 {
+        fail .Invalid
+    }
+    pool_t / flux_t_year
+}
+
+/// (final − initial stock)/years
+pub fn sequestration_rate(stock_start: f64, stock_end: f64, years: f64) -> f64 fails { Error } {
+    if years <= 0.0 {
+        fail .Invalid
+    }
+    (stock_end - stock_start) / years
+}
+
+/// GPP − total respiration
+pub fn net_ecosystem_production(gpp: f64, respiration: f64) -> f64 {
+    gpp - respiration
+}
+
+/// mass·global warming potential (CO2e)
+pub fn co2_equivalent(gas_mass_t: f64, gwp: f64) -> f64 fails { Error } {
+    if gwp < 0.0 {
+        fail .Invalid
+    }
+    gas_mass_t * gwp
+}
