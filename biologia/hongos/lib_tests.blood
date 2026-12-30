@@ -1,0 +1,13 @@
+namespace biologia_hongos
+
+priv fn close(a: f64, b: f64) -> bool {
+    std.f64.abs(a - b) < 0.000001
+}
+
+test "biologia_hongos" {
+    assert close(colony_area_cm2(4.5)?, 63.61725123519331)
+    assert close(radial_growth_rate(10.0, 45.0, 7.0)?, 5.0)
+    assert close(spore_germination_percent(172.0, 200.0)?, 86.0)
+    assert close(substrate_conversion_percent(38.0, 100.0)?, 38.0)
+    assert close(fungal_biomass_ergosterol(2.5, 180.0)?, 450.0)
+}
