@@ -1,2 +1,48 @@
-// ciclo-nitrogeno
-fn principal(entrada: String) -> String { entrada }
+namespace biologia_ciclo_nitrogeno
+
+// Original house code (MIT). Standard domain formulas cited in
+// the README; no external code copied. Blood 0.0.26, caps [].
+
+@derive(Copy)
+pub enum Error {
+    Invalid
+    LengthMismatch
+    TooFew
+}
+
+/// yield/N applied
+pub fn nitrogen_use_efficiency(yield_kg: f64, n_applied_kg: f64) -> f64 fails { Error } {
+    if n_applied_kg <= 0.0 {
+        fail .Invalid
+    }
+    yield_kg / n_applied_kg
+}
+
+/// inputs − outputs
+pub fn n_surplus_kg_ha(inputs: f64, outputs: f64) -> f64 {
+    inputs - outputs
+}
+
+/// pool·(1−exp(−k·days))
+pub fn n_mineralized(pool_kg: f64, rate_day: f64, days: f64) -> f64 fails { Error } {
+    if rate_day < 0.0 || days < 0.0 {
+        fail .Invalid
+    }
+    pool_kg * (1.0 - std.f64.exp(0.0 - rate_day * days))
+}
+
+/// drainage/precipitation
+pub fn leaching_fraction(drainage_mm: f64, precip_mm: f64) -> f64 fails { Error } {
+    if precip_mm <= 0.0 {
+        fail .Invalid
+    }
+    drainage_mm / precip_mm
+}
+
+/// biomass·N fraction·fraction from air (BNF)
+pub fn bnf_kg_ha(biomass_kg_ha: f64, n_fraction: f64, fraction_from_air: f64) -> f64 fails { Error } {
+    if n_fraction < 0.0 || fraction_from_air < 0.0 || fraction_from_air > 1.0 {
+        fail .Invalid
+    }
+    biomass_kg_ha * n_fraction * fraction_from_air
+}
